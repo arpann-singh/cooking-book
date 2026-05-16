@@ -1,0 +1,4011 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>☀️ Subah Ka Swad — Indian Breakfast Book</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Baloo+2:wght@400;600;700;800&family=Nunito:wght@400;600;700;800&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+    <style>
+        :root {
+            /* Refined Light Theme */
+            --saffron: #FF8A00;
+            --turmeric: #F7C948;
+            --chili: #E63B2E;
+            --mint: #3BAD6A;
+            --chai: #8B5E3C;
+            --sky: #339AF0;
+            --rose: #E8476A;
+            --cream: #FFFDF8;
+            --ink: #1A1A1A;
+            --card-bg: #FFFFFF;
+            --page-bg: #FFF9F0;
+            --nav-bg: #FFFFFF;
+            --text-muted: #666666;
+            --border: #1A1A1A;
+            --shadow: #1A1A1A;
+            --notes-bg: #FFFCE8;
+            --notes-border: #E5B500;
+            --ing-hover: #F8F5F0;
+            --step-hover: #F8F5F0;
+            --theme-btn: #FFFFFF;
+            --input-bg: #FFFFFF;
+
+            /* Tags & Badges Light */
+            --tag-protein-bg: #FFE8D8;
+            --tag-protein-text: #D63031;
+            --tag-veg-bg: #D8F5E5;
+            --tag-veg-text: #27AE60;
+            --tag-quick-bg: #FFF6CC;
+            --tag-quick-text: #D4AC0D;
+            --tag-budget-bg: #FFF0CC;
+            --tag-budget-text: #CA6F1E;
+            --tag-south-bg: #E8F0FF;
+            --tag-south-text: #2980B9;
+            --tag-sweet-bg: #FFE8F5;
+            --tag-sweet-text: #C0392B;
+
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        [data-theme="dark"] {
+            /* Premium Modern Dark Theme */
+            --saffron: #F97316;
+            --turmeric: #F59E0B;
+            --chili: #EF4444;
+            --mint: #10B981;
+            --chai: #A16207;
+            --sky: #3B82F6;
+            --rose: #EC4899;
+            --cream: #121212;
+            --ink: #E5E7EB;
+            --card-bg: #1F2937;
+            --page-bg: #111827;
+            --nav-bg: #1F2937;
+            --text-muted: #9CA3AF;
+            --border: #374151;
+            --shadow: #030712;
+            --notes-bg: #292524;
+            --notes-border: #D97706;
+            --ing-hover: #374151;
+            --step-hover: #374151;
+            --theme-btn: #374151;
+            --input-bg: #111827;
+
+            /* Tags & Badges Dark (Slight transparency for better contrast) */
+            --tag-protein-bg: rgba(239, 68, 68, 0.15);
+            --tag-protein-text: #FCA5A5;
+            --tag-veg-bg: rgba(16, 185, 129, 0.15);
+            --tag-veg-text: #6EE7B7;
+            --tag-quick-bg: rgba(245, 158, 11, 0.15);
+            --tag-quick-text: #FCD34D;
+            --tag-budget-bg: rgba(249, 115, 22, 0.15);
+            --tag-budget-text: #FDBA74;
+            --tag-south-bg: rgba(59, 130, 246, 0.15);
+            --tag-south-text: #93C5FD;
+            --tag-sweet-bg: rgba(236, 72, 153, 0.15);
+            --tag-sweet-text: #F9A8D4;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: var(--page-bg);
+            color: var(--ink);
+            overflow-x: hidden;
+            transition: background .3s, color .3s;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: radial-gradient(circle at 15% 25%, rgba(255, 153, 51, .05) 0%, transparent 50%), radial-gradient(circle at 85% 75%, rgba(59, 173, 106, .05) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ANIMATIONS */
+        @keyframes floatY {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(-4deg)
+            }
+
+            50% {
+                transform: translateY(-12px) rotate(4deg)
+            }
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0
+            }
+
+            to {
+                opacity: 1
+            }
+        }
+
+        @keyframes spinSlow {
+            from {
+                transform: rotate(0)
+            }
+
+            to {
+                transform: rotate(360deg)
+            }
+        }
+
+        @keyframes popIn {
+            0% {
+                transform: scale(0.8);
+                opacity: 0
+            }
+
+            70% {
+                transform: scale(1.05)
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 1
+            }
+        }
+
+        @keyframes flash {
+
+            0%,
+            100% {
+                background: var(--card-bg)
+            }
+
+            40% {
+                background: var(--tag-quick-bg)
+            }
+        }
+
+        @keyframes steam {
+            0% {
+                opacity: .7;
+                transform: translateY(0) scaleX(1)
+            }
+
+            100% {
+                opacity: 0;
+                transform: translateY(-30px) scaleX(1.5)
+            }
+        }
+
+        @keyframes pageIn {
+            from {
+                opacity: 0;
+                transform: translateY(16px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1
+            }
+
+            50% {
+                opacity: 0.6
+            }
+        }
+
+        /* COVER */
+        .cover {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 60px 20px 60px;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        [data-theme="dark"] .cover {
+            background: radial-gradient(circle at top right, var(--page-bg), var(--card-bg));
+        }
+
+        .rangoli {
+            position: absolute;
+            font-size: 14rem;
+            opacity: .05;
+            pointer-events: none;
+            animation: spinSlow 30s linear infinite;
+        }
+
+        .diyas {
+            display: flex;
+            gap: 14px;
+            font-size: 2.6rem;
+            margin-bottom: 16px;
+            animation: floatY 4s ease-in-out infinite;
+            position: relative;
+        }
+
+        .steam-wrap {
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 22px;
+        }
+
+        .steam {
+            width: 6px;
+            height: 18px;
+            background: rgba(200, 180, 150, .4);
+            border-radius: 50%;
+            animation: steam 1.8s ease-out infinite;
+        }
+
+        .steam:nth-child(2) {
+            animation-delay: .6s;
+        }
+
+        .steam:nth-child(3) {
+            animation-delay: 1.2s;
+        }
+
+        .tape {
+            display: inline-block;
+            background: var(--turmeric);
+            border-top: 1px solid rgba(0, 0, 0, .1);
+            border-bottom: 1px solid rgba(0, 0, 0, .1);
+            padding: 5px 28px;
+            transform: rotate(-2deg);
+            font-family: 'Caveat', cursive;
+            font-size: 1.1rem;
+            color: var(--ink);
+            margin-bottom: -16px;
+            position: relative;
+            z-index: 2;
+            box-shadow: 2px 2px 0 var(--shadow);
+        }
+
+        .cover h1 {
+            font-family: 'Baloo 2', cursive;
+            font-size: clamp(2.8rem, 8vw, 5.5rem);
+            background: linear-gradient(135deg, var(--saffron) 15%, var(--chili) 50%, var(--turmeric) 85%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+            line-height: 1.1;
+            z-index: 1;
+            animation: fadeUp .6s ease;
+        }
+
+        .cover-sub {
+            font-family: 'Caveat', cursive;
+            font-size: 1.6rem;
+            color: var(--saffron);
+            text-align: center;
+            margin: 4px 0 26px;
+        }
+
+        .badges-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin-bottom: 34px;
+        }
+
+        .badge {
+            background: var(--card-bg);
+            border: 2px solid var(--border);
+            border-radius: 50px;
+            padding: 8px 20px;
+            font-weight: 800;
+            font-size: .88rem;
+            box-shadow: 4px 4px 0 var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: var(--transition);
+            cursor: default;
+        }
+
+        .badge:hover {
+            transform: translate(-2px, -3px);
+            box-shadow: 6px 7px 0 var(--shadow);
+        }
+
+        /* SHARED BUTTON STYLES */
+        .btn {
+            border: 2px solid var(--border);
+            border-radius: 50px;
+            font-family: 'Baloo 2', cursive;
+            cursor: pointer;
+            box-shadow: 4px 4px 0 var(--shadow);
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            justify-content: center;
+            white-space: nowrap;
+            line-height: 1;
+        }
+
+        .btn:hover {
+            transform: translate(-2px, -3px);
+            box-shadow: 6px 7px 0 var(--shadow);
+        }
+
+        .btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 0 0 0 var(--shadow);
+        }
+
+        .start-btn {
+            background: var(--saffron);
+            color: white;
+            padding: 16px 48px;
+            font-size: 1.4rem;
+            border-width: 3px;
+            margin: 0 auto;
+            align-self: center;
+        }
+
+        .start-btn:hover {
+            background: var(--chili);
+        }
+
+        .cover-hint {
+            margin-top: 28px;
+            font-family: 'Caveat', cursive;
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            text-align: center;
+            width: 100%;
+        }
+
+        /* DARK MODE TOGGLE */
+        .theme-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 200;
+            background: var(--theme-btn);
+            border: 2px solid var(--border);
+            border-radius: 50px;
+            padding: 10px 18px;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 4px 4px 0 var(--shadow);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 800;
+            font-size: .85rem;
+            color: var(--ink);
+        }
+
+        .theme-btn:hover {
+            transform: translate(-2px, -3px);
+            box-shadow: 6px 7px 0 var(--shadow);
+        }
+
+        .theme-btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 0 0 0 var(--shadow);
+        }
+
+        /* PAGES & NAV */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+            animation: pageIn .35s ease;
+        }
+
+        .nav-bar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--nav-bg);
+            border-bottom: 2px solid var(--border);
+            padding: 14px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            box-shadow: 0 4px 0 var(--shadow);
+            flex-wrap: wrap;
+        }
+
+        .nav-logo {
+            font-family: 'Baloo 2', cursive;
+            font-size: 1.4rem;
+            background: linear-gradient(90deg, var(--saffron), var(--chili));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            cursor: pointer;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: var(--turmeric);
+            border: 2px solid var(--border);
+            border-radius: 50px;
+            padding: 8px 18px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 3px 3px 0 var(--shadow);
+            font-size: .9rem;
+            transition: var(--transition);
+            font-family: 'Nunito', sans-serif;
+            color: var(--ink);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+
+        .nav-btn:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--shadow);
+        }
+
+        .nav-btn:active {
+            transform: translate(1px, 1px);
+            box-shadow: 0 0 0 var(--shadow);
+        }
+
+        .nav-btn.ghost {
+            background: var(--card-bg);
+        }
+
+        .random-btn {
+            background: linear-gradient(135deg, var(--saffron), var(--rose));
+            color: white;
+            border: 2px solid var(--border);
+            border-radius: 50px;
+            padding: 8px 20px;
+            font-weight: 800;
+            font-family: 'Nunito', sans-serif;
+            font-size: .9rem;
+            cursor: pointer;
+            box-shadow: 3px 3px 0 var(--shadow);
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+
+        .random-btn:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--shadow);
+        }
+
+        .random-btn:active {
+            transform: translate(1px, 1px);
+            box-shadow: 0 0 0 var(--shadow);
+        }
+
+        /* SEARCH & FILTER BAR */
+        .search-wrap {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 24px 20px 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            align-items: center;
+        }
+
+        .search-input {
+            flex: 1;
+            min-width: 240px;
+            padding: 12px 20px;
+            border: 2px solid var(--border);
+            border-radius: 50px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 1rem;
+            background: var(--input-bg);
+            color: var(--ink);
+            box-shadow: 4px 4px 0 var(--shadow);
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .search-input:focus {
+            box-shadow: 0 0 0 3px var(--saffron);
+            transform: translateY(-2px);
+        }
+
+        .filter-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .fpill {
+            background: var(--card-bg);
+            border: 2px solid var(--border);
+            border-radius: 50px;
+            padding: 8px 18px;
+            font-size: .85rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--ink);
+            box-shadow: 2px 2px 0 var(--shadow);
+        }
+
+        .fpill:hover {
+            transform: translate(-1px, -2px);
+            box-shadow: 4px 4px 0 var(--shadow);
+        }
+
+        .fpill.on {
+            box-shadow: 0 0 0 var(--shadow);
+            transform: translate(2px, 2px);
+        }
+
+        .fpill[data-f="all"].on {
+            background: var(--ink);
+            color: var(--page-bg);
+            border-color: var(--ink);
+        }
+
+        .fpill[data-f="veg"].on {
+            background: var(--tag-veg-bg);
+            color: var(--tag-veg-text);
+            border-color: var(--tag-veg-text);
+        }
+
+        .fpill[data-f="protein"].on {
+            background: var(--tag-protein-bg);
+            color: var(--tag-protein-text);
+            border-color: var(--tag-protein-text);
+        }
+
+        .fpill[data-f="quick"].on {
+            background: var(--tag-quick-bg);
+            color: var(--tag-quick-text);
+            border-color: var(--tag-quick-text);
+        }
+
+        .fpill[data-f="budget"].on {
+            background: var(--tag-budget-bg);
+            color: var(--tag-budget-text);
+            border-color: var(--tag-budget-text);
+        }
+
+        .fpill[data-f="south"].on {
+            background: var(--tag-south-bg);
+            color: var(--tag-south-text);
+            border-color: var(--tag-south-text);
+        }
+
+        .fpill[data-f="sweet"].on {
+            background: var(--tag-sweet-bg);
+            color: var(--tag-sweet-text);
+            border-color: var(--tag-sweet-text);
+        }
+
+        .sort-select {
+            padding: 10px 16px;
+            border: 2px solid var(--border);
+            border-radius: 50px;
+            font-family: 'Nunito', sans-serif;
+            font-size: .85rem;
+            font-weight: 800;
+            background: var(--card-bg);
+            color: var(--ink);
+            cursor: pointer;
+            outline: none;
+            box-shadow: 2px 2px 0 var(--shadow);
+            transition: var(--transition);
+        }
+
+        .sort-select:hover {
+            transform: translate(-1px, -2px);
+            box-shadow: 4px 4px 0 var(--shadow);
+        }
+
+        /* STATS BAR */
+        .stats-bar {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 16px 20px 0;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .stat-chip {
+            background: var(--card-bg);
+            border: 2px solid var(--border);
+            border-radius: 50px;
+            padding: 8px 16px;
+            font-size: .8rem;
+            font-weight: 800;
+            box-shadow: 2px 2px 0 var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .stat-chip span {
+            color: var(--saffron);
+        }
+
+        /* INDEX */
+        .index-page {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 24px 20px 40px;
+            animation: fadeUp .35s ease;
+        }
+
+        .favs-section {
+            margin-bottom: 32px;
+        }
+
+        .section-label {
+            font-family: 'Caveat', cursive;
+            font-size: 1.5rem;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+        }
+
+        .favs-row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .fav-chip {
+            background: var(--card-bg);
+            border: 2px solid var(--border);
+            border-radius: 50px;
+            padding: 8px 18px;
+            font-size: .9rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 3px 3px 0 var(--shadow);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .fav-chip:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--shadow);
+        }
+
+        .divider {
+            text-align: center;
+            margin: 10px 0 24px;
+            position: relative;
+        }
+
+        .divider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: repeating-linear-gradient(90deg, var(--border) 0, var(--border) 8px, transparent 8px, transparent 18px);
+            opacity: .15;
+        }
+
+        .divider span {
+            background: var(--page-bg);
+            padding: 0 20px;
+            position: relative;
+            font-family: 'Caveat', cursive;
+            font-size: 1.6rem;
+            color: var(--text-muted);
+        }
+
+        .recipe-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .recipe-card {
+            background: var(--card-bg);
+            border: 2px solid var(--border);
+            border-radius: 24px;
+            padding: 24px;
+            cursor: pointer;
+            box-shadow: 5px 5px 0 var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            animation: fadeIn .3s ease;
+        }
+
+        .recipe-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+        }
+
+        /* Card top color accents */
+        .rc0::before {
+            background: var(--saffron)
+        }
+
+        .rc1::before {
+            background: var(--chili)
+        }
+
+        .rc2::before {
+            background: var(--mint)
+        }
+
+        .rc3::before {
+            background: var(--turmeric)
+        }
+
+        .rc4::before {
+            background: var(--rose)
+        }
+
+        .rc5::before {
+            background: var(--chai)
+        }
+
+        .rc6::before {
+            background: var(--sky)
+        }
+
+        .rc7::before {
+            background: var(--saffron)
+        }
+
+        .rc8::before {
+            background: var(--mint)
+        }
+
+        .rc9::before {
+            background: var(--chili)
+        }
+
+        .rc10::before {
+            background: var(--turmeric)
+        }
+
+        .rc11::before {
+            background: var(--rose)
+        }
+
+        .rc12::before {
+            background: var(--sky)
+        }
+
+        .rc13::before {
+            background: var(--chai)
+        }
+
+        .rc14::before {
+            background: var(--saffron)
+        }
+
+        .rc15::before {
+            background: var(--mint)
+        }
+
+        .rc16::before {
+            background: var(--chili)
+        }
+
+        .rc17::before {
+            background: var(--turmeric)
+        }
+
+        .rc18::before {
+            background: var(--sky)
+        }
+
+        .rc19::before {
+            background: var(--rose)
+        }
+
+        .recipe-card:hover {
+            transform: translate(-4px, -6px);
+            box-shadow: 9px 11px 0 var(--shadow);
+        }
+
+        .recipe-card:active {
+            transform: translate(2px, 2px);
+            box-shadow: 0 0 0 var(--shadow);
+        }
+
+        .recipe-card.hidden {
+            display: none;
+        }
+
+        .card-icon {
+            font-size: 3.2rem;
+            margin-bottom: 14px;
+            display: block;
+        }
+
+        .card-name {
+            font-family: 'Baloo 2', cursive;
+            font-size: 1.25rem;
+            line-height: 1.2;
+            margin-bottom: 6px;
+        }
+
+        .card-desc {
+            font-size: .85rem;
+            color: var(--text-muted);
+            line-height: 1.45;
+            margin-bottom: 14px;
+        }
+
+        .card-meta {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+
+        .meta-pill {
+            font-size: .75rem;
+            font-weight: 800;
+            color: var(--text-muted);
+        }
+
+        .card-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        /* Tag Colors */
+        .tag {
+            font-size: .72rem;
+            font-weight: 800;
+            padding: 4px 12px;
+            border-radius: 20px;
+            border: 1px solid transparent;
+        }
+
+        .tag-protein {
+            background: var(--tag-protein-bg);
+            color: var(--tag-protein-text);
+            border-color: var(--tag-protein-text);
+        }
+
+        .tag-veg {
+            background: var(--tag-veg-bg);
+            color: var(--tag-veg-text);
+            border-color: var(--tag-veg-text);
+        }
+
+        .tag-quick {
+            background: var(--tag-quick-bg);
+            color: var(--tag-quick-text);
+            border-color: var(--tag-quick-text);
+        }
+
+        .tag-budget {
+            background: var(--tag-budget-bg);
+            color: var(--tag-budget-text);
+            border-color: var(--tag-budget-text);
+        }
+
+        .tag-south {
+            background: var(--tag-south-bg);
+            color: var(--tag-south-text);
+            border-color: var(--tag-south-text);
+        }
+
+        .tag-sweet {
+            background: var(--tag-sweet-bg);
+            color: var(--tag-sweet-text);
+            border-color: var(--tag-sweet-text);
+        }
+
+        .fav-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 1.4rem;
+            cursor: pointer;
+            transition: transform .2s;
+            line-height: 1;
+        }
+
+        .fav-btn:hover {
+            transform: scale(1.25);
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 60px 20px;
+            font-family: 'Caveat', cursive;
+            font-size: 1.6rem;
+            color: var(--text-muted);
+            display: none;
+        }
+
+        /* SHOPPING LIST PAGE */
+        .shop-page {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            animation: pageIn .35s ease;
+        }
+
+        .shop-title {
+            font-family: 'Baloo 2', cursive;
+            font-size: 2rem;
+            margin-bottom: 6px;
+        }
+
+        .shop-sub {
+            font-family: 'Caveat', cursive;
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 28px;
+        }
+
+        .shop-recipe-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+
+        .shop-chip {
+            background: var(--card-bg);
+            border: 2px solid var(--border);
+            border-radius: 50px;
+            padding: 10px 20px;
+            font-size: .9rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 3px 3px 0 var(--shadow);
+        }
+
+        .shop-chip:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--shadow);
+        }
+
+        .shop-chip.active {
+            background: var(--saffron);
+            color: white;
+            border-color: var(--saffron);
+        }
+
+        .shop-list-box {
+            background: var(--card-bg);
+            border: 2px solid var(--border);
+            border-radius: 24px;
+            padding: 28px;
+            box-shadow: 5px 5px 0 var(--shadow);
+            margin-bottom: 24px;
+        }
+
+        .shop-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: .95rem;
+            transition: var(--transition);
+        }
+
+        .shop-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .shop-item:first-child {
+            padding-top: 0;
+        }
+
+        .shop-item.done .shop-name {
+            text-decoration: line-through;
+            opacity: .4;
+        }
+
+        .shop-item.done .shop-amt {
+            text-decoration: line-through;
+            opacity: .4;
+        }
+
+        /* ALIGNED SHOP BUTTONS */
+        .shop-btn-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 14px;
+            align-items: center;
+        }
+
+        .copy-btn {
+            background: var(--mint);
+            color: white;
+            font-size: 1.1rem;
+            padding: 14px;
+        }
+
+        .print-btn {
+            background: var(--sky);
+            color: white;
+            font-size: 1.1rem;
+            padding: 14px;
+        }
+
+        .clear-btn {
+            background: var(--card-bg);
+            color: var(--chili);
+            font-size: 1.1rem;
+            padding: 14px;
+        }
+
+        /* DETAIL PAGE */
+        .recipe-detail {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 30px 20px 60px;
+            animation: pageIn .35s ease;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--card-bg);
+            border: 2px solid var(--border);
+            border-radius: 50px;
+            padding: 10px 24px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 3px 3px 0 var(--shadow);
+            font-size: .95rem;
+            margin-bottom: 24px;
+            transition: var(--transition);
+            font-family: 'Nunito', sans-serif;
+            color: var(--ink);
+        }
+
+        .back-btn:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--shadow);
+        }
+
+        .recipe-hero {
+            background: var(--card-bg);
+            border: 2px solid var(--border);
+            border-radius: 24px;
+            padding: 36px;
+            margin-bottom: 28px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 5px 5px 0 var(--shadow);
+        }
+
+        /* Let's remove the chaotic hardcoded hero backgrounds and use a clean top accent instead */
+        .recipe-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: var(--saffron);
+        }
+
+        .hero-emoji {
+            font-size: 5.5rem;
+            float: right;
+            margin: -10px -10px 10px 20px;
+            animation: floatY 3s ease-in-out infinite;
+        }
+
+        .recipe-title {
+            font-family: 'Baloo 2', cursive;
+            font-size: 2.4rem;
+            line-height: 1.2;
+            margin-bottom: 4px;
+        }
+
+        .recipe-tagline {
+            font-family: 'Caveat', cursive;
+            font-size: 1.3rem;
+            color: var(--text-muted);
+            margin-bottom: 18px;
+        }
+
+        .hero-stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .stat-pill {
+            background: var(--page-bg);
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            padding: 6px 16px;
+            font-size: .85rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* ALIGNED HERO ACTION BUTTONS */
+        .hero-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        .hero-action-btn {
+            font-size: 1rem;
+            padding: 12px;
+            background: var(--card-bg);
+            color: var(--ink);
+        }
+
+        .hero-action-btn.cook-mode-btn {
+            background: var(--saffron);
+            color: white;
+            border-color: var(--saffron);
+        }
+
+        /* SPICE & SERVING CONTROLS */
+        .control-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+
+        @media(max-width: 768px) {
+            .control-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .control-box {
+            background: var(--card-bg);
+            border: 2px solid var(--border);
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: 4px 4px 0 var(--shadow);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .ctrl-title {
+            font-family: 'Baloo 2', cursive;
+            font-size: 1.2rem;
+        }
+
+        .ctrl-hint {
+            font-family: 'Caveat', cursive;
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+            line-height: 1.3;
+        }
+
+        .spice-btns {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .spice-btn {
+            background: var(--card-bg);
+            border: 2px solid var(--border);
+            border-radius: 50px;
+            padding: 10px 20px;
+            font-size: .9rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--text-muted);
+            font-family: 'Nunito', sans-serif;
+        }
+
+        .spice-btn:hover {
+            transform: translateY(-2px);
+            border-color: var(--chili);
+            color: var(--chili);
+        }
+
+        .spice-btn.on {
+            border-color: var(--chili);
+            color: white;
+            background: var(--chili);
+            box-shadow: 2px 2px 0 var(--shadow);
+        }
+
+        .spice-btn[data-s="mild"].on {
+            background: var(--turmeric);
+            border-color: var(--turmeric);
+            color: var(--ink);
+        }
+
+        .srv-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .presets {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .preset {
+            background: var(--card-bg);
+            border: 2px solid var(--border);
+            border-radius: 50px;
+            padding: 8px 16px;
+            font-size: .85rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--text-muted);
+            font-family: 'Nunito', sans-serif;
+        }
+
+        .preset:hover {
+            border-color: var(--saffron);
+            color: var(--saffron);
+        }
+
+        .preset.on {
+            background: var(--saffron);
+            border-color: var(--saffron);
+            color: white;
+            box-shadow: 2px 2px 0 var(--shadow);
+        }
+
+        .srv-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .stepper {
+            display: flex;
+            align-items: center;
+        }
+
+        .stp {
+            width: 42px;
+            height: 42px;
+            border: 2px solid var(--border);
+            background: var(--card-bg);
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            font-family: 'Baloo 2', cursive;
+            line-height: 1;
+            user-select: none;
+            color: var(--ink);
+        }
+
+        .stp:first-child {
+            border-radius: 12px 0 0 12px;
+        }
+
+        .stp:last-child {
+            border-radius: 0 12px 12px 0;
+        }
+
+        .stp:hover {
+            background: var(--turmeric);
+            color: var(--ink);
+        }
+
+        .stp:active {
+            background: var(--saffron);
+            color: white;
+        }
+
+        .stp:disabled {
+            opacity: .35;
+            cursor: not-allowed;
+        }
+
+        .srv-num {
+            min-width: 64px;
+            height: 42px;
+            border-top: 2px solid var(--border);
+            border-bottom: 2px solid var(--border);
+            background: var(--page-bg);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Baloo 2', cursive;
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--saffron);
+            line-height: 1.1;
+            transition: all .2s;
+        }
+
+        .mult-pill {
+            background: var(--turmeric);
+            border: 2px solid var(--border);
+            border-radius: 50px;
+            padding: 6px 16px;
+            font-size: .85rem;
+            font-weight: 800;
+            box-shadow: 2px 2px 0 var(--shadow);
+            color: var(--ink);
+        }
+
+        .mult-pill.pop {
+            animation: popIn .3s ease;
+        }
+
+        /* TWO-COL LAYOUT */
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1.1fr;
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        @media(max-width:768px) {
+            .two-col {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .box {
+            background: var(--card-bg);
+            border: 2px solid var(--border);
+            border-radius: 24px;
+            padding: 28px;
+            box-shadow: 4px 4px 0 var(--shadow);
+        }
+
+        .box-title {
+            font-family: 'Baloo 2', cursive;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px dashed var(--border);
+        }
+
+        /* INGREDIENTS */
+        .ing-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 10px 8px;
+            border-bottom: 1px solid rgba(128, 128, 128, 0.2);
+            font-size: 1rem;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        .ing-row:last-child {
+            border-bottom: none;
+        }
+
+        .ing-row:hover {
+            background: var(--ing-hover);
+            transform: translateX(4px);
+        }
+
+        .ing-row.ticked .ing-name,
+        .ing-row.ticked .amt {
+            text-decoration: line-through;
+            opacity: .4;
+        }
+
+        .chkbox {
+            width: 22px;
+            height: 22px;
+            border: 2px solid var(--border);
+            border-radius: 6px;
+            flex-shrink: 0;
+            margin-top: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--card-bg);
+            font-size: .8rem;
+            transition: var(--transition);
+            font-weight: bold;
+        }
+
+        .ing-row.ticked .chkbox {
+            background: var(--mint);
+            border-color: var(--mint);
+            color: white;
+        }
+
+        .amt {
+            min-width: 85px;
+            font-weight: 800;
+            color: var(--chili);
+            font-size: 1rem;
+            transition: color .2s;
+        }
+
+        .amt.flash {
+            animation: flash .4s ease;
+        }
+
+        .ing-name {
+            color: var(--ink);
+            flex: 1;
+            line-height: 1.4;
+        }
+
+        .muted-amt {
+            min-width: 85px;
+            font-size: .85rem;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        .sub-hint {
+            font-size: .75rem;
+            color: var(--sky);
+            cursor: pointer;
+            margin-left: 8px;
+            font-weight: 800;
+            background: rgba(51, 154, 240, 0.1);
+            padding: 2px 8px;
+            border-radius: 10px;
+        }
+
+        .sub-tooltip {
+            display: none;
+            background: var(--card-bg);
+            color: var(--ink);
+            font-size: .85rem;
+            padding: 8px 12px;
+            border-radius: 12px;
+            margin-top: 8px;
+            border: 2px solid var(--border);
+            box-shadow: 3px 3px 0 var(--shadow);
+        }
+
+        .sub-tooltip.show {
+            display: block;
+        }
+
+        /* STEPS */
+        .steps-box {
+            background: var(--card-bg);
+            border: 2px solid var(--border);
+            border-radius: 24px;
+            padding: 28px;
+            box-shadow: 4px 4px 0 var(--shadow);
+            margin-bottom: 24px;
+        }
+
+        .step-row {
+            display: flex;
+            gap: 16px;
+            padding: 18px 12px;
+            border-bottom: 2px dashed var(--border);
+            cursor: pointer;
+            border-radius: 12px;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .step-row:last-child {
+            border-bottom: none;
+        }
+
+        .step-row:hover {
+            background: var(--step-hover);
+            transform: translateX(4px);
+        }
+
+        .step-row.done {
+            opacity: .5;
+        }
+
+        .step-n {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid var(--border);
+            background: var(--page-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Baloo 2', cursive;
+            font-size: 1.1rem;
+            font-weight: bold;
+            flex-shrink: 0;
+            transition: var(--transition);
+        }
+
+        .step-row.done .step-n {
+            background: var(--mint);
+            color: white;
+            border-color: var(--mint);
+        }
+
+        .step-t {
+            font-family: 'Baloo 2', cursive;
+            font-size: 1.15rem;
+            margin-bottom: 6px;
+        }
+
+        .step-s {
+            font-size: .95rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .step-timer {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--turmeric);
+            border: 2px solid var(--border);
+            border-radius: 50px;
+            padding: 6px 14px;
+            font-size: .8rem;
+            font-weight: 800;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: var(--transition);
+            box-shadow: 2px 2px 0 var(--shadow);
+            color: var(--ink);
+        }
+
+        .step-timer:hover {
+            transform: translate(-1px, -2px);
+            box-shadow: 3px 3px 0 var(--shadow);
+        }
+
+        .step-timer.running {
+            background: var(--chili);
+            color: white;
+            border-color: var(--chili);
+            animation: pulse 1s infinite;
+        }
+
+        .step-timer.done-t {
+            background: var(--mint);
+            color: white;
+            border-color: var(--mint);
+        }
+
+        /* NOTES & PROGRESS */
+        .prog-block {
+            background: var(--card-bg);
+            border: 2px solid var(--border);
+            border-radius: 24px;
+            padding: 28px;
+            box-shadow: 4px 4px 0 var(--shadow);
+            text-align: center;
+        }
+
+        .prog-bar-wrap {
+            background: var(--page-bg);
+            border: 2px solid var(--border);
+            border-radius: 20px;
+            height: 12px;
+            margin: 14px 0 10px;
+            overflow: hidden;
+        }
+
+        .prog-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--chili), var(--turmeric));
+            border-radius: 20px;
+            transition: width .4s ease;
+        }
+
+        .notes-box {
+            background: var(--notes-bg);
+            border: 2px solid var(--notes-border);
+            border-radius: 24px;
+            padding: 28px;
+            position: relative;
+            box-shadow: 4px 4px 0 var(--notes-border);
+        }
+
+        .notes-box::before {
+            content: '📌';
+            position: absolute;
+            top: -16px;
+            left: 24px;
+            font-size: 1.8rem;
+        }
+
+        .notes-title {
+            font-family: 'Baloo 2', cursive;
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--chai);
+        }
+
+        .notes-text {
+            font-family: 'Caveat', cursive;
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .personal-notes {
+            margin-top: 18px;
+            border-top: 1px dashed var(--notes-border);
+            padding-top: 14px;
+        }
+
+        .personal-notes-label {
+            font-size: .85rem;
+            font-weight: 800;
+            color: var(--chai);
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .personal-notes-ta {
+            width: 100%;
+            border: 2px dashed var(--notes-border);
+            border-radius: 12px;
+            padding: 12px 14px;
+            font-family: 'Caveat', cursive;
+            font-size: 1.1rem;
+            background: rgba(255, 255, 255, .4);
+            color: var(--ink);
+            resize: none;
+            outline: none;
+            min-height: 80px;
+        }
+
+        [data-theme="dark"] .personal-notes-ta {
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .personal-notes-ta:focus {
+            border-style: solid;
+        }
+
+        /* NUTRITION QUICK VIEW */
+        .nutrition-bar {
+            background: var(--card-bg);
+            border: 2px solid var(--border);
+            border-radius: 20px;
+            padding: 20px 24px;
+            box-shadow: 4px 4px 0 var(--shadow);
+            margin-bottom: 24px;
+        }
+
+        .nutrition-title {
+            font-family: 'Baloo 2', cursive;
+            font-size: 1.2rem;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nutr-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 12px;
+        }
+
+        .nutr-pill {
+            background: var(--page-bg);
+            border: 2px solid var(--border);
+            border-radius: 16px;
+            padding: 14px;
+            text-align: center;
+        }
+
+        .nutr-val {
+            font-family: 'Baloo 2', cursive;
+            font-size: 1.5rem;
+            color: var(--saffron);
+            line-height: 1.1;
+        }
+
+        .nutr-lbl {
+            font-size: .75rem;
+            color: var(--text-muted);
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            margin-top: 4px;
+        }
+
+        /* RATING */
+        .rating-box {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 14px;
+        }
+
+        .star-btn {
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            transition: transform .15s;
+            padding: 0;
+            line-height: 1;
+        }
+
+        .star-btn:hover {
+            transform: scale(1.2);
+        }
+
+        .hint {
+            text-align: center;
+            font-family: 'Caveat', cursive;
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+        }
+
+        /* COOK MODE OVERLAY */
+        .cook-mode-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            background: var(--page-bg);
+            overflow: auto;
+        }
+
+        /* Support for modern backdrop blur */
+        @supports (backdrop-filter: blur(8px)) {
+            .cook-mode-overlay {
+                background: rgba(var(--page-bg-rgb, 255, 249, 240), 0.95);
+                backdrop-filter: blur(10px);
+            }
+
+            [data-theme="dark"] .cook-mode-overlay {
+                background: rgba(17, 24, 39, 0.95);
+            }
+        }
+
+        .cook-mode-overlay.active {
+            display: flex;
+            flex-direction: column;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .cook-header {
+            background: var(--card-bg);
+            border-bottom: 2px solid var(--border);
+            padding: 18px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 4px 0 var(--shadow);
+        }
+
+        .cook-title {
+            font-family: 'Baloo 2', cursive;
+            font-size: 1.4rem;
+        }
+
+        .cook-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .cook-step-num {
+            font-family: 'Caveat', cursive;
+            font-size: 1.4rem;
+            color: var(--saffron);
+            margin-bottom: 12px;
+            font-weight: bold;
+        }
+
+        .cook-step-title {
+            font-family: 'Baloo 2', cursive;
+            font-size: clamp(2rem, 6vw, 3.5rem);
+            margin-bottom: 24px;
+            line-height: 1.2;
+        }
+
+        .cook-step-body {
+            font-size: clamp(1.1rem, 3vw, 1.6rem);
+            color: var(--text-muted);
+            max-width: 700px;
+            line-height: 1.7;
+        }
+
+        .cook-nav {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 40px;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .cook-nav-btn {
+            font-size: 1.2rem;
+            padding: 16px;
+            background: var(--saffron);
+            color: white;
+        }
+
+        .cook-nav-btn.prev {
+            background: var(--card-bg);
+            color: var(--ink);
+        }
+
+        .cook-progress {
+            width: 100%;
+            max-width: 500px;
+            margin-top: 40px;
+        }
+
+        .cook-dots {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 16px;
+        }
+
+        .cook-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--page-bg);
+            border: 2px solid var(--border);
+            transition: var(--transition);
+        }
+
+        .cook-dot.active {
+            background: var(--saffron);
+            border-color: var(--saffron);
+            transform: scale(1.2);
+        }
+
+        .cook-dot.done-d {
+            background: var(--mint);
+            border-color: var(--mint);
+        }
+
+        /* TOAST */
+        .toast {
+            position: fixed;
+            top: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-100px);
+            background: var(--ink);
+            color: var(--card-bg);
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 1rem;
+            z-index: 2000;
+            transition: transform .4s cubic-bezier(.34, 1.56, .64, 1);
+            pointer-events: none;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, .2);
+            text-align: center;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* URL HASH NAVIGATION INDICATOR */
+        .share-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--sky);
+            color: white;
+            border: 2px solid var(--border);
+            border-radius: 50px;
+            padding: 6px 16px;
+            font-size: .85rem;
+            font-weight: 800;
+            box-shadow: 3px 3px 0 var(--shadow);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .share-badge:hover {
+            transform: translate(-1px, -2px);
+            box-shadow: 4px 4px 0 var(--shadow);
+        }
+
+        /* PRINT STYLES */
+        @media print {
+
+            .nav-bar,
+            .back-btn,
+            .serving-control,
+            .spice-control,
+            .steps-box,
+            .hero-actions,
+            .fav-btn,
+            .theme-btn,
+            .cook-mode-overlay,
+            .toast,
+            .step-timer,
+            .random-btn,
+            .stats-bar {
+                display: none !important;
+            }
+
+            body {
+                background: white;
+                color: black;
+            }
+
+            .recipe-hero {
+                break-inside: avoid;
+                box-shadow: none;
+                border: 1px solid #ccc;
+            }
+
+            .box {
+                break-inside: avoid;
+                box-shadow: none;
+                border: 1px solid #ccc;
+            }
+        }
+
+        /* COVER FEATURES */
+        .cover-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            width: 100%;
+            max-width: 900px;
+            margin: 40px auto 0;
+            z-index: 1;
+        }
+
+        .feature-card {
+            background: var(--card-bg);
+            border: 2px solid var(--border);
+            border-radius: 24px;
+            padding: 24px;
+            text-align: center;
+            box-shadow: 4px 4px 0 var(--shadow);
+            transition: var(--transition);
+            cursor: default;
+        }
+
+        .feature-card:hover {
+            transform: translate(-2px, -4px);
+            box-shadow: 6px 8px 0 var(--shadow);
+        }
+
+        .feature-icon {
+            font-size: 2.8rem;
+            margin-bottom: 12px;
+        }
+
+        .feature-title {
+            font-family: 'Baloo 2', cursive;
+            font-size: 1.15rem;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .feature-desc {
+            font-size: .9rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* ABOUT DEV */
+        .about-dev {
+            width: 100%;
+            max-width: 800px;
+            margin: 50px auto 0;
+            background: var(--card-bg);
+            border: 2px solid var(--border);
+            border-radius: 24px;
+            padding: 32px;
+            box-shadow: 6px 6px 0 var(--saffron);
+            position: relative;
+            z-index: 1;
+        }
+
+        .about-tape {
+            display: inline-block;
+            background: var(--turmeric);
+            border-top: 1px solid rgba(0, 0, 0, .1);
+            border-bottom: 1px solid rgba(0, 0, 0, .1);
+            padding: 6px 24px;
+            transform: rotate(-1deg);
+            font-family: 'Caveat', cursive;
+            font-size: 1.1rem;
+            color: var(--ink);
+            margin-bottom: 20px;
+            position: absolute;
+            top: -18px;
+            left: 24px;
+            box-shadow: 2px 2px 0 var(--shadow);
+        }
+
+        .about-inner {
+            display: flex;
+            gap: 28px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        .dev-avatar {
+            font-size: 5.5rem;
+            flex-shrink: 0;
+            animation: floatY 5s ease-in-out infinite;
+        }
+
+        .dev-info {
+            flex: 1;
+            min-width: 240px;
+        }
+
+        .dev-name {
+            font-family: 'Baloo 2', cursive;
+            font-size: 1.5rem;
+            background: linear-gradient(135deg, var(--saffron), var(--chili));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .dev-bio {
+            font-size: .95rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 16px;
+            font-family: 'Nunito', sans-serif;
+        }
+
+        .dev-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .dev-tag {
+            background: var(--notes-bg);
+            border: 2px solid var(--border);
+            border-radius: 50px;
+            padding: 6px 16px;
+            font-size: .85rem;
+            font-weight: 800;
+            color: var(--ink);
+        }
+
+        .dev-note {
+            font-family: 'Caveat', cursive;
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            border-top: 1px dashed var(--border);
+            padding-top: 12px;
+            margin-top: 6px;
+        }
+
+        /* COVER PREVIEW */
+        .cover-preview-section {
+            width: 100%;
+            max-width: 960px;
+            margin: 40px auto 20px;
+            z-index: 1;
+        }
+
+        .preview-label {
+            font-family: 'Caveat', cursive;
+            font-size: 1.6rem;
+            color: var(--text-muted);
+            text-align: center;
+            margin-bottom: 18px;
+        }
+
+        .preview-scroll {
+            display: flex;
+            gap: 16px;
+            overflow-x: auto;
+            padding: 10px 8px 24px;
+            scrollbar-width: thin;
+            scrollbar-color: var(--saffron) transparent;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .preview-scroll::-webkit-scrollbar {
+            height: 6px;
+        }
+
+        .preview-scroll::-webkit-scrollbar-thumb {
+            background: var(--saffron);
+            border-radius: 10px;
+        }
+
+        .preview-mini {
+            background: var(--card-bg);
+            border: 2px solid var(--border);
+            border-radius: 20px;
+            padding: 20px 16px;
+            min-width: 160px;
+            max-width: 160px;
+            text-align: center;
+            box-shadow: 4px 4px 0 var(--shadow);
+            cursor: pointer;
+            transition: var(--transition);
+            flex-shrink: 0;
+        }
+
+        .preview-mini:hover {
+            transform: translate(-2px, -4px) rotate(-1deg);
+            box-shadow: 6px 8px 0 var(--shadow);
+        }
+
+        .preview-mini-e {
+            font-size: 2.8rem;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .preview-mini-name {
+            font-family: 'Baloo 2', cursive;
+            font-size: 1rem;
+            line-height: 1.3;
+        }
+
+        .preview-mini-time {
+            font-size: .8rem;
+            color: var(--text-muted);
+            margin-top: 6px;
+            font-weight: bold;
+        }
+
+        /* RECIPE OF THE DAY */
+        .rotd-section {
+            width: 100%;
+            max-width: 800px;
+            margin: 40px auto 0;
+            z-index: 1;
+        }
+
+        .rotd-label {
+            font-family: 'Caveat', cursive;
+            font-size: 1.5rem;
+            color: var(--text-muted);
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        .rotd-card {
+            background: linear-gradient(135deg, var(--notes-bg), var(--card-bg));
+            border: 2px solid var(--border);
+            border-radius: 24px;
+            padding: 28px;
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            box-shadow: 6px 6px 0 var(--saffron);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .rotd-card:hover {
+            transform: translate(-2px, -4px);
+            box-shadow: 8px 10px 0 var(--saffron);
+        }
+
+        .rotd-emoji {
+            font-size: 4.5rem;
+            flex-shrink: 0;
+            animation: floatY 4s ease-in-out infinite;
+        }
+
+        .rotd-content {
+            flex: 1;
+        }
+
+        .rotd-badge {
+            display: inline-block;
+            background: var(--saffron);
+            color: white;
+            border: 2px solid var(--border);
+            border-radius: 50px;
+            padding: 4px 14px;
+            font-size: .8rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            box-shadow: 2px 2px 0 var(--shadow);
+        }
+
+        .rotd-name {
+            font-family: 'Baloo 2', cursive;
+            font-size: 1.6rem;
+            line-height: 1.2;
+            margin-bottom: 4px;
+        }
+
+        .rotd-sub {
+            font-family: 'Caveat', cursive;
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+
+        .rotd-meta {
+            font-size: .85rem;
+            color: var(--text-muted);
+            font-weight: bold;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .rotd-arrow {
+            font-size: 2rem;
+            color: var(--saffron);
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        /* FUN FACTS TICKER */
+        .fun-ticker {
+            width: 100%;
+            max-width: 800px;
+            margin: 32px auto 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--card-bg);
+            border: 2px solid var(--border);
+            border-radius: 50px;
+            padding: 10px 20px;
+            box-shadow: 4px 4px 0 var(--shadow);
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .ticker-label {
+            font-size: 1.4rem;
+            flex-shrink: 0;
+        }
+
+        .ticker-track {
+            flex: 1;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .ticker-items {
+            display: flex;
+            gap: 0;
+            white-space: nowrap;
+            animation: tickerScroll 40s linear infinite;
+        }
+
+        .ticker-item {
+            padding: 0 40px;
+            font-family: 'Caveat', cursive;
+            font-size: 1.15rem;
+            color: var(--text-muted);
+        }
+
+        .fun-ticker:hover .ticker-items {
+            animation-play-state: paused;
+        }
+
+        @keyframes tickerScroll {
+            0% {
+                transform: translateX(0)
+            }
+
+            100% {
+                transform: translateX(-50%)
+            }
+        }
+
+        /* INDEX FOOTER */
+        .index-footer {
+            text-align: center;
+            padding: 50px 20px 60px;
+            border-top: 2px dashed var(--border);
+            margin-top: 50px;
+        }
+
+        .footer-emoji-row {
+            font-size: 2rem;
+            letter-spacing: 10px;
+            margin-bottom: 18px;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        .footer-text {
+            font-family: 'Baloo 2', cursive;
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .footer-sub {
+            font-family: 'Caveat', cursive;
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+        }
+
+        .footer-back-btn {
+            background: var(--card-bg);
+            border: 2px solid var(--border);
+            border-radius: 50px;
+            padding: 12px 32px;
+            font-family: 'Baloo 2', cursive;
+            font-size: 1.05rem;
+            cursor: pointer;
+            box-shadow: 4px 4px 0 var(--shadow);
+            transition: var(--transition);
+            color: var(--ink);
+            font-weight: bold;
+        }
+
+        .footer-back-btn:hover {
+            transform: translate(-2px, -3px);
+            box-shadow: 6px 7px 0 var(--shadow);
+            background: var(--turmeric);
+        }
+
+        /* SCROLL TO TOP */
+        .scroll-top {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 199;
+            background: var(--theme-btn);
+            color: var(--ink);
+            border: 2px solid var(--border);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            font-size: 1.4rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 4px 4px 0 var(--shadow);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .scroll-top.visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .scroll-top:hover {
+            transform: translate(-2px, -3px);
+            box-shadow: 6px 7px 0 var(--shadow);
+            background: var(--turmeric);
+        }
+
+        @media(max-width:600px) {
+            .nav-bar {
+                padding: 12px 16px;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 12px;
+            }
+
+            .nav-logo {
+                text-align: center;
+                font-size: 1.5rem;
+            }
+
+            .nav-actions {
+                justify-content: center;
+            }
+
+            .rotd-card {
+                flex-direction: column;
+                text-align: center;
+                gap: 16px;
+            }
+
+            .rotd-arrow {
+                display: none;
+            }
+
+            .rotd-meta {
+                justify-content: center;
+            }
+
+            .about-inner {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+            .dev-tags {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <button class="theme-btn" onclick="toggleTheme()" id="themeBtn" aria-label="Toggle dark mode">🌙 <span
+            id="themeBtnLabel">Dark</span></button>
+    <button class="scroll-top" id="scrollTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})"
+        aria-label="Scroll to top">↑</button>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast"></div>
+
+    <!-- COOK MODE OVERLAY -->
+    <div class="cook-mode-overlay" id="cookMode">
+        <div class="cook-header">
+            <div class="cook-title" id="cmTitle">Cook Mode</div>
+            <button class="btn nav-btn ghost" onclick="closeCookMode()">✕ Exit</button>
+        </div>
+        <div class="cook-body">
+            <div class="cook-step-num" id="cmNum"></div>
+            <div class="cook-step-title" id="cmStepTitle"></div>
+            <div class="cook-step-body" id="cmStepBody"></div>
+            <div class="cook-nav">
+                <button class="btn cook-nav-btn prev" onclick="cookNav(-1)" id="cmPrev">← Pichla</button>
+                <button class="btn cook-nav-btn" onclick="cookNav(1)" id="cmNext">Agla →</button>
+            </div>
+            <div class="cook-progress">
+                <div class="prog-bar-wrap">
+                    <div class="prog-bar" id="cmBar" style="width:0%"></div>
+                </div>
+                <div class="cook-dots" id="cmDots"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- COVER -->
+    <div id="cover" class="cover page active">
+        <div class="rangoli" style="top:-60px;left:-60px;">🌸</div>
+        <div class="rangoli" style="bottom:-60px;right:-60px;animation-direction:reverse;">🌸</div>
+        <div class="diyas">
+            <div class="steam-wrap">
+                <div class="steam"></div>
+                <div class="steam"></div>
+                <div class="steam"></div>
+            </div>
+            🍛 🫓 🍵 🥣 🧆
+        </div>
+        <div class="tape">~ ghar ka swad, roz ka nasta ~</div>
+        <h1>☀️ Subah Ka Swad</h1>
+        <p class="cover-sub">Your Desi Breakfast Recipe Book</p>
+        <div class="badges-wrap">
+            <div class="badge s">🇮🇳 100% Indian Pantry</div>
+            <div class="badge g">🌿 Everyday Ingredients</div>
+            <div class="badge c">⚡ 20 Recipes</div>
+            <div class="badge b">🔢 Live Serving Adjuster</div>
+        </div>
+        <button class="btn start-btn" onclick="showIndex()">🍽️ Khana Shuru Karo!</button>
+        <p class="cover-hint">Servings badlo → ingredients khud adjust ho jaate hain! ✨</p>
+
+        <!-- FEATURES SHOWCASE -->
+        <div class="cover-features">
+            <div class="feature-card">
+                <div class="feature-icon">🧮</div>
+                <div class="feature-title">Smart Serving Adjuster</div>
+                <div class="feature-desc">1 se 20 servings — ingredients automatically scale ho jaate hain</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🌶️</div>
+                <div class="feature-title">Spice Control</div>
+                <div class="feature-desc">Mild, Medium, ya Hot — apne taste ke hisaab se adjust karo</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">👨‍🍳</div>
+                <div class="feature-title">Cook Mode</div>
+                <div class="feature-desc">Step-by-step guided cooking with built-in timers</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🛒</div>
+                <div class="feature-title">Shopping List</div>
+                <div class="feature-desc">Multiple recipes ka saaman ek jagah — copy & print ready</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">❤️</div>
+                <div class="feature-title">Favourites & Ratings</div>
+                <div class="feature-desc">Apne pasandeeda recipes save karo aur rate karo</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📝</div>
+                <div class="feature-title">Personal Notes</div>
+                <div class="feature-desc">Har recipe par apne tips aur tricks note karo</div>
+            </div>
+        </div>
+
+        <!-- ABOUT DEV SECTION -->
+        <div class="about-dev">
+            <div class="about-tape">~ banane waale ke baare mein ~</div>
+            <div class="about-inner">
+                <div class="dev-avatar">👨‍💻</div>
+                <div class="dev-info">
+                    <div class="dev-name">Arpan — Developer & Food Enthusiast</div>
+                    <div class="dev-bio">
+                        Ek IT student jo coding aur cooking dono se pyaar karta hai! 🍳<br>
+                        "Subah Ka Swad" banaya gaya hai us feeling ko capture karne ke liye — jab ghar ki subah ki
+                        khushboo aati hai aur chai ke saath nasta tyaar hota hai.
+                    </div>
+                    <div class="dev-tags">
+                        <span class="dev-tag">🎓 B.Tech IT</span>
+                        <span class="dev-tag">💻 Web Dev</span>
+                        <span class="dev-tag">🍳 Home Cook</span>
+                        <span class="dev-tag">☕ Coffee Lover</span>
+                    </div>
+                    <div class="dev-note">Built with ❤️ using vanilla HTML, CSS & JS — no frameworks, just passion!
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RECIPE OF THE DAY -->
+        <div class="rotd-section">
+            <div class="rotd-label">🌟 Aaj Ki Recipe 🌟</div>
+            <div class="rotd-card" id="rotdCard" onclick="">
+                <div class="rotd-emoji" id="rotdEmoji">🍛</div>
+                <div class="rotd-content">
+                    <div class="rotd-badge">Recipe of the Day</div>
+                    <div class="rotd-name" id="rotdName">Loading...</div>
+                    <div class="rotd-sub" id="rotdSub"></div>
+                    <div class="rotd-meta" id="rotdMeta"></div>
+                </div>
+                <div class="rotd-arrow">→</div>
+            </div>
+        </div>
+
+        <!-- RECIPE PREVIEW SCROLL -->
+        <div class="cover-preview-section">
+            <div class="preview-label">✨ Sab Recipes Ek Nazar Mein ✨</div>
+            <div class="preview-scroll" id="coverPreview"></div>
+        </div>
+
+        <!-- FUN FACTS TICKER -->
+        <div class="fun-ticker">
+            <div class="ticker-label">💡</div>
+            <div class="ticker-track">
+                <div class="ticker-items" id="tickerItems"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- INDEX PAGE -->
+    <div id="indexPage" class="page">
+        <div class="nav-bar">
+            <div class="nav-logo" onclick="showCover()">☀️ Subah Ka Swad</div>
+            <div class="nav-actions">
+                <button class="btn nav-btn ghost" onclick="showShopPage()" aria-label="Shopping list">🛒 List</button>
+                <button class="btn random-btn" onclick="openRandom()" aria-label="Random recipe">🎲 Random</button>
+                <button class="btn nav-btn" onclick="showCover()" aria-label="Go home">🏠 Ghar</button>
+            </div>
+        </div>
+
+        <div class="search-wrap">
+            <input class="search-input" id="searchInput" type="text" placeholder="🔍 Recipe dhundo..."
+                oninput="applyFilters()" aria-label="Search recipes">
+            <div class="filter-pills">
+                <button class="fpill on" data-f="all" onclick="setFilter('all')">All</button>
+                <button class="fpill" data-f="veg" onclick="setFilter('veg')">🌿 Veg</button>
+                <button class="fpill" data-f="protein" onclick="setFilter('protein')">💪 Protein</button>
+                <button class="fpill" data-f="quick" onclick="setFilter('quick')">⚡ Quick</button>
+                <button class="fpill" data-f="budget" onclick="setFilter('budget')">💰 Budget</button>
+                <button class="fpill" data-f="south" onclick="setFilter('south')">🌴 South</button>
+                <button class="fpill" data-f="sweet" onclick="setFilter('sweet')">🍬 Sweet</button>
+            </div>
+            <select class="sort-select" id="sortSelect" onchange="applyFilters()" aria-label="Sort recipes">
+                <option value="default">📋 Default</option>
+                <option value="time-asc">⏱ Quickest First</option>
+                <option value="time-desc">🕐 Slowest First</option>
+                <option value="rating">⭐ Highest Rated</option>
+            </select>
+        </div>
+
+        <div class="stats-bar">
+            <div class="stat-chip">📖 <span id="totalCount">0</span> recipes</div>
+            <div class="stat-chip">❤️ <span id="favCount">0</span> favourites</div>
+            <div class="stat-chip">✅ <span id="completedCount">0</span> cooked</div>
+        </div>
+
+        <div class="index-page">
+            <div class="favs-section" id="favsSection" style="display:none;">
+                <div class="section-label">❤️ Tumhare Favourites</div>
+                <div class="favs-row" id="favsRow"></div>
+            </div>
+            <div class="divider"><span>✨ Aaj Ka Nasta ✨</span></div>
+            <div class="recipe-grid" id="recipeGrid"></div>
+            <div class="no-results" id="noResults">😅 Koi recipe nahi mili! Try karo kuch aur...</div>
+
+            <!-- INDEX FOOTER -->
+            <div class="index-footer">
+                <div class="footer-emoji-row">🍛 🫓 🍵 🥣 🧆 ☕ 🥞 🍳</div>
+                <div class="footer-text">Made with ❤️ by <strong>Arpan</strong> — Subah Ka Swad © 2026</div>
+                <div class="footer-sub">Vanilla HTML • CSS • JS — No frameworks, just desi passion!</div>
+                <button class="btn footer-back-btn" onclick="showCover()">🏠 Cover Pe Wapas Jao</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SHOPPING LIST PAGE -->
+    <div id="shopPage" class="page">
+        <div class="nav-bar">
+            <div class="nav-logo">🛒 Shopping List</div>
+            <button class="btn nav-btn" onclick="showIndex()">← Wapas</button>
+        </div>
+        <div class="shop-page">
+            <div class="shop-title">🛒 Shopping List</div>
+            <div class="shop-sub">Recipes chunkar ek saath saaman dekho!</div>
+            <div class="shop-recipe-list" id="shopRecipeList"></div>
+            <div class="shop-list-box" id="shopListBox">
+                <div style="text-align:center;font-family:'Caveat',cursive;font-size:1.3rem;color:var(--text-muted);">
+                    Upar se recipes chunno ✨</div>
+            </div>
+            <div class="shop-btn-row">
+                <button class="btn copy-btn" onclick="copyShopList()">📋 Copy List</button>
+                <button class="btn print-btn" onclick="window.print()">🖨️ Print</button>
+                <button class="btn clear-btn" onclick="clearShopList()">🗑️ Clear</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- DETAIL PAGE -->
+    <div id="detailPage" class="page">
+        <div class="nav-bar">
+            <div class="nav-logo" onclick="showCover()">☀️ Subah Ka Swad</div>
+            <div class="nav-actions">
+                <button class="btn nav-btn ghost" id="shareBtn" onclick="shareRecipe()" aria-label="Share recipe">🔗
+                    Share</button>
+                <button class="btn nav-btn" onclick="showIndex()">📖 Sab Recipes</button>
+            </div>
+        </div>
+        <div class="recipe-detail" id="recipeDetail"></div>
+    </div>
+
+    <script>
+        /* ══════════════════════════════════════════
+           RECIPE DATA — 20 RECIPES
+        ══════════════════════════════════════════ */
+        const R = [
+            {
+                name: "Poha", sub: "Kanda-Tomato Style",
+                tag: "Light, fluffy flattened rice with onion, peanuts & spices — India's most beloved breakfast! 🌟",
+                e: "🍚", base: 2, time: "15 min", diff: "Super Easy", tags: ["veg", "quick", "budget"],
+                cal: 220, protein: 6, carbs: 38, fat: 7,
+                subs: { "Poha (flattened rice)": "Thin sev ya cooked rice", "Peanuts (moongfali)": "Roasted chana ya cashews", "Curry leaves (kadi patta)": "Dried methi ya skip kar sakte ho" },
+                ings: [
+                    { n: "Poha (flattened rice)", a: 2, u: "cups" }, { n: "Onion (finely chopped)", a: 1, u: "medium" }, { n: "Tomato (finely chopped)", a: 1, u: "medium" },
+                    { n: "Green chillies", a: 2, u: "", spice: true }, { n: "Peanuts (moongfali)", a: 0.25, u: "cup" }, { n: "Curry leaves (kadi patta)", a: 10, u: "leaves" },
+                    { n: "Mustard seeds (rai)", a: 0.5, u: "tsp" }, { n: "Turmeric (haldi)", a: 0.5, u: "tsp" }, { n: "Sugar", a: 1, u: "tsp" },
+                    { n: "Oil", a: 2, u: "tbsp" }, { n: "Lemon", a: 1, u: "" }, { n: "Salt", a: 0, u: "", f: "taste" }, { n: "Fresh coriander (garnish)", a: 2, u: "tbsp", f: "garnish" },
+                ],
+                steps: [
+                    { t: "Wash the poha", s: "Rinse poha in a sieve under water for 30 sec. Shake and drain for 5 min — damp but not soggy. Add salt, turmeric, and sugar; mix gently." },
+                    { t: "Roast the peanuts", s: "Heat oil in a kadhai. Add peanuts and roast until golden and crunchy, about 2–3 min. Remove and set aside.", time: 3 },
+                    { t: "Tadka time!", s: "In the same kadhai, splutter mustard seeds, add curry leaves and green chillies — they crackle! Add onion and sauté until golden, ~3 min.", time: 3 },
+                    { t: "Add tomato", s: "Add chopped tomato. Cook 2 min until slightly soft but still with bite.", time: 2 },
+                    { t: "Mix everything", s: "Add soaked poha and roasted peanuts. Mix gently on low flame for 2 min until heated through.", time: 2 },
+                    { t: "Serve hot!", s: "Garnish with coriander. Squeeze half a lemon. Serve with hot chai! ☕" },
+                ],
+                notes: "The secret: only damp poha, not soggy! Add boiled potato for extra filling or sev on top for crunch. 🥜"
+            },
+            {
+                name: "Anda Bhurji", sub: "Masala Scrambled Eggs",
+                tag: "Spicy masaledar scrambled eggs with onion, tomato & green chillies — done in 10 minutes! 🌶️",
+                e: "🍳", base: 2, time: "10 min", diff: "Super Easy", tags: ["protein", "quick", "budget"],
+                cal: 280, protein: 18, carbs: 8, fat: 18,
+                subs: { "Eggs (ande)": "Tofu scramble for vegan version", "Oil or desi ghee": "Butter bhi chalega!" },
+                ings: [
+                    { n: "Eggs (ande)", a: 4, u: "" }, { n: "Onion (finely chopped)", a: 1, u: "large" }, { n: "Tomatoes (finely chopped)", a: 2, u: "medium" },
+                    { n: "Green chillies", a: 2, u: "", spice: true }, { n: "Ginger-garlic paste", a: 0.5, u: "tsp" }, { n: "Turmeric (haldi)", a: 0.5, u: "tsp" },
+                    { n: "Red chilli powder", a: 0.5, u: "tsp", spice: true }, { n: "Garam masala", a: 0.5, u: "tsp" }, { n: "Oil or desi ghee", a: 2, u: "tbsp" },
+                    { n: "Bread / pav (for serving)", a: 4, u: "slices" }, { n: "Salt", a: 0, u: "", f: "taste" }, { n: "Fresh coriander (garnish)", a: 2, u: "tbsp", f: "garnish" },
+                ],
+                steps: [
+                    { t: "Beat the eggs", s: "Crack eggs into a bowl, add a pinch of salt and beat well until frothy. Set aside." },
+                    { t: "Cook the masala", s: "Heat oil/ghee. Sauté onion until golden (~4 min). Add ginger-garlic paste and cook 1 min until raw smell disappears.", time: 5 },
+                    { t: "Add tomatoes & spices", s: "Add tomatoes, chillies, turmeric, and red chilli powder. Cook until oil separates and masala is thick, ~4–5 min.", time: 5 },
+                    { t: "Add the eggs", s: "Pour beaten eggs over the masala. Let sit 10 sec, then scramble gently creating soft chunks. Cook until just done — not dry!" },
+                    { t: "Finish & serve", s: "Sprinkle garam masala and fresh coriander. Serve immediately hot with pav or roti! 🔥" },
+                ],
+                notes: "Cook the masala really well first — thick and fragrant. Don't overcook the eggs! Add capsicum or leftover sabzi for a twist. Best with buttered pav. 🍞"
+            },
+            {
+                name: "Dahi Chura", sub: "Bihar's Power Breakfast",
+                tag: "Chilled flattened rice with creamy curd, jaggery & banana — zero cooking, ready in 2 minutes! 🌾",
+                e: "🥣", base: 2, time: "5 min", diff: "Super Easy", tags: ["veg", "quick", "budget", "sweet"],
+                cal: 310, protein: 8, carbs: 60, fat: 4,
+                subs: { "Jaggery (grated gud) or sugar": "Honey bhi achi lagti hai" },
+                ings: [
+                    { n: "Poha / Chura (thin variety)", a: 2, u: "cups" }, { n: "Dahi (fresh curd)", a: 1.5, u: "cups" },
+                    { n: "Jaggery (grated gud) or sugar", a: 3, u: "tbsp" }, { n: "Ripe bananas (kela, sliced)", a: 2, u: "" },
+                    { n: "Roasted peanuts (optional)", a: 2, u: "tbsp" }, { n: "Warm milk (to soften if needed)", a: 3, u: "tbsp" },
+                    { n: "Cardamom powder (elaichi)", a: 0, u: "pinch", f: "taste" },
+                ],
+                steps: [
+                    { t: "Soften the poha", s: "Sprinkle warm milk or water over thin poha. Mix gently with hands — it softens in ~2 min. Just moisten, don't soak.", time: 2 },
+                    { t: "Add the dahi", s: "Pour cold dahi over softened poha. Mix gently until combined. The poha absorbs the curd beautifully." },
+                    { t: "Sweeten it", s: "Add grated jaggery or sugar. Mix well. Taste and adjust sweetness." },
+                    { t: "Top & serve", s: "Top with sliced banana, roasted peanuts, and a pinch of cardamom. Eat immediately while fresh! 😍" },
+                ],
+                notes: "Bihar's humble, beloved breakfast — simple and incredibly satisfying. Thin patla chura works best. Replace banana with papaya, apple, or chikoo. Perfect in summers! 🌞"
+            },
+            {
+                name: "Bread Upma", sub: "Leftover Bread Magic",
+                tag: "Crumbled bread cooked with onion, veggies & spices — perfect for day-old bread, 12 minutes! 🍞",
+                e: "🫓", base: 2, time: "12 min", diff: "Easy", tags: ["veg", "quick", "budget"],
+                cal: 240, protein: 7, carbs: 35, fat: 9,
+                subs: { "Bread slices (any type)": "Leftover roti bhi kaam karta hai!" },
+                ings: [
+                    { n: "Bread slices (any type)", a: 7, u: "slices" }, { n: "Onion (finely chopped)", a: 1, u: "large" },
+                    { n: "Tomato (chopped)", a: 1, u: "medium" }, { n: "Capsicum / Shimla mirch", a: 0.5, u: "cup" },
+                    { n: "Green chillies", a: 2, u: "", spice: true }, { n: "Curry leaves (kadi patta)", a: 10, u: "leaves" },
+                    { n: "Mustard seeds (rai)", a: 0.5, u: "tsp" }, { n: "Turmeric (haldi)", a: 0.5, u: "tsp" },
+                    { n: "Oil", a: 2, u: "tbsp" }, { n: "Lemon juice", a: 1, u: "tbsp" },
+                    { n: "Salt", a: 0, u: "", f: "taste" }, { n: "Fresh coriander (garnish)", a: 2, u: "tbsp", f: "garnish" },
+                ],
+                steps: [
+                    { t: "Crumble the bread", s: "Tear bread into ~2cm pieces. Don't make too fine — some texture is good." },
+                    { t: "Make the tadka", s: "Heat oil. Splutter mustard seeds, add curry leaves and chillies. Add onion and sauté until golden.", time: 4 },
+                    { t: "Add veggies", s: "Add tomato and capsicum. Cook 3–4 min until soft. Add turmeric and salt. Mix well.", time: 4 },
+                    { t: "Add the bread", s: "Add crumbled bread. Toss gently on medium heat for 2–3 min until coated in masala and lightly toasted.", time: 3 },
+                    { t: "Serve!", s: "Squeeze lemon juice, garnish with coriander. Serve hot immediately with chai! ☕" },
+                ],
+                notes: "Tastes even better with slightly stale bread! Add boiled peas, sweet corn, or any leftover sabzi. For extra protein, scramble an egg in while cooking. Add grated coconut for a South Indian touch! 🥥"
+            },
+            {
+                name: "Moong Dal Chilla", sub: "Protein Pancake",
+                tag: "Crispy lentil pancakes packed with protein — a healthy powerhouse that fills you for hours! 💪",
+                e: "🥞", base: 3, time: "20 min", diff: "Easy", tags: ["protein", "veg", "budget"],
+                cal: 180, protein: 14, carbs: 22, fat: 5,
+                subs: { "Moong dal (soaked)": "Chana dal ya mix dal" },
+                ings: [
+                    { n: "Moong dal (soaked 30 min)", a: 1, u: "cup" }, { n: "Onion (finely chopped)", a: 1, u: "medium" },
+                    { n: "Tomato (finely chopped)", a: 1, u: "medium" }, { n: "Green chillies", a: 2, u: "", spice: true },
+                    { n: "Ginger (adrak, grated)", a: 1, u: "tsp" }, { n: "Cumin seeds (jeera)", a: 0.5, u: "tsp" },
+                    { n: "Turmeric (haldi)", a: 0.5, u: "tsp" }, { n: "Red chilli powder", a: 0.5, u: "tsp", spice: true },
+                    { n: "Fresh coriander (chopped)", a: 2, u: "tbsp" }, { n: "Water for batter", a: 0.5, u: "cup" },
+                    { n: "Oil for tawa", a: 2, u: "tsp" }, { n: "Salt", a: 0, u: "", f: "taste" },
+                ],
+                steps: [
+                    { t: "Make the batter", s: "Drain soaked moong dal. Blend with a little water into smooth batter — like dosa batter. Add ginger, turmeric, red chilli powder, cumin, and salt." },
+                    { t: "Add vegetables", s: "Add chopped onion, tomato, chillies, and coriander into the batter. Stir well. If too thick, add a splash of water." },
+                    { t: "Heat the tawa", s: "Heat flat tawa or non-stick pan on medium heat. Grease with oil — use a cut onion for the classic technique!", time: 2 },
+                    { t: "Make chillas", s: "Pour one ladle of batter and spread in a circular motion like dosa. Drizzle oil on the sides. Cook 2–3 min until golden.", time: 3 },
+                    { t: "Flip & cook", s: "Flip carefully and cook other side 1–2 min until crispy and golden.", time: 2 },
+                    { t: "Serve hot!", s: "Serve with green chutney, ketchup, or dahi! Perfect with chai ☕" },
+                ],
+                notes: "Soak dal well for smoother batter. Add grated carrot, palak, or paneer for variety. No blender? Pressure cook and mash. Great for tiffin too! 🍱"
+            },
+            {
+                name: "Roti PB Roll", sub: "No-Cook Energy Roll",
+                tag: "Leftover roti spread with peanut butter, banana & jaggery — fastest energy breakfast ever! 🌯",
+                e: "🌯", base: 2, time: "5 min", diff: "Super Easy", tags: ["quick", "budget", "protein"],
+                cal: 340, protein: 10, carbs: 48, fat: 12,
+                subs: { "Peanut butter (mungfali paste)": "Almond butter ya tahini" },
+                ings: [
+                    { n: "Leftover rotis / thin chapati", a: 4, u: "" }, { n: "Peanut butter (mungfali paste)", a: 4, u: "tbsp" },
+                    { n: "Ripe bananas (kela)", a: 2, u: "" }, { n: "Jaggery (grated gud) or honey", a: 1, u: "tbsp" },
+                    { n: "Cinnamon powder (dalchini)", a: 0, u: "pinch", f: "taste" },
+                ],
+                steps: [
+                    { t: "Warm the roti", s: "Warm each roti on tawa for 20 sec per side until soft and pliable.", time: 1 },
+                    { t: "Spread peanut butter", s: "Spread 1–2 tbsp peanut butter generously. Drizzle jaggery or honey on top. Add a pinch of cinnamon if using." },
+                    { t: "Add banana", s: "Place a whole peeled banana at one edge of the roti." },
+                    { t: "Roll it up!", s: "Roll the roti tightly around the banana, burrito-style. Press the edge to seal. Cut diagonally in the middle." },
+                    { t: "Serve immediately!", s: "Eat right away! Perfect on-the-go. Great as school or office tiffin. 🚀" },
+                ],
+                notes: "The desi version of PB banana toast — made with everyday roti! Use any market peanut butter or blend roasted peanuts with a pinch of salt and oil. Perfect tiffin! 🎒"
+            },
+            {
+                name: "Sooji Upma", sub: "Classic South Indian Upma",
+                tag: "Soft savoury semolina cooked with veggies & spices — the wholesome South Indian morning classic! 🥜",
+                e: "🫕", base: 3, time: "20 min", diff: "Easy", tags: ["veg", "budget", "quick", "south"],
+                cal: 195, protein: 5, carbs: 33, fat: 6,
+                subs: { "Semolina / Sooji / Rava": "Vermicelli (sevai) works too!" },
+                ings: [
+                    { n: "Semolina / Sooji / Rava", a: 1, u: "cup" }, { n: "Water", a: 2.5, u: "cups" },
+                    { n: "Onion (finely chopped)", a: 1, u: "medium" }, { n: "Green chillies", a: 2, u: "", spice: true },
+                    { n: "Ginger (adrak, chopped)", a: 1, u: "tsp" }, { n: "Curry leaves (kadi patta)", a: 10, u: "leaves" },
+                    { n: "Mustard seeds (rai)", a: 0.5, u: "tsp" }, { n: "Urad dal / chana dal", a: 0.5, u: "tsp" },
+                    { n: "Peanuts (optional)", a: 0.25, u: "cup" }, { n: "Turmeric (haldi)", a: 0.5, u: "tsp" },
+                    { n: "Oil or ghee", a: 2, u: "tbsp" }, { n: "Lemon juice", a: 1, u: "tbsp" },
+                    { n: "Salt", a: 0, u: "", f: "taste" }, { n: "Fresh coriander (garnish)", a: 2, u: "tbsp", f: "garnish" },
+                ],
+                steps: [
+                    { t: "Dry roast the rava", s: "Roast sooji on medium heat, stirring continuously, for 3–4 min until slightly fragrant and golden. Remove and set aside.", time: 4 },
+                    { t: "Make the tadka", s: "Heat oil/ghee. Splutter mustard seeds, urad dal, and peanuts until golden. Add curry leaves, chillies, and ginger.", time: 2 },
+                    { t: "Sauté onion", s: "Add onion and sauté until golden, ~3 min.", time: 3 },
+                    { t: "Add water", s: "Add water, turmeric, and salt. Bring to a rolling boil.", time: 3 },
+                    { t: "Add rava", s: "Slowly add roasted rava while stirring continuously to avoid lumps. Reduce to low, cover and cook 2–3 min until water is absorbed.", time: 3 },
+                    { t: "Serve!", s: "Squeeze lemon juice, add fresh coriander. Serve hot with coconut chutney! 🌟" },
+                ],
+                notes: "Roast the rava well AND stir continuously when adding to boiling water — no lumps! Add any veggies you have — peas, carrot, beans, capsicum. More ghee = richer taste! 🫙"
+            },
+            {
+                name: "Masala Oats Khichdi", sub: "Savoury Oats",
+                tag: "Masala oats cooked khichdi-style with veggies — healthy, quick, filling & so comforting! 🌿",
+                e: "🥗", base: 2, time: "15 min", diff: "Easy", tags: ["veg", "quick", "protein"],
+                cal: 210, protein: 9, carbs: 32, fat: 7,
+                subs: { "Rolled oats": "Quick oats bhi chalenge" },
+                ings: [
+                    { n: "Rolled oats", a: 1, u: "cup" }, { n: "Onion (finely chopped)", a: 1, u: "medium" },
+                    { n: "Tomato (finely chopped)", a: 1, u: "medium" }, { n: "Mixed vegetables (peas, carrot)", a: 0.5, u: "cup" },
+                    { n: "Green chillies", a: 2, u: "", spice: true }, { n: "Ginger (adrak, grated)", a: 0.5, u: "tsp" },
+                    { n: "Cumin seeds (jeera)", a: 0.5, u: "tsp" }, { n: "Turmeric (haldi)", a: 0.25, u: "tsp" },
+                    { n: "Red chilli powder", a: 0.5, u: "tsp", spice: true }, { n: "Garam masala", a: 0.25, u: "tsp" },
+                    { n: "Water", a: 1.5, u: "cups" }, { n: "Oil or ghee", a: 1, u: "tbsp" },
+                    { n: "Lemon juice", a: 1, u: "tbsp" }, { n: "Salt", a: 0, u: "", f: "taste" },
+                    { n: "Fresh coriander (garnish)", a: 2, u: "tbsp", f: "garnish" },
+                ],
+                steps: [
+                    { t: "Make the tadka", s: "Heat oil/ghee. Splutter cumin seeds. Add ginger and chillies. Add onion and sauté until golden.", time: 4 },
+                    { t: "Cook the masala", s: "Add tomato, turmeric, and red chilli powder. Cook until tomato is soft and oil separates, ~3–4 min.", time: 4 },
+                    { t: "Add vegetables", s: "Add mixed vegetables. Cook for 2–3 min until slightly tender.", time: 3 },
+                    { t: "Add oats & water", s: "Add rolled oats and mix everything. Add water and salt. Stir well." },
+                    { t: "Cook covered", s: "Cover and cook on low heat for 3–4 min until oats absorb the water and are soft. Stir once halfway.", time: 4 },
+                    { t: "Serve!", s: "Add garam masala, lemon juice, and coriander. Serve hot with dahi on the side 🥣" },
+                ],
+                notes: "Upma's healthier cousin! Oats should be soft but not mushy. Use any fridge vegetables — zero-waste recipe. Scramble in a raw egg for extra protein. Kids love it with a dollop of dahi! 🧡"
+            },
+            {
+                name: "Besan Chilla", sub: "Crispy Gram Flour Pancake",
+                tag: "Crispy golden chilla made with besan, onion & spices — zero soaking, instant batter, incredible! ✨",
+                e: "🫔", base: 2, time: "15 min", diff: "Super Easy", tags: ["protein", "veg", "quick", "budget"],
+                cal: 170, protein: 9, carbs: 20, fat: 6,
+                subs: { "Besan (gram flour)": "Ragi flour ya mix kar sakte ho" },
+                ings: [
+                    { n: "Besan (gram flour)", a: 1, u: "cup" }, { n: "Onion (finely chopped)", a: 1, u: "medium" },
+                    { n: "Tomato (finely chopped)", a: 1, u: "medium" }, { n: "Green chillies (chopped)", a: 2, u: "", spice: true },
+                    { n: "Palak / Spinach (chopped)", a: 0.5, u: "cup" }, { n: "Ajwain (carom seeds)", a: 0.5, u: "tsp" },
+                    { n: "Turmeric (haldi)", a: 0.5, u: "tsp" }, { n: "Red chilli powder", a: 0.5, u: "tsp", spice: true },
+                    { n: "Water for batter", a: 0.75, u: "cup" }, { n: "Oil for cooking", a: 2, u: "tsp" }, { n: "Salt", a: 0, u: "", f: "taste" },
+                ],
+                steps: [
+                    { t: "Make the batter", s: "Mix besan, ajwain, turmeric, red chilli powder, and salt. Slowly add water and whisk to a smooth lump-free batter — like dosa batter consistency." },
+                    { t: "Add vegetables", s: "Add chopped onion, tomato, chillies, and palak. Mix well. Let batter rest 5 min.", time: 5 },
+                    { t: "Heat the tawa", s: "Heat flat tawa or non-stick pan on medium heat. Apply a few drops of oil.", time: 2 },
+                    { t: "Pour & spread", s: "Pour one ladle of batter and quickly spread into a thin round circle. Drizzle oil on the edges." },
+                    { t: "Cook both sides", s: "Cook 2–3 min until bottom is golden and edges lift easily. Flip and cook 1–2 min more until crispy.", time: 3 },
+                    { t: "Serve hot!", s: "Serve immediately with green chutney, achaar, or dahi! 🌿" },
+                ],
+                notes: "India's best-kept breakfast secret — high protein, no soaking required, 15 minutes! Ajwain aids digestion. Add a tbsp of dahi to the batter for a richer chilla. Great for diabetics too! 🧀"
+            },
+            {
+                name: "Banana Peanut Oatmeal", sub: "Desi Power Bowl",
+                tag: "Creamy oats in milk with banana, peanuts, jaggery & cardamom — the ultimate desi power breakfast! 🍌",
+                e: "🥜", base: 2, time: "10 min", diff: "Super Easy", tags: ["veg", "quick", "budget", "protein", "sweet"],
+                cal: 380, protein: 14, carbs: 52, fat: 14,
+                subs: { "Milk (doodh)": "Oat milk ya coconut milk bhi achi hai" },
+                ings: [
+                    { n: "Rolled oats", a: 1, u: "cup" }, { n: "Milk (doodh)", a: 2, u: "cups" },
+                    { n: "Ripe bananas (1 mashed + rest topping)", a: 2, u: "" }, { n: "Peanut butter or roasted peanuts", a: 3, u: "tbsp" },
+                    { n: "Jaggery powder (gur) or sugar", a: 1.5, u: "tbsp" }, { n: "Cardamom powder (elaichi)", a: 0.5, u: "tsp" },
+                    { n: "Grated coconut (nariyal) — optional", a: 2, u: "tbsp" }, { n: "Almonds or cashews (topping)", a: 2, u: "tbsp" },
+                    { n: "Salt", a: 0, u: "pinch", f: "taste" },
+                ],
+                steps: [
+                    { t: "Cook the oats", s: "Bring milk to a gentle boil. Add oats, salt, and cardamom powder. Stir and cook on medium-low for 4–5 min until soft and creamy.", time: 5 },
+                    { t: "Add banana", s: "Mash one banana directly into the oats — naturally sweetens and thickens the porridge!" },
+                    { t: "Add sweetener", s: "Add jaggery or sugar and stir until dissolved. Taste and adjust. Mix in peanut butter." },
+                    { t: "Serve & top", s: "Pour into bowls. Top with sliced banana, roasted peanuts, grated coconut, and nuts." },
+                    { t: "Enjoy warm!", s: "Best eaten hot! So warming on winter mornings or post-workout 💪" },
+                ],
+                notes: "Cook in milk (not water) for creamy richness. Mashed banana replaces most added sugar naturally. Add a pinch of haldi for anti-inflammatory benefits! Make it the night before — add extra milk when reheating. 🍎"
+            },
+            {
+                name: "Idli Sambhar", sub: "South Indian Classic",
+                tag: "Fluffy steamed rice cakes served with piping hot lentil sambhar — the ultimate South Indian comfort! 🌴",
+                e: "🍱", base: 4, time: "30 min", diff: "Medium", tags: ["veg", "south", "budget", "protein"],
+                cal: 160, protein: 6, carbs: 28, fat: 3,
+                subs: { "Idli batter (ready-made)": "Ghar pe bhi bana sakte ho", "Toor dal": "Moong dal bhi chalega" },
+                ings: [
+                    { n: "Idli batter (ready-made)", a: 3, u: "cups" }, { n: "Toor dal", a: 0.5, u: "cup" },
+                    { n: "Tomatoes (chopped)", a: 2, u: "medium" }, { n: "Onion (chopped)", a: 1, u: "medium" },
+                    { n: "Tamarind paste", a: 1, u: "tbsp" }, { n: "Sambhar powder", a: 2, u: "tbsp" },
+                    { n: "Mustard seeds (rai)", a: 0.5, u: "tsp" }, { n: "Curry leaves", a: 10, u: "leaves" },
+                    { n: "Dry red chillies", a: 2, u: "", spice: true }, { n: "Turmeric (haldi)", a: 0.5, u: "tsp" },
+                    { n: "Oil", a: 2, u: "tbsp" }, { n: "Salt", a: 0, u: "", f: "taste" },
+                    { n: "Fresh coriander", a: 2, u: "tbsp", f: "garnish" },
+                ],
+                steps: [
+                    { t: "Make the idli", s: "Grease idli moulds with oil. Pour batter and steam for 10–12 min until a toothpick comes out clean.", time: 12 },
+                    { t: "Cook the dal", s: "Pressure cook toor dal with turmeric and water for 3–4 whistles until soft. Mash well.", time: 15 },
+                    { t: "Make sambhar masala", s: "In a pan, heat oil. Splutter mustard seeds, curry leaves and dry red chillies. Add onion and sauté until pink." },
+                    { t: "Add tomatoes & spices", s: "Add tomatoes, sambhar powder, tamarind paste, and salt. Cook until tomato is mushy, ~5 min.", time: 5 },
+                    { t: "Combine dal", s: "Add cooked dal and water. Bring to boil, simmer 5 min. Adjust consistency and seasoning.", time: 5 },
+                    { t: "Serve!", s: "Unmould idlis onto a plate. Serve hot with sambhar and coconut chutney! 🥥" },
+                ],
+                notes: "Ready-made batter from the market works perfectly! Ferment homemade batter overnight. Real sambhar gets better with time — make extra. Best with coconut chutney on the side!"
+            },
+            {
+                name: "Rava Dosa", sub: "Instant Crispy Dosa",
+                tag: "Paper-thin crispy dosas made with sooji, rice flour & no fermentation — ready in 20 min! 🥞",
+                e: "🫓", base: 4, time: "25 min", diff: "Medium", tags: ["veg", "south", "quick", "budget"],
+                cal: 145, protein: 4, carbs: 26, fat: 4,
+                subs: { "Semolina (sooji)": "Regular dosa batter bhi chalega", "Rice flour": "Maida as backup" },
+                ings: [
+                    { n: "Semolina (sooji)", a: 0.5, u: "cup" }, { n: "Rice flour", a: 0.5, u: "cup" },
+                    { n: "All-purpose flour (maida)", a: 2, u: "tbsp" }, { n: "Cumin seeds (jeera)", a: 1, u: "tsp" },
+                    { n: "Black pepper (kali mirch)", a: 0.5, u: "tsp", spice: true }, { n: "Green chillies (finely chopped)", a: 2, u: "", spice: true },
+                    { n: "Ginger (adrak, grated)", a: 1, u: "tsp" }, { n: "Curry leaves (finely chopped)", a: 10, u: "leaves" },
+                    { n: "Onion (finely chopped)", a: 1, u: "medium" }, { n: "Fresh coriander", a: 2, u: "tbsp" },
+                    { n: "Water", a: 2.5, u: "cups" }, { n: "Salt", a: 0, u: "", f: "taste" }, { n: "Oil for cooking", a: 3, u: "tsp" },
+                ],
+                steps: [
+                    { t: "Make the batter", s: "Mix sooji, rice flour, maida, salt, cumin, pepper in a bowl. Slowly add water to make a very thin, watery batter." },
+                    { t: "Rest the batter", s: "Add ginger, chillies, curry leaves, onion, and coriander. Rest for 15–20 min — sooji absorbs water.", time: 20 },
+                    { t: "Heat tawa", s: "Heat a flat iron or non-stick tawa on high heat until very hot. Apply a drop of oil and spread with cut onion.", time: 3 },
+                    { t: "Pour the batter", s: "Pour batter from the edges inward in a swirling motion — don't spread! Fill holes with a little extra batter. Add oil on edges." },
+                    { t: "Cook until crispy", s: "Cook on medium-high for 2–3 min until edges turn golden and crispy. No need to flip rava dosa!", time: 3 },
+                    { t: "Serve!", s: "Fold and serve immediately with coconut chutney and sambhar! Best eaten straight off the tawa 🔥" },
+                ],
+                notes: "KEY: The batter must be very thin and watery — thinner than dosa batter! A very hot tawa is essential. Pour from height for those characteristic holes. Eat immediately — gets soggy if left!"
+            },
+            {
+                name: "Aloo Paratha", sub: "Stuffed Whole Wheat Flatbread",
+                tag: "Flaky whole wheat flatbread stuffed with spiced mashed potato — Sunday morning royalty! 👑",
+                e: "🫓", base: 3, time: "35 min", diff: "Medium", tags: ["veg", "budget", "protein"],
+                cal: 320, protein: 8, carbs: 48, fat: 11,
+                subs: { "Whole wheat flour (atta)": "Mix with maida for softer paratha", "Desi ghee": "Butter ya oil bhi chalega" },
+                ings: [
+                    { n: "Whole wheat flour (atta)", a: 2, u: "cups" }, { n: "Boiled potatoes (mashed)", a: 3, u: "medium" },
+                    { n: "Onion (finely chopped)", a: 1, u: "medium" }, { n: "Green chillies (finely chopped)", a: 2, u: "", spice: true },
+                    { n: "Ginger (adrak, grated)", a: 1, u: "tsp" }, { n: "Cumin seeds (jeera)", a: 0.5, u: "tsp" },
+                    { n: "Red chilli powder", a: 0.5, u: "tsp", spice: true }, { n: "Amchur (dry mango powder)", a: 0.5, u: "tsp" },
+                    { n: "Garam masala", a: 0.25, u: "tsp" }, { n: "Fresh coriander", a: 3, u: "tbsp" },
+                    { n: "Desi ghee for cooking", a: 3, u: "tbsp" }, { n: "Salt", a: 0, u: "", f: "taste" },
+                ],
+                steps: [
+                    { t: "Make the dough", s: "Mix atta with salt and water gradually to make a soft, smooth dough. Knead 5 min. Cover and rest 20 min.", time: 20 },
+                    { t: "Make the filling", s: "Mash boiled potatoes until smooth. Add onion, chillies, ginger, cumin, red chilli powder, amchur, garam masala, coriander, and salt. Mix well." },
+                    { t: "Stuff & seal", s: "Divide dough into golf-ball portions. Roll into 4-inch circle. Place filling in centre, bring edges together and seal like a dumpling. Press flat." },
+                    { t: "Roll carefully", s: "Roll stuffed ball gently into a 7–8 inch circle. Don't press too hard — filling should not burst." },
+                    { t: "Cook on tawa", s: "Heat tawa on medium. Place paratha, cook 1–2 min per side. Apply ghee generously on both sides. Cook until golden brown spots appear.", time: 4 },
+                    { t: "Serve!", s: "Serve hot with dahi, butter, achaar, or lassi! True Indian breakfast royalty 👑" },
+                ],
+                notes: "Boil potatoes and peel while hot — easier to mash. Seal the stuffed ball very carefully — no gaps! Rest the dough properly. Ghee makes all the difference in taste. Make extra filling for paratha rolls!"
+            },
+            {
+                name: "Sprout Chaat", sub: "Protein Power Breakfast",
+                tag: "Crunchy sprouted moong tossed with onion, tomato, lemon & chaat masala — no cooking needed! 🌱",
+                e: "🌱", base: 2, time: "8 min", diff: "Super Easy", tags: ["protein", "veg", "quick", "budget"],
+                cal: 140, protein: 12, carbs: 20, fat: 2,
+                subs: { "Sprouted moong (sabut moong)": "Chickpea sprouts bhi great hain", "Chaat masala": "Cumin + amchur mix" },
+                ings: [
+                    { n: "Sprouted moong (sabut moong)", a: 2, u: "cups" }, { n: "Onion (finely chopped)", a: 1, u: "small" },
+                    { n: "Tomato (finely chopped)", a: 1, u: "medium" }, { n: "Green chillies (chopped)", a: 1, u: "", spice: true },
+                    { n: "Cucumber (chopped)", a: 0.5, u: "cup" }, { n: "Lemon juice", a: 2, u: "tbsp" },
+                    { n: "Chaat masala", a: 1, u: "tsp" }, { n: "Roasted cumin powder", a: 0.5, u: "tsp" },
+                    { n: "Black salt (kala namak)", a: 0, u: "pinch", f: "taste" }, { n: "Fresh coriander", a: 2, u: "tbsp", f: "garnish" },
+                    { n: "Sev (optional topping)", a: 2, u: "tbsp" },
+                ],
+                steps: [
+                    { t: "Sprout the moong", s: "Soak sabut moong overnight. Drain, tie in a damp cloth, and keep warm for 8–12 hours until sprouts appear. (Or use pre-sprouted from market!)" },
+                    { t: "Optional light cook", s: "For easier digestion, steam sprouts for 2 min OR eat raw for maximum nutrition.", time: 2 },
+                    { t: "Mix everything", s: "In a bowl, combine sprouts, onion, tomato, chillies, and cucumber. Toss well." },
+                    { t: "Season", s: "Add lemon juice, chaat masala, cumin powder, black salt, and regular salt. Toss again." },
+                    { t: "Serve!", s: "Garnish with coriander and sev. Eat immediately for maximum crunch! 🌟" },
+                ],
+                notes: "Sprout your moong 2 days ahead and refrigerate — ready for quick mornings! Raw sprouts have maximum protein. Add boiled egg for extra protein boost. Perfect pre-workout breakfast!"
+            },
+            {
+                name: "Suji Halwa", sub: "Temple-Style Sweet Breakfast",
+                tag: "Golden roasted semolina cooked in ghee, sugar & cardamom — divine prasad for special mornings! 🪔",
+                e: "🍯", base: 4, time: "20 min", diff: "Easy", tags: ["veg", "sweet", "budget"],
+                cal: 290, protein: 4, carbs: 46, fat: 10,
+                subs: { "Desi ghee": "Butter gives slightly different flavour", "Sugar": "Jaggery for healthier version" },
+                ings: [
+                    { n: "Semolina (sooji/rava)", a: 1, u: "cup" }, { n: "Desi ghee", a: 4, u: "tbsp" },
+                    { n: "Sugar", a: 0.75, u: "cup" }, { n: "Water", a: 2.5, u: "cups" },
+                    { n: "Cardamom powder (elaichi)", a: 1, u: "tsp" }, { n: "Cashews (kaju)", a: 2, u: "tbsp" },
+                    { n: "Raisins (kishmish)", a: 2, u: "tbsp" }, { n: "Saffron (kesar) — optional", a: 0, u: "pinch", f: "taste" },
+                    { n: "Almonds (sliced, garnish)", a: 2, u: "tbsp", f: "garnish" },
+                ],
+                steps: [
+                    { t: "Roast the sooji", s: "Heat ghee in a heavy pan. Add sooji and roast on medium heat, stirring non-stop for 8–10 min until golden and fragrant.", time: 10 },
+                    { t: "Fry dry fruits", s: "Push sooji to the side, add cashews and raisins in the ghee. Fry until cashews are golden. Mix in.", time: 3 },
+                    { t: "Add hot water", s: "Boil water separately. Add slowly to roasted sooji — it'll splutter! Stir immediately and vigorously to avoid lumps.", time: 1 },
+                    { t: "Cook covered", s: "Cover and cook on low for 3–4 min until water is absorbed. Open and stir.", time: 4 },
+                    { t: "Add sugar", s: "Add sugar, cardamom, and saffron. Mix well. Cook 2–3 more min until sugar dissolves and halwa leaves the sides.", time: 3 },
+                    { t: "Serve!", s: "Serve hot garnished with sliced almonds! Best as prasad, festival breakfast, or cold winter morning treat 🙏" },
+                ],
+                notes: "Golden colour comes from well-roasted sooji — don't rush this step! Add hot water (not cold) to avoid lumps. Sooji halwa tastes best a few min after cooking — it thickens as it rests. More ghee = richer taste!"
+            },
+            {
+                name: "Namkeen Sewai", sub: "Savoury Vermicelli Upma",
+                tag: "Thin roasted vermicelli cooked with mustard tadka, veggies & peanuts — light yet filling morning treat! 🍝",
+                e: "🍜", base: 3, time: "15 min", diff: "Easy", tags: ["veg", "quick", "budget", "south"],
+                cal: 175, protein: 5, carbs: 30, fat: 5,
+                subs: { "Thin vermicelli (sewai)": "Sooji ya semiya pasta bhi chalega", "Peanuts": "Cashews ya skip kar sakte ho" },
+                ings: [
+                    { n: "Thin vermicelli (sewai / semiya)", a: 1.5, u: "cups" }, { n: "Onion (finely chopped)", a: 1, u: "medium" },
+                    { n: "Tomato (chopped)", a: 1, u: "medium" }, { n: "Green chillies", a: 2, u: "", spice: true },
+                    { n: "Peanuts", a: 3, u: "tbsp" }, { n: "Mustard seeds (rai)", a: 0.5, u: "tsp" },
+                    { n: "Curry leaves", a: 10, u: "leaves" }, { n: "Urad dal", a: 0.5, u: "tsp" },
+                    { n: "Turmeric (haldi)", a: 0.5, u: "tsp" }, { n: "Oil", a: 2, u: "tbsp" },
+                    { n: "Lemon juice", a: 1, u: "tbsp" }, { n: "Water", a: 2, u: "cups" },
+                    { n: "Salt", a: 0, u: "", f: "taste" }, { n: "Fresh coriander", a: 2, u: "tbsp", f: "garnish" },
+                ],
+                steps: [
+                    { t: "Dry roast vermicelli", s: "In a pan, dry roast the vermicelli on medium heat, stirring, for 2–3 min until golden brown. Remove and set aside.", time: 3 },
+                    { t: "Make the tadka", s: "Heat oil. Splutter mustard seeds and urad dal. Add peanuts, curry leaves, and chillies. Fry until peanuts are golden." },
+                    { t: "Add onion", s: "Add onion and sauté until golden, ~3 min.", time: 3 },
+                    { t: "Add tomato", s: "Add tomato and turmeric. Cook 2–3 min until soft.", time: 3 },
+                    { t: "Add vermicelli & water", s: "Add roasted vermicelli and salt. Add water, bring to boil, then reduce to low flame." },
+                    { t: "Cook covered", s: "Cover and cook 3–4 min until water is absorbed and vermicelli is cooked through.", time: 4 },
+                    { t: "Serve!", s: "Fluff with a fork. Squeeze lemon juice and top with coriander. Serve hot! 🌟" },
+                ],
+                notes: "KEY: Roast the sewai before cooking — it prevents mushiness and adds nuttiness! Don't overcook — it should be separate strands, not clumped. Add mixed vegetables for a heartier version. Great for kids' tiffin! 🍱"
+            },
+            {
+                name: "Paneer 65", sub: "Restaurant-Style Crispy Paneer",
+                tag: "Marinated paneer deep-fried to golden perfection, tossed with garlic, curry leaves & chillies — pure magic! 🧆",
+                e: "🧀", base: 4, time: "42 min", diff: "Medium", tags: ["protein", "veg"],
+                cal: 310, protein: 18, carbs: 14, fat: 22,
+                subs: { "Paneer": "Tofu works great too", "Corn flour": "Rice flour for extra crispiness", "Kashmiri red chilli pwd": "Regular chilli + paprika for colour" },
+                ings: [
+                    { n: "Paneer (cut into cubes)", a: 500, u: "g" },
+                    { n: "Ginger garlic paste", a: 15, u: "g" }, { n: "Kashmiri red chilli powder", a: 10, u: "g", spice: true },
+                    { n: "Turmeric powder (haldi)", a: 1, u: "g" }, { n: "Garam masala", a: 3, u: "g" },
+                    { n: "Black pepper powder", a: 2, u: "g", spice: true }, { n: "Lemon juice", a: 3, u: "ml" },
+                    { n: "Yogurt (dahi)", a: 60, u: "g" }, { n: "Corn flour (binding)", a: 240, u: "g" },
+                    { n: "Salt", a: 0, u: "", f: "taste" },
+                    { n: "Curry leaves (tempering)", a: 5, u: "g" }, { n: "Green chillies (tempering)", a: 6, u: "" },
+                    { n: "Garlic cloves (tempering)", a: 6, u: "g" }, { n: "Oil for deep frying", a: 500, u: "ml" },
+                ],
+                steps: [
+                    { t: "Marinate the paneer", s: "In a bowl, mix paneer cubes with ginger garlic paste, Kashmiri chilli powder, turmeric, garam masala, black pepper powder, lemon juice, yogurt, and salt. Mix gently and marinate for 30 minutes.", time: 30 },
+                    { t: "Coat with corn flour", s: "Just before frying, add corn flour to the marinated paneer and toss well until every piece is evenly coated." },
+                    { t: "Deep fry the paneer", s: "Heat oil to 175°C (350°F). Deep fry paneer in batches for 4–5 minutes until golden and crispy. Drain on paper towels.", time: 5 },
+                    { t: "Tempering (tadka)", s: "In a saucepan, heat 2 tsp oil. Add garlic cloves and green chillies — fry until golden. Add curry leaves and let them splutter.", time: 2 },
+                    { t: "Toss and serve!", s: "Add the deep-fried paneer to the tempering and toss well. Serve hot immediately! Pairs amazingly with mint chutney. 🔥" },
+                ],
+                notes: "Marinate for the full 30 minutes — it makes a huge difference! Oil must be hot before frying — test with a small piece first. Serve immediately for maximum crispiness. The tempering with curry leaves and garlic is the secret! 🧄"
+            },
+            {
+                name: "Cheese Garlic Bread", sub: "Soft & Gooey Homemade Rolls",
+                tag: "Homemade bread rolls baked with garlicky butter & melted cheese — pure comfort in every bite! 🧀🧄",
+                e: "🍞", base: 6, time: "52 min", diff: "Medium", tags: ["veg", "budget"],
+                cal: 380, protein: 12, carbs: 52, fat: 15,
+                subs: { "Instant yeast": "Active dry yeast — bloom in warm water first", "Unsalted butter": "Salted butter (skip extra salt)", "Cheese": "Any melting cheese — mozzarella, processed, or cheddar" },
+                ings: [
+                    { n: "Bread flour", a: 500, u: "g" }, { n: "Milk (warm)", a: 100, u: "ml" },
+                    { n: "Water (warm)", a: 150, u: "ml" }, { n: "Unsalted butter", a: 30, u: "g" },
+                    { n: "Instant yeast", a: 7, u: "g" }, { n: "Sugar", a: 24, u: "g" },
+                    { n: "Salt", a: 9, u: "g" },
+                    { n: "Butter (garlic butter)", a: 100, u: "g" }, { n: "Garlic cloves", a: 8, u: "" },
+                    { n: "Red chilli flakes", a: 10, u: "g", spice: true }, { n: "Fresh coriander (chopped)", a: 10, u: "g" },
+                    { n: "Cheese (grated)", a: 50, u: "g" },
+                ],
+                steps: [
+                    { t: "Activate the yeast", s: "In a bowl, combine warm water and warm milk. Add instant yeast and sugar, stir and let rest 5–10 minutes until frothy.", time: 10 },
+                    { t: "Make the dough", s: "In another large bowl, sieve bread flour and salt together. Add the yeast mixture and mix into a shaggy dough." },
+                    { t: "Add butter & knead", s: "Add unsalted butter and knead the dough for 8–10 minutes until smooth, soft, and slightly tacky. It should pass the windowpane test.", time: 10 },
+                    { t: "First proof", s: "Shape into a ball, cover with a damp cloth, and let it rest in a warm place for at least 1 hour until doubled in size.", time: 60 },
+                    { t: "Make garlic butter", s: "In a small bowl, mix softened butter with finely minced garlic, red chilli flakes, and chopped coriander. Set aside." },
+                    { t: "Shape the rolls", s: "Knock back the proofed dough. Divide and shape into rolls according to desired size. Arrange on a greased baking tray. Let rest 15 min.", time: 15 },
+                    { t: "First bake", s: "Bake at 220°C for 12–14 minutes until rolls are golden and fully cooked through.", time: 14 },
+                    { t: "Add garlic butter & cheese", s: "Remove from oven. Cut rolls open, generously apply garlic butter inside and on top, then sprinkle grated cheese all over." },
+                    { t: "Second bake", s: "Return to oven at 190°C for 7–8 minutes until the cheese is melted and bubbly. Cut open and serve hot! 🧀", time: 8 },
+                ],
+                notes: "Warm milk + water temp should be around 40°C — too hot kills the yeast! Knead well — good gluten = fluffy bread. Don't skip the second proof for airy rolls. Garlic butter quantity is generous by design — don't hold back! 😄"
+            },
+            {
+                name: "Paneer with White Sauce", sub: "Achari Paneer Style",
+                tag: "Succulent paneer marinated in yogurt & spices, seared and smothered in a creamy garlicky white sauce! 🤍",
+                e: "🍽️", base: 3, time: "35 min", diff: "Medium", tags: ["protein", "veg"],
+                cal: 340, protein: 22, carbs: 8, fat: 24,
+                subs: { "Paneer": "Tofu for a lighter version", "Milk (white sauce)": "Cream for richer sauce", "Cheese": "Skip for a lighter dish" },
+                ings: [
+                    { n: "Paneer", a: 400, u: "g" },
+                    { n: "Yogurt (dahi)", a: 80, u: "g" }, { n: "Ginger garlic paste", a: 8, u: "g" },
+                    { n: "Lemon juice", a: 5, u: "ml" }, { n: "Turmeric powder (haldi)", a: 2, u: "g" },
+                    { n: "Chilli powder", a: 10, u: "g", spice: true }, { n: "Coriander powder", a: 3, u: "g" },
+                    { n: "Garam masala", a: 3, u: "g" }, { n: "Salt", a: 0, u: "", f: "taste" },
+                    { n: "Garlic cloves (white sauce)", a: 3, u: "" }, { n: "Milk (white sauce)", a: 30, u: "ml" },
+                    { n: "Cheese (white sauce)", a: 30, u: "g" }, { n: "Oil (white sauce)", a: 8, u: "ml" },
+                    { n: "Fresh coriander (garnish)", a: 2, u: "tbsp", f: "garnish" },
+                ],
+                steps: [
+                    { t: "Marinate the paneer", s: "In a bowl, combine paneer cubes with yogurt, ginger garlic paste, lemon juice, turmeric, chilli powder, coriander powder, garam masala, and salt. Mix gently and let it rest for at least 15 minutes.", time: 15 },
+                    { t: "Make the white sauce", s: "In a blender, combine garlic cloves, milk, cheese, and oil. Blend until completely smooth and creamy. Set aside." },
+                    { t: "Sear the paneer", s: "Heat oil in a pan on high heat. Add the marinated paneer cubes. Sear on high heat until browned on the outside, then cover and cook on low heat until fully cooked through.", time: 8 },
+                    { t: "Add white sauce", s: "Pour the white sauce over the cooked paneer. Cover the pan and cook on low heat for 2 minutes until the sauce heats through and coats the paneer beautifully.", time: 2 },
+                    { t: "Garnish & serve!", s: "Garnish generously with fresh coriander. Serve hot with garlic naan or roti! A guaranteed crowd-pleaser. 🤍" },
+                ],
+                notes: "Don't skip marinating — the yogurt tenderises the paneer beautifully. Sear on HIGH heat for that beautiful colour. The white sauce must be blended until silky smooth — no chunks. Pairs best with soft garlic naan! 🫓"
+            },
+            {
+                name: "Pav Bhaji", sub: "Mumbai Street Food Classic",
+                tag: "Spicy mashed vegetable bhaji loaded with butter, served with toasted pav — Mumbai's soul food! 🧈",
+                e: "🫓", base: 4, time: "55 min", diff: "Medium", tags: ["veg", "budget"],
+                cal: 390, protein: 9, carbs: 55, fat: 16,
+                subs: { "Potatoes": "Sweet potato for a healthier twist", "Dinner rolls (pav)": "Any soft bread rolls", "Pav bhaji masala": "Homemade blend: amchur + coriander + cumin + chilli" },
+                ings: [
+                    { n: "Potatoes", a: 350, u: "g" }, { n: "Cauliflower", a: 250, u: "g" },
+                    { n: "Green peas", a: 150, u: "g" }, { n: "Tomatoes", a: 400, u: "g" },
+                    { n: "Onions", a: 250, u: "g" }, { n: "Capsicum", a: 100, u: "g" },
+                    { n: "Butter", a: 60, u: "g" }, { n: "Ginger garlic paste", a: 25, u: "g" },
+                    { n: "Pav bhaji masala", a: 25, u: "g" }, { n: "Kashmiri red chilli powder", a: 10, u: "g", spice: true },
+                    { n: "Coriander powder", a: 5, u: "g" }, { n: "Salt", a: 0, u: "", f: "taste" },
+                    { n: "Dinner rolls (pav)", a: 8, u: "" }, { n: "Coriander leaves (garnish)", a: 3, u: "tbsp", f: "garnish" },
+                    { n: "Lemon wedges", a: 2, u: "", f: "garnish" },
+                ],
+                steps: [
+                    { t: "Boil the vegetables", s: "Pressure cook (or boil) potatoes, cauliflower, and green peas together until very soft and mashable. Drain and set aside.", time: 15 },
+                    { t: "Start the bhaji base", s: "Heat butter and a little oil in a large heavy pan. Add cumin seeds and let them splutter. Add onion and sauté until light golden — about 5 minutes.", time: 5 },
+                    { t: "Add aromatics", s: "Add ginger garlic paste and sauté 1 minute. Add capsicum and cook until soft, ~3 minutes.", time: 4 },
+                    { t: "Cook the tomatoes", s: "Add chopped tomatoes and cook on medium heat until completely mushy and oil separates from the masala — about 8–10 minutes.", time: 10 },
+                    { t: "Add spices", s: "Add pav bhaji masala, Kashmiri chilli powder, and coriander powder. Mix well and cook the spices for 2 minutes.", time: 2 },
+                    { t: "Add vegetables & mash", s: "Add the boiled potato, cauliflower, and green peas. Mash everything together using a potato masher or the back of a spoon as shown in the video!" },
+                    { t: "Blend & butter", s: "Add a generous knob of butter and cook thoroughly, stirring and mashing further. Add water if needed to reach a thick but saucy consistency. Simmer 5 min.", time: 5 },
+                    { t: "Toast the pav", s: "Heat a tawa with butter. Slit the dinner rolls and toast them cut-side down on the buttered tawa until golden and crispy.", time: 3 },
+                    { t: "Serve Mumbai-style!", s: "Serve hot bhaji topped with a cube of butter, a squeeze of lemon, and coriander. Serve with hot toasted pav on the side! 🧈" },
+                ],
+                notes: "The secret to great pav bhaji — cook the onion-tomato masala until truly dark and jammy before adding vegetables. Mash VERY well — no big chunks! Butter is non-negotiable. Add peas right before serving for a fresh pop of colour. 🫛"
+            }
+        ];
+
+        const TD = {
+            protein: { l: "💪 Protein", c: "tag-protein" },
+            veg: { l: "🌿 Veggie", c: "tag-veg" },
+            quick: { l: "⚡ Quick", c: "tag-quick" },
+            budget: { l: "💰 Budget", c: "tag-budget" },
+            south: { l: "🌴 South", c: "tag-south" },
+            sweet: { l: "🍬 Sweet", c: "tag-sweet" }
+        };
+
+        /* ══════════════════════════════════════════
+           STATE
+        ══════════════════════════════════════════ */
+        const SRV = {};
+        const SPICE = {};
+        let currentRecipeIdx = null;
+        let cmStep = 0;
+        let cmIdx = null;
+        let activeFilter = 'all';
+        let timers = {};
+
+        R.forEach((r, i) => { SRV[i] = r.base; SPICE[i] = 'medium'; });
+
+        /* ══════════════════════════════════════════
+           LOCAL STORAGE HELPERS
+        ══════════════════════════════════════════ */
+        function getFavs() { try { return JSON.parse(localStorage.getItem('sksFavs') || '[]'); } catch (e) { return []; } }
+        function setFavs(arr) { try { localStorage.setItem('sksFavs', JSON.stringify(arr)); } catch (e) { } }
+        function getNote(idx) { try { return localStorage.getItem('sksNote_' + idx) || ''; } catch (e) { return ''; } }
+        function setNote(idx, v) { try { localStorage.setItem('sksNote_' + idx, v); } catch (e) { } }
+        function getStep(idx) { try { return JSON.parse(localStorage.getItem('sksStep_' + idx) || '{}'); } catch (e) { return {}; } }
+        function setStepState(idx, j, val) { const s = getStep(idx); s[j] = val; try { localStorage.setItem('sksStep_' + idx, JSON.stringify(s)); } catch (e) { } }
+        function getIngState(idx) { try { return JSON.parse(localStorage.getItem('sksIng_' + idx) || '{}'); } catch (e) { return {}; } }
+        function setIngState(idx, j, val) { const s = getIngState(idx); s[j] = val; try { localStorage.setItem('sksIng_' + idx, JSON.stringify(s)); } catch (e) { } }
+        function getRating(idx) { try { return parseInt(localStorage.getItem('sksRating_' + idx) || '0'); } catch (e) { return 0; } }
+        function setRating(idx, v) { try { localStorage.setItem('sksRating_' + idx, v); } catch (e) { } }
+        function getCooked(idx) { try { return localStorage.getItem('sksCooked_' + idx) === '1'; } catch (e) { return false; } }
+        function setCooked(idx) { try { localStorage.setItem('sksCooked_' + idx, '1'); } catch (e) { } }
+
+        /* ══════════════════════════════════════════
+           THEME
+        ══════════════════════════════════════════ */
+        function initTheme() {
+            const saved = localStorage.getItem('sksTheme');
+            const isDark = saved === 'dark';
+            if (isDark) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                document.getElementById('themeBtn').innerHTML = '☀️ <span id="themeBtnLabel">Light</span>';
+            } else {
+                document.documentElement.removeAttribute('data-theme');
+                document.getElementById('themeBtn').innerHTML = '🌙 <span id="themeBtnLabel">Dark</span>';
+            }
+        }
+        function toggleTheme() {
+            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            document.documentElement.setAttribute('data-theme', isDark ? '' : 'dark');
+            document.getElementById('themeBtn').innerHTML = isDark ? '🌙 <span id="themeBtnLabel">Dark</span>' : '☀️ <span id="themeBtnLabel">Light</span>';
+            try { localStorage.setItem('sksTheme', isDark ? 'light' : 'dark'); } catch (e) { }
+        }
+        initTheme();
+
+        /* ══════════════════════════════════════════
+           RECIPE OF THE DAY
+        ══════════════════════════════════════════ */
+        function initROTD() {
+            const day = Math.floor(Date.now() / 86400000);
+            const idx = day % R.length;
+            const r = R[idx];
+            document.getElementById('rotdEmoji').textContent = r.e;
+            document.getElementById('rotdName').textContent = r.name + ' — ' + r.sub;
+            document.getElementById('rotdSub').textContent = r.tag.substring(0, 60) + '...';
+            document.getElementById('rotdMeta').innerHTML = `<span>⏱ ${r.time}</span><span>⚡ ${r.diff}</span><span>🍽️ ${r.base} servings</span>`;
+            document.getElementById('rotdCard').onclick = () => showRecipe(idx);
+        }
+
+        /* ══════════════════════════════════════════
+           FUN FACTS TICKER
+        ══════════════════════════════════════════ */
+        function initTicker() {
+            const facts = [
+                "Poha is one of India's most popular breakfast dishes — eaten in Madhya Pradesh, Maharashtra & Gujarat! 🍚",
+                "Idli batter ferments overnight — the longer it ferments, the fluffier your idlis! 🌡️",
+                "Dosa batter can be stored in the fridge for up to 5 days — tastes better each day! 🥞",
+                "One cup of chana dal has more protein than an egg! 💪",
+                "Upma means 'salt flour' in Sanskrit — a simple dish with royal taste! 🧂",
+                "A proper chai needs milk, water, tea leaves, sugar, and ginger — in that order! ☕",
+                "Anda bhurji is India's fastest protein breakfast — ready in under 10 minutes! 🍳",
+                "Besan (gram flour) is gluten-free and high in protein — perfect for chilla! 🥗",
+                "Coconut chutney has healthy fats that help you stay full until lunch! 🥥",
+                "Paratha with ghee is actually energising — perfect pre-workout food! 💪",
+                "Pav Bhaji was invented in Mumbai in the 1850s as quick fuel for textile mill workers! 🧈",
+                "Paneer 65 is a South Indian twist on chicken 65 — the '65' might refer to the year 1965! 🧀",
+                "Cheese Garlic Bread dough gets better with a longer first proof — the slower the rise, the more flavour! 🍞",
+                "Subah Ka Swad has 20 recipes covering North, South, East & West India! 🇮🇳",
+            ];
+            const allFacts = [...facts, ...facts];
+            const ticker = document.getElementById('tickerItems');
+            ticker.innerHTML = allFacts.map(f => `<span class="ticker-item">${f}</span>`).join('');
+        }
+
+        /* ══════════════════════════════════════════
+           SCROLL TO TOP
+        ══════════════════════════════════════════ */
+        window.addEventListener('scroll', () => {
+            const btn = document.getElementById('scrollTopBtn');
+            if (btn) btn.classList.toggle('visible', window.scrollY > 300);
+        });
+
+        /* ══════════════════════════════════════════
+           TOAST
+        ══════════════════════════════════════════ */
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 2500);
+        }
+
+        /* ══════════════════════════════════════════
+           NAVIGATION
+        ══════════════════════════════════════════ */
+        function showPage(id) {
+            ['cover', 'indexPage', 'detailPage', 'shopPage'].forEach(pid => {
+                document.getElementById(pid).classList.remove('active');
+            });
+            document.getElementById(id).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        function showCover() { try { location.hash = ''; } catch (e) { } showPage('cover'); populateCoverPreview(); }
+
+        function populateCoverPreview() {
+            const container = document.getElementById('coverPreview');
+            if (!container || container.children.length) return;
+            const indices = R.map((_, i) => i).sort(() => Math.random() - .5);
+            container.innerHTML = indices.map(i => `
+    <div class="preview-mini" onclick="showRecipe(${i})">
+      <span class="preview-mini-e">${R[i].e}</span>
+      <div class="preview-mini-name">${R[i].name}</div>
+      <div class="preview-mini-time">⏱ ${R[i].time}</div>
+    </div>
+  `).join('');
+        }
+        function showIndex() { try { location.hash = 'recipes'; } catch (e) { } showPage('indexPage'); renderIndex(); }
+        function showShopPage() { try { location.hash = 'shop'; } catch (e) { } showPage('shopPage'); renderShopPage(); }
+
+        function showRecipe(idx) {
+            currentRecipeIdx = idx;
+            try { location.hash = 'recipe-' + idx; } catch (e) { }
+            showPage('detailPage');
+            renderDetail(idx);
+        }
+
+        function openRandom() {
+            const idx = Math.floor(Math.random() * R.length);
+            showRecipe(idx);
+            showToast('🎲 Random recipe: ' + R[idx].name + '!');
+        }
+
+        /* ══════════════════════════════════════════
+           SHARE RECIPE
+        ══════════════════════════════════════════ */
+        function shareRecipe() {
+            try {
+                const url = window.location.href.split('#')[0] + '#recipe-' + currentRecipeIdx;
+                if (navigator.clipboard) {
+                    navigator.clipboard.writeText(url).then(() => showToast('🔗 Link copy ho gayi!')).catch(() => showToast('🔗 Recipe: ' + R[currentRecipeIdx].name));
+                } else { showToast('🔗 Recipe: ' + R[currentRecipeIdx].name); }
+            } catch (e) { showToast('🔗 Recipe: ' + R[currentRecipeIdx].name); }
+        }
+
+        /* ══════════════════════════════════════════
+           SEARCH & FILTER
+        ══════════════════════════════════════════ */
+        function setFilter(f) {
+            activeFilter = f;
+            document.querySelectorAll('.fpill').forEach(p => p.classList.toggle('on', p.dataset.f === f));
+            applyFilters();
+        }
+
+        function parseTime(t) {
+            const m = t.match(/(\d+)/);
+            return m ? parseInt(m[1]) : 99;
+        }
+
+        function applyFilters() {
+            const q = (document.getElementById('searchInput').value || '').toLowerCase();
+            const sort = document.getElementById('sortSelect').value;
+            let indices = R.map((_, i) => i);
+            if (sort === 'time-asc') indices.sort((a, b) => parseTime(R[a].time) - parseTime(R[b].time));
+            if (sort === 'time-desc') indices.sort((a, b) => parseTime(R[b].time) - parseTime(R[a].time));
+            if (sort === 'rating') indices.sort((a, b) => getRating(b) - getRating(a));
+
+            let shown = 0;
+            indices.forEach(i => {
+                const r = R[i];
+                const matchFilter = activeFilter === 'all' || r.tags.includes(activeFilter);
+                const matchSearch = !q || r.name.toLowerCase().includes(q) || r.sub.toLowerCase().includes(q) || r.tag.toLowerCase().includes(q);
+                const card = document.getElementById('rc_' + i);
+                if (card) {
+                    const show = matchFilter && matchSearch;
+                    card.classList.toggle('hidden', !show);
+                    if (show) shown++;
+                }
+            });
+
+            const grid = document.getElementById('recipeGrid');
+            indices.forEach(i => {
+                const card = document.getElementById('rc_' + i);
+                if (card) grid.appendChild(card);
+            });
+
+            document.getElementById('noResults').style.display = shown === 0 ? 'block' : 'none';
+            updateStatsBar();
+        }
+
+        /* ══════════════════════════════════════════
+           STATS BAR
+        ══════════════════════════════════════════ */
+        function updateStatsBar() {
+            document.getElementById('totalCount').textContent = R.length;
+            document.getElementById('favCount').textContent = getFavs().length;
+            let cooked = 0;
+            R.forEach((_, i) => { if (getCooked(i)) cooked++; });
+            document.getElementById('completedCount').textContent = cooked;
+        }
+
+        /* ══════════════════════════════════════════
+           FAVOURITES
+        ══════════════════════════════════════════ */
+        function toggleFav(idx, e) {
+            e.stopPropagation();
+            const favs = getFavs();
+            const pos = favs.indexOf(idx);
+            if (pos === -1) { favs.push(idx); showToast('❤️ Favourite mein add kiya!'); }
+            else { favs.splice(pos, 1); showToast('💔 Favourite se hataya'); }
+            setFavs(favs);
+            renderFavsRow();
+            updateFavBtn(idx);
+            updateStatsBar();
+        }
+
+        function updateFavBtn(idx) {
+            const btn = document.getElementById('fav_' + idx);
+            if (btn) btn.textContent = getFavs().includes(idx) ? '❤️' : '🤍';
+        }
+
+        function renderFavsRow() {
+            const favs = getFavs();
+            const sec = document.getElementById('favsSection');
+            const row = document.getElementById('favsRow');
+            if (!favs.length) { sec.style.display = 'none'; return; }
+            sec.style.display = 'block';
+            row.innerHTML = favs.map(i => `
+    <div class="fav-chip" onclick="showRecipe(${i})">${R[i].e} ${R[i].name}</div>`).join('');
+        }
+
+        /* ══════════════════════════════════════════
+           RENDER INDEX
+        ══════════════════════════════════════════ */
+        function renderIndex() {
+            const grid = document.getElementById('recipeGrid');
+            const favs = getFavs();
+            grid.innerHTML = R.map((r, i) => {
+                const rating = getRating(i);
+                const cooked = getCooked(i);
+                return `
+    <div class="recipe-card rc${i}" id="rc_${i}" onclick="showRecipe(${i})">
+      <button class="fav-btn" id="fav_${i}" onclick="toggleFav(${i},event)" aria-label="Favourite">${favs.includes(i) ? '❤️' : '🤍'}</button>
+      <span class="card-icon">${r.e}</span>
+      <div class="card-name">${r.name}</div>
+      <div class="card-desc">${r.tag}</div>
+      <div class="card-meta">
+        <span class="meta-pill">⏱ ${r.time}</span>
+        <span class="meta-pill">👤 ${r.base} srv</span>
+        <span class="meta-pill">⚡ ${r.diff}</span>
+        ${cooked ? '<span class="meta-pill" style="color:var(--mint)">✅ Cooked</span>' : ''}
+      </div>
+      <div style="font-size:.85rem;color:var(--turmeric);margin-bottom:12px;">${rating > 0 ? '★'.repeat(rating) + '☆'.repeat(5 - rating) : '☆☆☆☆☆'}</div>
+      <div class="card-tags">${r.tags.map(t => `<span class="tag ${TD[t].c}">${TD[t].l}</span>`).join('')}</div>
+    </div>`;
+            }).join('');
+            renderFavsRow();
+            applyFilters();
+        }
+
+        /* ══════════════════════════════════════════
+           AMOUNT FORMATTING
+        ══════════════════════════════════════════ */
+        function scale(ing, base, cur, spice) {
+            if (ing.f) return null;
+            let a = ing.a;
+            if (ing.spice && spice) {
+                if (spice === 'mild') a = a * 0.5;
+                else if (spice === 'hot') a = a * 1.75;
+            }
+            return fmt(a * (cur / base), ing.u);
+        }
+
+        function fmt(n, u) {
+            const ul = (u || '').toLowerCase();
+            if (ul === 'tsp' && n >= 3) return fmt(n / 3, 'tbsp');
+            if (ul === 'tbsp' && n >= 16) return fmt(n / 16, 'cups');
+            if (ul === 'cup' && n >= 2) { const cups = n; return frac(round4(cups)) + ' ' + (cups <= 1 ? 'cup' : 'cups'); }
+            const r = round4(n); const f = frac(r);
+            if (!u) return f;
+            if (ul === 'cups' || ul === 'cup') return f + ' ' + (r <= 1 ? 'cup' : 'cups');
+            if (ul === 'leaves') return Math.round(n) + ' leaves';
+            if (ul === 'slices') return Math.round(n) + ' slices';
+            if (ul === 'medium' || ul === 'large' || ul === 'small') return frac(round2(n)) + ' ' + u;
+            return f + ' ' + u;
+        }
+
+        function round4(n) { return Math.round(n * 4) / 4; }
+        function round2(n) { return Math.round(n * 2) / 2; }
+        function frac(n) {
+            if (n <= 0) return '0';
+            const w = Math.floor(n); const d = Math.round((n - w) * 4) / 4;
+            const fm = { 0: '', 0.25: '¼', 0.5: '½', 0.75: '¾' };
+            const fs = fm[d] !== undefined ? fm[d] : '';
+            if (w === 0) return fs || String(n);
+            return fs ? w + ' ' + fs : String(w);
+        }
+
+        /* ══════════════════════════════════════════
+           RENDER DETAIL
+        ══════════════════════════════════════════ */
+        function renderDetail(idx) {
+            const r = R[idx];
+            const cur = SRV[idx];
+            const spice = SPICE[idx];
+            const presets = [1, 2, 3, 4, 6, 8, 10, 12];
+            const rating = getRating(idx);
+
+            document.getElementById('recipeDetail').innerHTML = `
+    <button class="btn back-btn" onclick="showIndex()">← Wapas Jao</button>
+
+    <div class="recipe-hero">
+      <span class="hero-emoji">${r.e}</span>
+      <div class="recipe-title">${r.name}</div>
+      <div style="font-family:'Caveat',cursive;font-size:1.15rem;color:var(--text-muted);margin-bottom:8px;">${r.sub}</div>
+      <div class="recipe-tagline">${r.tag}</div>
+      <div class="hero-stats">
+        <span class="stat-pill">⏱ ${r.time}</span>
+        <span class="stat-pill">⚡ ${r.diff}</span>
+        ${r.tags.map(t => `<span class="stat-pill ${TD[t].c}" style="border:none;">${TD[t].l}</span>`).join('')}
+      </div>
+      <div class="rating-box">
+        <span style="font-size:.9rem;font-weight:800;color:var(--text-muted);">Rate this:</span>
+        ${[1, 2, 3, 4, 5].map(s => `<button class="star-btn" onclick="rateRecipe(${idx},${s},event)">${s <= rating ? '⭐' : '☆'}</button>`).join('')}
+        ${rating > 0 ? `<span style="font-size:.85rem;color:var(--text-muted);font-weight:bold;">(${rating}/5)</span>` : ''}
+      </div>
+      <div class="hero-actions">
+        <button class="btn hero-action-btn cook-mode-btn" onclick="startCookMode(${idx})">👨‍🍳 Cook Mode</button>
+        <button class="btn hero-action-btn add-list-btn" onclick="addToShopList(${idx})">🛒 Add to List</button>
+        <button class="btn hero-action-btn print-btn-hero" onclick="window.print()">🖨️ Print</button>
+        <button class="btn hero-action-btn" onclick="toggleFavFromDetail(${idx})">❤️ Favourite</button>
+      </div>
+    </div>
+
+    <!-- NUTRITION QUICK VIEW -->
+    <div class="nutrition-bar">
+      <div class="nutrition-title">🥗 Nutrition <span style="font-size:0.9rem;color:var(--text-muted);">(per serving, approx.)</span></div>
+      <div class="nutr-grid">
+        <div class="nutr-pill"><div class="nutr-val">${r.cal}</div><div class="nutr-lbl">Calories</div></div>
+        <div class="nutr-pill"><div class="nutr-val">${r.protein}g</div><div class="nutr-lbl">Protein</div></div>
+        <div class="nutr-pill"><div class="nutr-val">${r.carbs}g</div><div class="nutr-lbl">Carbs</div></div>
+        <div class="nutr-pill"><div class="nutr-val">${r.fat}g</div><div class="nutr-lbl">Fat</div></div>
+      </div>
+    </div>
+
+    <div class="control-grid">
+      <!-- SPICE CONTROL -->
+      <div class="control-box">
+        <div>
+          <div class="ctrl-title">🌶️ Kitna masala chahiye?</div>
+          <div class="ctrl-hint">Spice level badlo → chilli adjust hogi</div>
+        </div>
+        <div class="spice-btns">
+          <button class="spice-btn${spice === 'mild' ? ' on' : ''}" data-s="mild" onclick="setSpice(${idx},'mild')">😌 Mild</button>
+          <button class="spice-btn${spice === 'medium' ? ' on' : ''}" data-s="medium" onclick="setSpice(${idx},'medium')">😋 Medium</button>
+          <button class="spice-btn${spice === 'hot' ? ' on' : ''}" data-s="hot" onclick="setSpice(${idx},'hot')">🔥 Hot</button>
+        </div>
+      </div>
+
+      <!-- SERVING CONTROL -->
+      <div class="control-box">
+        <div>
+          <div class="ctrl-title">🍽️ Kitne log khaenge?</div>
+          <div class="ctrl-hint">Servings badlo → ingredients adjust honge</div>
+        </div>
+        <div class="srv-actions">
+          <div class="presets" id="presets_${idx}">
+            ${presets.map(p => `<button class="preset${cur === p ? ' on' : ''}" onclick="setSrv(${idx},${p})">${p}</button>`).join('')}
+          </div>
+          <div class="srv-right">
+            <div class="stepper">
+              <button class="stp" id="stpMinus_${idx}" onclick="chgSrv(${idx},-1)" ${cur <= 1 ? 'disabled' : ''} aria-label="Decrease servings">−</button>
+              <div class="srv-num" id="srvn_${idx}">${cur}</div>
+              <button class="stp" id="stpPlus_${idx}" onclick="chgSrv(${idx},1)" ${cur >= 20 ? 'disabled' : ''} aria-label="Increase servings">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hint">✅ Ingredients tap karo jaise check karo ya kharido!</div>
+
+    <div class="two-col">
+      <div class="box">
+        <div class="box-title">🛒 Saman (Ingredients)</div>
+        <div id="ings_${idx}">${buildIngs(idx)}</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:24px;">
+        <div class="prog-block">
+          <span style="font-size:2.8rem;display:block;margin-bottom:12px;">${r.e}</span>
+          <div style="font-family:'Baloo 2',cursive;font-size:1.15rem;color:var(--text-muted);font-weight:bold;">Pakane ki progress</div>
+          <div class="prog-bar-wrap"><div class="prog-bar" id="prog_${idx}" style="width:${calcProg(idx)}%"></div></div>
+          <div id="prog_lbl_${idx}" style="font-size:.9rem;color:var(--text-muted);font-weight:bold;">${progLabel(idx)}</div>
+        </div>
+        <div class="notes-box">
+          <div class="notes-title">Chef Ki Baat 📝</div>
+          <div class="notes-text">${r.notes}</div>
+          <div class="personal-notes">
+            <span class="personal-notes-label">Tumhari notes:</span>
+            <textarea class="personal-notes-ta" id="myNotes_${idx}" placeholder="Yahan apni tips likhte jao... 📝" oninput="setNote(${idx},this.value)">${getNote(idx)}</textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="steps-box">
+      <div class="box-title">👨‍🍳 Tarika (Steps)</div>
+      <div class="hint" style="text-align:left;margin:0 0 12px;">Har step pe tap karo jab ho jaaye!</div>
+      ${r.steps.map((s, j) => `
+        <div class="step-row${getStep(idx)[j] ? ' done' : ''}" id="sr_${idx}_${j}" onclick="togStep(${idx},${j},${r.steps.length})">
+          <div class="step-n" id="sn_${idx}_${j}">${getStep(idx)[j] ? '✓' : (j + 1)}</div>
+          <div style="flex:1;">
+            <div class="step-t">${s.t}</div>
+            <div class="step-s">${s.s}</div>
+            ${s.time ? `<div class="step-timer${timers[idx + '_' + j] && timers[idx + '_' + j].done ? ' done-t' : timers[idx + '_' + j] && timers[idx + '_' + j].running ? ' running' : ''}" id="timer_${idx}_${j}" onclick="toggleTimer(event,${idx},${j},${s.time})">
+              ⏱ <span id="tlbl_${idx}_${j}">${timers[idx + '_' + j] && timers[idx + '_' + j].running ? fmtSec(timers[idx + '_' + j].rem) : s.time + ' min'}</span>
+            </div>`: ''}
+          </div>
+        </div>`).join('')}
+    </div>
+  `;
+
+            // Restore ingredient tick states
+            const ingState = getIngState(idx);
+            Object.keys(ingState).forEach(j => {
+                if (ingState[j]) {
+                    const row = document.getElementById(`ir_${idx}_${j}`);
+                    const ck = document.getElementById(`ck_${idx}_${j}`);
+                    if (row) row.classList.add('ticked');
+                    if (ck) ck.textContent = '✓';
+                }
+            });
+        }
+
+        function rateRecipe(idx, stars, e) {
+            e.stopPropagation();
+            setRating(idx, stars);
+            renderDetail(idx);
+            showToast('⭐'.repeat(stars) + ' Rating saved!');
+        }
+
+        function toggleFavFromDetail(idx) {
+            const favs = getFavs();
+            const pos = favs.indexOf(idx);
+            if (pos === -1) { favs.push(idx); showToast('❤️ Favourite mein add kiya!'); }
+            else { favs.splice(pos, 1); showToast('💔 Favourite se hataya'); }
+            setFavs(favs);
+        }
+
+        function calcProg(idx) {
+            const r = R[idx]; const st = getStep(idx);
+            let done = 0;
+            for (let i = 0; i < r.steps.length; i++) if (st[i]) done++;
+            return Math.round((done / r.steps.length) * 100);
+        }
+
+        function progLabel(idx) {
+            const r = R[idx]; const st = getStep(idx);
+            let done = 0;
+            for (let i = 0; i < r.steps.length; i++) if (st[i]) done++;
+            return done === r.steps.length ? '🎉 Bilkul ready hai!' : `${done} of ${r.steps.length} steps done`;
+        }
+
+        /* ══════════════════════════════════════════
+           INGREDIENTS
+        ══════════════════════════════════════════ */
+        function buildIngs(idx) {
+            const r = R[idx]; const cur = SRV[idx]; const spice = SPICE[idx];
+            return r.ings.map((ing, j) => {
+                let amtHtml;
+                if (ing.f === 'taste') amtHtml = `<span class="muted-amt">to taste</span>`;
+                else if (ing.f === 'garnish') amtHtml = `<span class="muted-amt">for garnish</span>`;
+                else { const v = scale(ing, r.base, cur, spice); amtHtml = `<span class="amt" id="amt_${idx}_${j}">${v}</span>`; }
+                const hasSub = r.subs && r.subs[ing.n];
+                return `
+      <div class="ing-row" id="ir_${idx}_${j}" onclick="togIng(${idx},${j})">
+        <div class="chkbox" id="ck_${idx}_${j}"></div>
+        ${amtHtml}
+        <span class="ing-name">${ing.n}${hasSub ? `<span class="sub-hint" onclick="toggleSub(event,'sub_${idx}_${j}')">↕ swap</span><div class="sub-tooltip" id="sub_${idx}_${j}">💡 ${r.subs[ing.n]}</div>` : ''}</span>
+      </div>`;
+            }).join('');
+        }
+
+        function toggleSub(e, id) {
+            e.stopPropagation();
+            const el = document.getElementById(id);
+            if (el) el.classList.toggle('show');
+        }
+
+        /* ══════════════════════════════════════════
+           SERVING CONTROLS
+        ══════════════════════════════════════════ */
+        function multLabel(cur, base) {
+            const f = cur / base;
+            if (f === 1) return 'Base recipe';
+            if (f > 1) return `×${frac(round4(f))} recipe`;
+            return `÷${frac(round4(1 / f))} recipe`;
+        }
+
+        function chgSrv(idx, d) {
+            const next = Math.max(1, Math.min(20, SRV[idx] + d));
+            if (next === SRV[idx]) return;
+            SRV[idx] = next; applySrv(idx);
+        }
+
+        function setSrv(idx, v) {
+            if (SRV[idx] === v) return;
+            SRV[idx] = v; applySrv(idx);
+        }
+
+        function applySrv(idx) {
+            const r = R[idx]; const cur = SRV[idx]; const spice = SPICE[idx];
+            const numEl = document.getElementById(`srvn_${idx}`);
+            if (numEl) { numEl.textContent = cur; numEl.style.transform = 'scale(1.2)'; numEl.style.color = 'var(--saffron)'; setTimeout(() => { numEl.style.transform = 'scale(1)'; numEl.style.color = 'var(--chili)'; }, 200); }
+            const minus = document.getElementById(`stpMinus_${idx}`);
+            const plus = document.getElementById(`stpPlus_${idx}`);
+            if (minus) minus.disabled = cur <= 1;
+            if (plus) plus.disabled = cur >= 20;
+            document.querySelectorAll(`#presets_${idx} .preset`).forEach(b => { b.classList.toggle('on', parseInt(b.textContent) === cur); });
+            r.ings.forEach((ing, j) => {
+                if (ing.f) return;
+                const el = document.getElementById(`amt_${idx}_${j}`);
+                if (!el) return;
+                const newVal = scale(ing, r.base, cur, spice);
+                if (el.textContent !== newVal) { el.textContent = newVal; el.classList.remove('flash'); requestAnimationFrame(() => el.classList.add('flash')); }
+            });
+        }
+
+        /* ══════════════════════════════════════════
+           SPICE CONTROL
+        ══════════════════════════════════════════ */
+        function setSpice(idx, level) {
+            SPICE[idx] = level;
+            document.querySelectorAll('.spice-btn').forEach(b => b.classList.toggle('on', b.dataset.s === level));
+            const r = R[idx]; const cur = SRV[idx];
+            r.ings.forEach((ing, j) => {
+                if (ing.f || !ing.spice) return;
+                const el = document.getElementById(`amt_${idx}_${j}`);
+                if (!el) return;
+                const newVal = scale(ing, r.base, cur, level);
+                el.textContent = newVal;
+                el.classList.remove('flash');
+                requestAnimationFrame(() => el.classList.add('flash'));
+            });
+            const labels = { mild: '😌 Mild — half the chilli!', medium: '😋 Medium — original recipe', hot: '🔥 Hot — extra fire!' };
+            showToast(labels[level]);
+        }
+
+        /* ══════════════════════════════════════════
+           INGREDIENT TOGGLE
+        ══════════════════════════════════════════ */
+        function togIng(idx, j) {
+            const row = document.getElementById(`ir_${idx}_${j}`);
+            const ck = document.getElementById(`ck_${idx}_${j}`);
+            if (!row) return;
+            row.classList.toggle('ticked');
+            const ticked = row.classList.contains('ticked');
+            ck.textContent = ticked ? '✓' : '';
+            setIngState(idx, j, ticked);
+        }
+
+        /* ══════════════════════════════════════════
+           STEP TOGGLE + PROGRESS
+        ══════════════════════════════════════════ */
+        function togStep(idx, j, total) {
+            const row = document.getElementById(`sr_${idx}_${j}`);
+            const num = document.getElementById(`sn_${idx}_${j}`);
+            if (!row) return;
+            row.classList.toggle('done');
+            const done = row.classList.contains('done');
+            num.textContent = done ? '✓' : (j + 1);
+            setStepState(idx, j, done);
+            let doneCount = 0;
+            for (let i = 0; i < total; i++) { const s = document.getElementById(`sr_${idx}_${i}`); if (s && s.classList.contains('done')) doneCount++; }
+            const pct = Math.round((doneCount / total) * 100);
+            const bar = document.getElementById(`prog_${idx}`);
+            const lbl = document.getElementById(`prog_lbl_${idx}`);
+            if (bar) bar.style.width = pct + '%';
+            if (lbl) lbl.textContent = doneCount === total ? '🎉 Bilkul ready hai!' : `${doneCount} of ${total} steps done`;
+            if (doneCount === total) { fireConfetti(); setCooked(idx); updateStatsBar(); }
+        }
+
+        function fireConfetti() {
+            if (typeof confetti === 'function') {
+                confetti({ particleCount: 120, spread: 80, origin: { y: 0.6 }, colors: ['#FF8A00', '#F7C948', '#E63B2E', '#3BAD6A'] });
+            }
+        }
+
+        /* ══════════════════════════════════════════
+           STEP TIMERS
+        ══════════════════════════════════════════ */
+        function fmtSec(s) { return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; }
+
+        function toggleTimer(e, idx, j, mins) {
+            e.stopPropagation();
+            const key = idx + '_' + j;
+            const btn = document.getElementById(`timer_${idx}_${j}`);
+            const lbl = document.getElementById(`tlbl_${idx}_${j}`);
+            if (!timers[key]) timers[key] = { running: false, rem: mins * 60, done: false, interval: null };
+            const t = timers[key];
+            if (t.done) { t.done = false; t.rem = mins * 60; t.running = false; lbl.textContent = mins + ' min'; btn.classList.remove('done-t', 'running'); return; }
+            if (t.running) {
+                clearInterval(t.interval); t.running = false; btn.classList.remove('running');
+            } else {
+                t.running = true; btn.classList.add('running');
+                t.interval = setInterval(() => {
+                    t.rem--;
+                    lbl.textContent = fmtSec(t.rem);
+                    if (t.rem <= 0) {
+                        clearInterval(t.interval); t.running = false; t.done = true;
+                        btn.classList.remove('running'); btn.classList.add('done-t');
+                        lbl.textContent = '✓ Done!';
+                        showToast('⏱ Timer ho gaya! Next step karo 🎉');
+                    }
+                }, 1000);
+            }
+        }
+
+        /* ══════════════════════════════════════════
+           COOK MODE
+        ══════════════════════════════════════════ */
+        function startCookMode(idx) {
+            cmIdx = idx; cmStep = 0;
+            document.getElementById('cmTitle').textContent = R[idx].name + ' — Cook Mode';
+            renderCookStep();
+            document.getElementById('cookMode').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCookMode() {
+            document.getElementById('cookMode').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function cookNav(dir) {
+            const steps = R[cmIdx].steps;
+            cmStep = Math.max(0, Math.min(steps.length - 1, cmStep + dir));
+            renderCookStep();
+        }
+
+        function renderCookStep() {
+            const steps = R[cmIdx].steps;
+            const s = steps[cmStep];
+            document.getElementById('cmNum').textContent = `Step ${cmStep + 1} of ${steps.length}`;
+            document.getElementById('cmStepTitle').textContent = s.t;
+            document.getElementById('cmStepBody').textContent = s.s;
+            document.getElementById('cmBar').style.width = ((cmStep + 1) / steps.length * 100) + '%';
+            document.getElementById('cmPrev').style.opacity = cmStep === 0 ? '0.3' : '1';
+            document.getElementById('cmNext').textContent = cmStep === steps.length - 1 ? '🎉 Ho Gaya!' : 'Agla →';
+            if (cmStep === steps.length - 1) document.getElementById('cmNext').onclick = () => { closeCookMode(); fireConfetti(); showToast('🎉 Recipe complete! Khana ready hai!'); setCooked(cmIdx); updateStatsBar(); };
+            else document.getElementById('cmNext').onclick = () => cookNav(1);
+            const dots = document.getElementById('cmDots');
+            dots.innerHTML = steps.map((_, i) => `<div class="cook-dot${i === cmStep ? ' active' : i < cmStep ? ' done-d' : ''}"></div>`).join('');
+        }
+
+        /* ══════════════════════════════════════════
+           SHOPPING LIST
+        ══════════════════════════════════════════ */
+        let shopSelected = [];
+
+        function renderShopPage() {
+            const list = document.getElementById('shopRecipeList');
+            list.innerHTML = R.map((r, i) => `
+    <div class="shop-chip${shopSelected.includes(i) ? ' active' : ''}" onclick="toggleShopRecipe(${i})">${r.e} ${r.name}</div>
+  `).join('');
+            renderShopList();
+        }
+
+        function toggleShopRecipe(idx) {
+            const pos = shopSelected.indexOf(idx);
+            if (pos === -1) shopSelected.push(idx); else shopSelected.splice(pos, 1);
+            renderShopPage();
+        }
+
+        function addToShopList(idx) {
+            if (!shopSelected.includes(idx)) shopSelected.push(idx);
+            showToast('🛒 Shopping list mein add kiya!');
+        }
+
+        function renderShopList() {
+            const box = document.getElementById('shopListBox');
+            if (!shopSelected.length) { box.innerHTML = `<div style="text-align:center;font-family:'Caveat',cursive;font-size:1.3rem;color:var(--text-muted);">Upar se recipes chunno ✨</div>`; return; }
+            const combined = {};
+            shopSelected.forEach(idx => {
+                const r = R[idx];
+                r.ings.forEach(ing => {
+                    if (ing.f) return;
+                    const key = ing.n.toLowerCase();
+                    if (!combined[key]) combined[key] = { n: ing.n, u: ing.u, total: 0 };
+                    combined[key].total += ing.a * (SRV[idx] / r.base);
+                });
+            });
+            box.innerHTML = Object.values(combined).map((item, i) => `
+    <div class="shop-item" id="si_${i}" onclick="this.classList.toggle('done')">
+      <span style="font-size:1.2rem;cursor:pointer;">☐</span>
+      <span class="shop-name">${item.n}</span>
+      <span class="shop-amt" style="color:var(--chili);font-weight:800;font-size:1rem;margin-left:auto;">${fmt(item.total, item.u)}</span>
+    </div>`).join('');
+        }
+
+        function copyShopList() {
+            const box = document.getElementById('shopListBox');
+            const items = box.querySelectorAll('.shop-item');
+            if (!items.length) { showToast('Pehle koi recipe chuno!'); return; }
+            const text = [...items].map(el => {
+                const name = el.querySelector('.shop-name').textContent;
+                const amt = el.querySelector('.shop-amt').textContent;
+                return `• ${name}: ${amt}`;
+            }).join('\n');
+            if (navigator.clipboard) navigator.clipboard.writeText('🛒 Shopping List:\n' + text).then(() => showToast('📋 Copy ho gaya!'));
+        }
+
+        function clearShopList() {
+            shopSelected = [];
+            renderShopPage();
+            showToast('🗑️ List saaf kar diya!');
+        }
+
+        /* ══════════════════════════════════════════
+           HASH NAVIGATION ON LOAD
+        ══════════════════════════════════════════ */
+        window.addEventListener('load', () => {
+            populateCoverPreview();
+            initROTD();
+            initTicker();
+            const h = location.hash;
+            if (h.startsWith('#recipe-')) {
+                const idx = parseInt(h.replace('#recipe-', ''));
+                if (!isNaN(idx) && idx < R.length) showRecipe(idx);
+            } else if (h === '#recipes') {
+                showIndex();
+            } else if (h === '#shop') {
+                showShopPage();
+            }
+            updateStatsBar();
+        });
+    </script>
+</body>
+
+</html>
