@@ -11,7 +11,7 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Baloo+2:wght@400;600;700;800&family=Nunito:wght@400;600;700;800&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="./styles.css?v=2028">
+    <link rel="stylesheet" href="./styles.css?v=2034">
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
 </head>
 
@@ -73,8 +73,18 @@
             <div class="badge c">⚡ 2,020+ Recipes</div>
             <div class="badge b">🔢 Live Serving Adjuster</div>
         </div>
-        <button class="btn start-btn" onclick="showIndex()">🍽️ Khana Shuru Karo!</button>
+        <button class="btn start-btn" onclick="showIndex()">🍽️ Explore 2,020+ Recipes!</button>
         <p class="cover-hint">Servings badlo → ingredients khud adjust ho jaate hain! ✨</p>
+
+        <!-- HOME QUICK CATEGORY JUMPS -->
+        <div class="home-cat-jumps" aria-label="Quick explore categories">
+            <button class="home-cat-pill" onclick="openCategoryFromHome('south')">🥥 South Indian</button>
+            <button class="home-cat-pill" onclick="openCategoryFromHome('paratha')">🫓 Parathas &amp; Breads</button>
+            <button class="home-cat-pill" onclick="openCategoryFromHome('protein')">🍳 High-Protein</button>
+            <button class="home-cat-pill" onclick="openCategoryFromHome('chaat')">🥟 Chaat &amp; Snacks</button>
+            <button class="home-cat-pill" onclick="openCategoryFromHome('sweet')">🍮 Mithai &amp; Sweets</button>
+            <button class="home-cat-pill" onclick="openCategoryFromHome('global')">🌍 International</button>
+        </div>
 
         <!-- FEATURES SHOWCASE -->
         <div class="cover-features">
@@ -112,15 +122,14 @@
 
         <!-- ABOUT DEV SECTION -->
         <div class="about-dev">
-            <div class="about-tape">~ banane waale ke baare mein ~</div>
+            <div class="about-tape">~ developer's message • dil se ~</div>
             <div class="about-inner">
                 <div class="dev-avatar">👨‍💻</div>
                 <div class="dev-info">
-                    <div class="dev-name">Arpan — Developer & Food Enthusiast</div>
+                    <div class="dev-name">Arpan — Creator of MasalaBook</div>
                     <div class="dev-bio">
-                        Ek IT student jo coding aur cooking dono se pyaar karta hai! 🍳<br>
-                        "MasalaBook" banaya gaya hai us feeling ko capture karne ke liye — jab ghar ki rasoi ki
-                        khushboo aati hai aur chai ke saath nasta tyaar hota hai.
+                        Namaste! Main Arpan hoon — ek IT engineer aur passionate home cook. 🍳<br>
+                        <strong>MasalaBook</strong> maine isliye banaya taaki har koi — chahe hostel mein ho, busy office morning mein ho, ya family ke liye kuch special bana raha ho — bina kisi confusion ke <strong>2,020+ Indian &amp; Global recipes</strong> smart serving adjuster, Hinglish tips, aur offline Cook Mode ke saath bana sake!
                     </div>
                     <div class="dev-tags">
                         <span class="dev-tag">🎓 B.Tech IT</span>
@@ -128,7 +137,9 @@
                         <span class="dev-tag">🍳 Home Cook</span>
                         <span class="dev-tag">☕ Coffee Lover</span>
                     </div>
-                    <div class="dev-note">Built with ❤️ using vanilla HTML, CSS & JS — no frameworks, just passion!
+                    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:10px;">
+                        <a class="dev-cta-btn" href="https://arpan.page" target="_blank" rel="noopener noreferrer">🌐 Visit arpan.page →</a>
+                        <span class="dev-note" style="margin-top:0;">Built with ❤️ in Vanilla HTML, CSS &amp; JS</span>
                     </div>
                 </div>
             </div>
@@ -167,98 +178,6 @@
 
     <!-- INDEX PAGE -->
     <div id="indexPage" class="page">
-        <div class="bottom-sticky-dock" id="bottomStickyDock">
-            <div class="filters-drawer" id="filtersDrawer" style="display:none;">
-                <div class="filters-drawer-row">
-                    <div class="filter-pills">
-                        <button class="fpill on" data-f="all" onclick="setFilter('all')">All</button>
-                        <button class="fpill" data-f="veg" onclick="setFilter('veg')">🌿 Veg</button>
-                        <button class="fpill" data-f="protein" onclick="setFilter('protein')">💪 Protein</button>
-                        <button class="fpill" data-f="quick" onclick="setFilter('quick')">⚡ Quick</button>
-                        <button class="fpill" data-f="budget" onclick="setFilter('budget')">💰 Budget</button>
-                        <button class="fpill" data-f="south" onclick="setFilter('south')">🌴 South</button>
-                        <button class="fpill" data-f="sweet" onclick="setFilter('sweet')">🍬 Sweet</button>
-                    </div>
-                    <select class="sort-select" id="maxTimeSelect" onchange="applyFilters()" aria-label="Max cooking time">
-                        <option value="0">⏱ Any Time</option>
-                        <option value="10">⚡ ≤ 10 min</option>
-                        <option value="20">⏱ ≤ 20 min</option>
-                        <option value="30">🕐 ≤ 30 min</option>
-                        <option value="45">🍲 ≤ 45 min</option>
-                    </select>
-                    <select class="sort-select" id="sortSelect" onchange="applyFilters()" aria-label="Sort recipes">
-                        <option value="smart">✨ Best Match</option>
-                        <option value="time-asc">⏱ Quickest First</option>
-                        <option value="time-desc">🕐 Slowest First</option>
-                        <option value="protein-desc">💪 Highest Protein</option>
-                        <option value="cal-asc">🥗 Lowest Calories</option>
-                        <option value="rating">⭐ Highest Rated</option>
-                    </select>
-                </div>
-
-                <div class="quick-search-row" id="quickSearchChips">
-                    <span class="qsearch-label">Popular:</span>
-                    <button class="qsearch-chip" onclick="quickSearch('Paneer')">🧀 Paneer</button>
-                    <button class="qsearch-chip" onclick="quickSearch('Egg')">🥚 Eggs</button>
-                    <button class="qsearch-chip" onclick="quickSearch('Poha')">🌾 Poha</button>
-                    <button class="qsearch-chip" onclick="quickSearch('Oats')">🥣 Oats</button>
-                    <button class="qsearch-chip" onclick="quickSearch('Dosa')">🥞 Dosa</button>
-                    <button class="qsearch-chip" onclick="quickSearch('Paratha')">🫓 Paratha</button>
-                    <button class="qsearch-chip" onclick="quickSearch('Chaat')">🥟 Chaat</button>
-                    <button class="qsearch-chip" onclick="quickSearch('Chicken')">🍗 Chicken</button>
-                    <button class="qsearch-chip" onclick="quickSearch('Smoothie')">🥤 Smoothie</button>
-                </div>
-
-                <div class="cat-bar-wrap">
-                    <div class="cat-bar" id="catBar"></div>
-                </div>
-            </div>
-
-            <div class="search-wrap dock-search" id="searchBarDock" style="display:none;">
-                <input class="search-input" id="searchInput" type="text" placeholder="🔍 Search recipe, ingredient, or style (e.g. paneer butter, oats banana)..."
-                    oninput="onSearchInput()" aria-label="Search recipes">
-                <button class="filters-toggle-btn" id="filtersToggleBtn" onclick="toggleFiltersDrawer()" aria-expanded="false" aria-controls="filtersDrawer">
-                    🎛️ Categories &amp; Filters <span class="filters-arrow" id="filtersArrow">▾</span>
-                </button>
-                <button class="clear-filters-btn" id="clearFiltersBtn" onclick="clearAllFilters()" style="display:none;">✕ Reset</button>
-            </div>
-
-            <nav class="pill-nav-bar" aria-label="Primary navigation">
-                <div class="pill-nav-logo" onclick="showCover()" title="MasalaBook — Home">🍛</div>
-                <div class="pill-nav-shell" id="pillNavShell">
-                    <button class="pill-nav-item active" data-nav="recipes" onclick="setActiveNav('recipes'); showIndex();" title="Recipes" aria-label="Recipes">
-                        <span class="pnav-icon">📖</span><span class="pnav-label">Recipes</span>
-                    </button>
-                    <button class="pill-nav-item" data-nav="search" onclick="toggleSearchDock()" title="Search &amp; Filters" aria-label="Search recipes" aria-expanded="false" aria-controls="searchBarDock">
-                        <span class="pnav-icon">🔍</span><span class="pnav-label">Search</span>
-                    </button>
-                    <button class="pill-nav-item" data-nav="add" onclick="setActiveNav('add'); openAddRecipeModal();" title="Add Recipe" aria-label="Add custom recipe">
-                        <span class="pnav-icon">➕</span><span class="pnav-label">Add</span>
-                    </button>
-                    <button class="pill-nav-item" data-nav="kitchen" onclick="setActiveNav('kitchen'); showKitchenPage();" title="What's in My Kitchen" aria-label="What is in my kitchen">
-                        <span class="pnav-icon">🧊</span><span class="pnav-label">Kitchen</span>
-                    </button>
-                    <button class="pill-nav-item" data-nav="planner" onclick="setActiveNav('planner'); showPlannerPage();" title="Weekly Planner" aria-label="Weekly planner">
-                        <span class="pnav-icon">📅</span><span class="pnav-label">Planner</span>
-                    </button>
-                    <button class="pill-nav-item" data-nav="list" onclick="setActiveNav('list'); showShopPage();" title="Shopping List" aria-label="Shopping list">
-                        <span class="pnav-icon">🛒</span><span class="pnav-label">List</span>
-                    </button>
-                    <button class="pill-nav-item" data-nav="backup" onclick="setActiveNav('backup'); openBackupModal();" title="Backup & Restore" aria-label="Backup and restore">
-                        <span class="pnav-icon">💾</span><span class="pnav-label">Backup</span>
-                    </button>
-                    <button class="pill-nav-item" data-nav="random" onclick="setActiveNav('random'); openRandom();" title="Random Recipe" aria-label="Random recipe">
-                        <span class="pnav-icon">🎲</span><span class="pnav-label">Random</span>
-                    </button>
-                    <button class="pill-nav-item" data-nav="ghar" onclick="setActiveNav('ghar'); showCover();" title="Ghar (Home)" aria-label="Go home">
-                        <span class="pnav-icon">🏠</span><span class="pnav-label">Ghar</span>
-                    </button>
-                    <button class="pill-nav-item" id="navThemeBtn" data-nav="theme" onclick="toggleTheme()" title="Toggle Dark/Light Mode" aria-label="Toggle dark mode">
-                        <span class="pnav-icon" id="navThemeIcon">🌙</span><span class="pnav-label" id="navThemeLabel">Dark</span>
-                    </button>
-                </div>
-            </nav>
-        </div>
 
         <div class="index-page">
             <div class="divider" style="margin-top:4px;"><span id="activeCatHeading">✨ MasalaBook Recipes ✨</span></div>
@@ -286,6 +205,12 @@
                 <button class="vswitch-btn" data-view="macro" onclick="setViewMode('macro')">💪 Macros</button>
                 <button class="vswitch-btn" data-view="deck" onclick="setViewMode('deck')">🃏 Swipe</button>
             </div>
+            <div class="mobile-controls-row">
+                <button class="mobile-view-btn" id="mobileViewBtn" onclick="openViewSheet()" aria-label="Change recipe layout">
+                    <span id="mobileViewLabel">⊞ View: Grid</span> <span>▾</span>
+                </button>
+            </div>
+            <div class="mobile-cat-strip" id="mobileCatStrip" aria-label="Quick category filter"></div>
             <div class="favs-section" id="favsSection" style="display:none;">
                 <div class="section-label">❤️ Tumhare Favourites</div>
                 <div class="favs-row" id="favsRow"></div>
@@ -377,6 +302,149 @@
             </div>
         </div>
         <div class="recipe-detail" id="recipeDetail"></div>
+    </div>
+
+    <!-- SHARED BOTTOM PILL NAVBAR & SEARCH DOCK -->
+    <div class="bottom-sticky-dock" id="bottomStickyDock">
+        <div class="filters-drawer" id="filtersDrawer" style="display:none;">
+            <div class="filters-drawer-row">
+                <div class="filter-pills">
+                    <button class="fpill on" data-f="all" onclick="setFilter('all')">All</button>
+                    <button class="fpill" data-f="veg" onclick="setFilter('veg')">🌿 Veg</button>
+                    <button class="fpill" data-f="protein" onclick="setFilter('protein')">💪 Protein</button>
+                    <button class="fpill" data-f="quick" onclick="setFilter('quick')">⚡ Quick</button>
+                    <button class="fpill" data-f="budget" onclick="setFilter('budget')">💰 Budget</button>
+                    <button class="fpill" data-f="south" onclick="setFilter('south')">🌴 South</button>
+                    <button class="fpill" data-f="sweet" onclick="setFilter('sweet')">🍬 Sweet</button>
+                </div>
+                <select class="sort-select" id="maxTimeSelect" onchange="applyFilters()" aria-label="Max cooking time">
+                    <option value="0">⏱ Any Time</option>
+                    <option value="10">⚡ ≤ 10 min</option>
+                    <option value="20">⏱ ≤ 20 min</option>
+                    <option value="30">🕐 ≤ 30 min</option>
+                    <option value="45">🍲 ≤ 45 min</option>
+                </select>
+                <select class="sort-select" id="sortSelect" onchange="applyFilters()" aria-label="Sort recipes">
+                    <option value="smart">✨ Best Match</option>
+                    <option value="time-asc">⏱ Quickest First</option>
+                    <option value="time-desc">🕐 Slowest First</option>
+                    <option value="protein-desc">💪 Highest Protein</option>
+                    <option value="cal-asc">🥗 Lowest Calories</option>
+                    <option value="rating">⭐ Highest Rated</option>
+                </select>
+            </div>
+
+            <div class="quick-search-row" id="quickSearchChips">
+                <span class="qsearch-label">Popular:</span>
+                <button class="qsearch-chip" onclick="quickSearch('Paneer')">🧀 Paneer</button>
+                <button class="qsearch-chip" onclick="quickSearch('Egg')">🥚 Eggs</button>
+                <button class="qsearch-chip" onclick="quickSearch('Poha')">🌾 Poha</button>
+                <button class="qsearch-chip" onclick="quickSearch('Oats')">🥣 Oats</button>
+                <button class="qsearch-chip" onclick="quickSearch('Dosa')">🥞 Dosa</button>
+                <button class="qsearch-chip" onclick="quickSearch('Paratha')">🫓 Paratha</button>
+                <button class="qsearch-chip" onclick="quickSearch('Chaat')">🥟 Chaat</button>
+                <button class="qsearch-chip" onclick="quickSearch('Chicken')">🍗 Chicken</button>
+                <button class="qsearch-chip" onclick="quickSearch('Smoothie')">🥤 Smoothie</button>
+            </div>
+
+            <div class="cat-bar-wrap">
+                <div class="cat-bar" id="catBar"></div>
+            </div>
+        </div>
+
+        <div class="search-wrap dock-search" id="searchBarDock" style="display:none;">
+            <input class="search-input" id="searchInput" type="text" placeholder="🔍 Search recipe, ingredient, or style (e.g. paneer butter, oats banana)..."
+                oninput="onSearchInput()" aria-label="Search recipes">
+            <button class="filters-toggle-btn" id="filtersToggleBtn" onclick="toggleFiltersDrawer()" aria-expanded="false" aria-controls="filtersDrawer">
+                🎛️ Categories &amp; Filters <span class="filters-arrow" id="filtersArrow">▾</span>
+            </button>
+            <button class="clear-filters-btn" id="clearFiltersBtn" onclick="clearAllFilters()" style="display:none;">✕ Reset</button>
+        </div>
+
+        <nav class="pill-nav-bar" aria-label="Primary navigation">
+            <div class="pill-nav-logo" onclick="showCover()" title="MasalaBook — Home">🍛</div>
+            <div class="pill-nav-shell" id="pillNavShell">
+                <button class="pill-nav-item active" data-nav="ghar" onclick="setActiveNav('ghar'); showCover();" title="Ghar (Home)" aria-label="Go home">
+                    <span class="pnav-icon">🏠</span><span class="pnav-label">Ghar</span>
+                </button>
+                <button class="pill-nav-item" data-nav="recipes" onclick="setActiveNav('recipes'); showIndex();" title="Recipes" aria-label="Recipes">
+                    <span class="pnav-icon">📖</span><span class="pnav-label">Recipes</span>
+                </button>
+                <button class="pill-nav-item" data-nav="search" onclick="toggleSearchDock()" title="Search &amp; Filters" aria-label="Search recipes" aria-expanded="false" aria-controls="searchBarDock">
+                    <span class="pnav-icon">🔍</span><span class="pnav-label">Search</span>
+                </button>
+                <button class="pill-nav-item nav-secondary" data-nav="add" onclick="setActiveNav('add'); openAddRecipeModal();" title="Add Recipe" aria-label="Add custom recipe">
+                    <span class="pnav-icon">➕</span><span class="pnav-label">Add</span>
+                </button>
+                <button class="pill-nav-item" data-nav="kitchen" onclick="setActiveNav('kitchen'); showKitchenPage();" title="What's in My Kitchen" aria-label="What is in my kitchen">
+                    <span class="pnav-icon">🧊</span><span class="pnav-label">Kitchen</span>
+                </button>
+                <button class="pill-nav-item nav-secondary" data-nav="planner" onclick="setActiveNav('planner'); showPlannerPage();" title="Weekly Planner" aria-label="Weekly planner">
+                    <span class="pnav-icon">📅</span><span class="pnav-label">Planner</span>
+                </button>
+                <button class="pill-nav-item nav-secondary" data-nav="list" onclick="setActiveNav('list'); showShopPage();" title="Shopping List" aria-label="Shopping list">
+                    <span class="pnav-icon">🛒</span><span class="pnav-label">List</span>
+                </button>
+                <button class="pill-nav-item nav-secondary" data-nav="backup" onclick="setActiveNav('backup'); openBackupModal();" title="Backup & Restore" aria-label="Backup and restore">
+                    <span class="pnav-icon">💾</span><span class="pnav-label">Backup</span>
+                </button>
+                <button class="pill-nav-item nav-secondary" data-nav="random" onclick="setActiveNav('random'); openRandom();" title="Random Recipe" aria-label="Random recipe">
+                    <span class="pnav-icon">🎲</span><span class="pnav-label">Random</span>
+                </button>
+                <a class="pill-nav-item nav-secondary" href="https://arpan.page" target="_blank" rel="noopener noreferrer" data-nav="arpan" onclick="setActiveNav('arpan')" title="Visit arpan.page" aria-label="Visit Arpan's website">
+                    <span class="pnav-icon">🌐</span><span class="pnav-label">arpan.page</span>
+                </a>
+                <button class="pill-nav-item nav-secondary" id="navThemeBtn" data-nav="theme" onclick="toggleTheme()" title="Toggle Dark/Light Mode" aria-label="Toggle dark mode">
+                    <span class="pnav-icon" id="navThemeIcon">🌙</span><span class="pnav-label" id="navThemeLabel">Dark</span>
+                </button>
+                <button class="pill-nav-item nav-more-btn" id="moreNavBtn" data-nav="more" onclick="toggleMoreSheet()" title="More Tools &amp; Menu" aria-label="More navigation options" aria-expanded="false" aria-controls="moreSheetOverlay">
+                    <span class="pnav-icon">☰</span><span class="pnav-label">More</span>
+                </button>
+            </div>
+        </nav>
+    </div>
+
+    <!-- MOBILE MORE BOTTOM SHEET -->
+    <div class="more-sheet-overlay" id="moreSheetOverlay" onclick="if(event.target===this)closeMoreSheet()">
+        <div class="more-sheet" role="dialog" aria-label="More MasalaBook tools">
+            <div class="more-sheet-handle"></div>
+            <div class="more-sheet-head">
+                <span>🍛 MasalaBook Menu</span>
+                <button class="btn nav-btn ghost" onclick="closeMoreSheet()" style="padding:4px 10px;">✕</button>
+            </div>
+            <div class="more-sheet-grid">
+                <button class="more-tile" onclick="closeMoreSheet(); openAddRecipeModal();"><span>➕</span><strong>Add Recipe</strong></button>
+                <button class="more-tile" onclick="closeMoreSheet(); showPlannerPage();"><span>📅</span><strong>Planner</strong></button>
+                <button class="more-tile" onclick="closeMoreSheet(); showShopPage();"><span>🛒</span><strong>Shopping List</strong></button>
+                <button class="more-tile" onclick="closeMoreSheet(); openRandom();"><span>🎲</span><strong>Random Pick</strong></button>
+                <button class="more-tile" onclick="closeMoreSheet(); openBackupModal();"><span>💾</span><strong>Backup</strong></button>
+                <button class="more-tile" onclick="toggleTheme();"><span id="moreThemeIcon">🌙</span><strong id="moreThemeLabel">Dark Mode</strong></button>
+                <a class="more-tile full" href="https://arpan.page" target="_blank" rel="noopener noreferrer" onclick="closeMoreSheet();">
+                    <span>🌐</span><strong>Visit Arpan's Website (arpan.page) →</strong>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- MOBILE VIEW SWITCHER BOTTOM SHEET -->
+    <div class="more-sheet-overlay" id="viewSheetOverlay" onclick="if(event.target===this)closeViewSheet()">
+        <div class="more-sheet" role="dialog" aria-label="Choose recipe layout">
+            <div class="more-sheet-handle"></div>
+            <div class="more-sheet-head">
+                <span>🎨 Choose Recipe Layout</span>
+                <button class="btn nav-btn ghost" onclick="closeViewSheet()" style="padding:4px 10px;">✕</button>
+            </div>
+            <div class="more-sheet-grid">
+                <button class="more-tile vs-tile on" data-view="grid" onclick="setViewMode('grid'); closeViewSheet();"><span>⊞</span><div><strong>Grid</strong><small>2-col cards</small></div></button>
+                <button class="more-tile vs-tile" data-view="list" onclick="setViewMode('list'); closeViewSheet();"><span>☰</span><div><strong>List</strong><small>Fast scan rows</small></div></button>
+                <button class="more-tile vs-tile" data-view="magazine" onclick="setViewMode('magazine'); closeViewSheet();"><span>🖼️</span><div><strong>Magazine</strong><small>Top #1 spotlight</small></div></button>
+                <button class="more-tile vs-tile" data-view="masonry" onclick="setViewMode('masonry'); closeViewSheet();"><span>🧱</span><div><strong>Masonry</strong><small>Staggered + ings</small></div></button>
+                <button class="more-tile vs-tile" data-view="carousel" onclick="setViewMode('carousel'); closeViewSheet();"><span>📺</span><div><strong>Carousels</strong><small>Category shelves</small></div></button>
+                <button class="more-tile vs-tile" data-view="tiles" onclick="setViewMode('tiles'); closeViewSheet();"><span>🔲</span><div><strong>Tiles</strong><small>Dense emoji grid</small></div></button>
+                <button class="more-tile vs-tile" data-view="macro" onclick="setViewMode('macro'); closeViewSheet();"><span>💪</span><div><strong>Macros</strong><small>Protein &amp; cal</small></div></button>
+                <button class="more-tile vs-tile" data-view="deck" onclick="setViewMode('deck'); closeViewSheet();"><span>🃏</span><div><strong>Swipe</strong><small>Card deck mode</small></div></button>
+            </div>
+        </div>
     </div>
 
     <!-- ADD CUSTOM RECIPE MODAL -->
@@ -489,7 +557,7 @@
     <script src="./recipes_extra.js"></script>
     <script src="./recipes_800.js"></script>
     <script src="./recipes_1000.js?v=2020"></script>
-    <script src="./app.js?v=2029"></script>
+    <script src="./app.js?v=2033"></script>
 </body>
 
 </html>

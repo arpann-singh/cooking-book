@@ -121,6 +121,10 @@ function updateThemeUI(isDark) {
     const navLabel = document.getElementById('navThemeLabel');
     if (navIcon) navIcon.textContent = isDark ? '☀️' : '🌙';
     if (navLabel) navLabel.textContent = isDark ? 'Light' : 'Dark';
+    const moreIcon = document.getElementById('moreThemeIcon');
+    const moreLabel = document.getElementById('moreThemeLabel');
+    if (moreIcon) moreIcon.textContent = isDark ? '☀️' : '🌙';
+    if (moreLabel) moreLabel.textContent = isDark ? 'Light Mode' : 'Dark Mode';
 }
 function initTheme() {
     const saved = localStorage.getItem('sksTheme');
@@ -217,10 +221,36 @@ function showPage(id) {
     });
     const target = document.getElementById(id);
     if (target) target.classList.add('active');
+    closeMoreSheet();
+    closeViewSheet();
+    const dock = document.getElementById('bottomStickyDock');
+    if (dock) dock.style.display = 'block';
+    if (id !== 'indexPage') {
+        const searchDock = document.getElementById('searchBarDock');
+        const drawer = document.getElementById('filtersDrawer');
+        if (searchDock) searchDock.style.display = 'none';
+        if (drawer) drawer.style.display = 'none';
+    }
+    const navMap = {
+        cover: 'ghar',
+        indexPage: 'recipes',
+        detailPage: 'recipes',
+        kitchenPage: 'kitchen',
+        plannerPage: 'planner',
+        shopPage: 'list'
+    };
+    if (navMap[id]) setActiveNav(navMap[id]);
     window.scrollTo(0, 0);
 }
 
 function showCover() { try { location.hash = ''; } catch (e) { } showPage('cover'); populateCoverPreview(); }
+
+function openCategoryFromHome(catId) {
+    activeCategory = catId;
+    showPage('indexPage');
+    setActiveNav('recipes');
+    renderIndex();
+}
 
 function populateCoverPreview() {
     const container = document.getElementById('coverPreview');
@@ -239,7 +269,25 @@ function setActiveNav(navId) {
         btn.classList.toggle('active', btn.dataset.nav === navId);
     });
 }
+function toggleMoreSheet() {
+    const ov = document.getElementById('moreSheetOverlay');
+    const btn = document.getElementById('moreNavBtn');
+    if (!ov) return;
+    const isOpen = ov.classList.toggle('open');
+    if (btn) btn.setAttribute('aria-expanded', String(isOpen));
+    if (isOpen) setActiveNav('more');
+}
+function closeMoreSheet() {
+    const ov = document.getElementById('moreSheetOverlay');
+    const btn = document.getElementById('moreNavBtn');
+    if (ov) ov.classList.remove('open');
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+}
 function toggleSearchDock() {
+    const indexEl = document.getElementById('indexPage');
+    if (indexEl && !indexEl.classList.contains('active')) {
+        showIndex();
+    }
     const searchDock = document.getElementById('searchBarDock');
     const drawer = document.getElementById('filtersDrawer');
     const searchBtn = document.querySelector('.pill-nav-item[data-nav="search"]');
@@ -308,12 +356,13 @@ function setFilter(f) {
 function setCategory(catId) {
     activeCategory = catId;
     document.querySelectorAll('.cat-pill').forEach(p => p.classList.toggle('on', p.dataset.cat === catId));
+    document.querySelectorAll('.mcat-chip').forEach(p => p.classList.toggle('on', p.dataset.cat === catId));
     applyFilters();
 }
 
 function renderCategoryBar() {
     const bar = document.getElementById('catBar');
-    if (!bar) return;
+    const mobileStrip = document.getElementById('mobileCatStrip');
     const counts = { all: R.length };
     CATEGORIES.forEach(c => { if (c.id !== 'all') counts[c.id] = 0; });
     R.forEach(r => {
@@ -321,12 +370,21 @@ function renderCategoryBar() {
             if (counts[c] !== undefined) counts[c]++;
         });
     });
-    bar.innerHTML = CATEGORIES.map(c => `
-        <button class="cat-pill ${activeCategory === c.id ? 'on' : ''}" data-cat="${c.id}" onclick="setCategory('${c.id}')">
-            <span>${c.label}</span>
-            <span class="cat-count">${counts[c.id] || 0}</span>
-        </button>
-    `).join('');
+    if (bar) {
+        bar.innerHTML = CATEGORIES.map(c => `
+            <button class="cat-pill ${activeCategory === c.id ? 'on' : ''}" data-cat="${c.id}" onclick="setCategory('${c.id}')">
+                <span>${c.label}</span>
+                <span class="cat-count">${counts[c.id] || 0}</span>
+            </button>
+        `).join('');
+    }
+    if (mobileStrip) {
+        mobileStrip.innerHTML = CATEGORIES.map(c => `
+            <button class="mcat-chip ${activeCategory === c.id ? 'on' : ''}" data-cat="${c.id}" onclick="setCategory('${c.id}')">
+                ${c.label} (${counts[c.id] || 0})
+            </button>
+        `).join('');
+    }
 }
 
 function quickSearch(term) {
@@ -392,6 +450,7 @@ function clearAllFilters() {
     });
     document.querySelectorAll('.fpill').forEach(p => p.classList.toggle('on', p.dataset.f === 'all'));
     document.querySelectorAll('.cat-pill').forEach(p => p.classList.toggle('on', p.dataset.cat === 'all'));
+    document.querySelectorAll('.mcat-chip').forEach(p => p.classList.toggle('on', p.dataset.cat === 'all'));
     document.querySelectorAll('.qsearch-chip').forEach(p => p.classList.remove('on'));
     applyFilters();
 }
@@ -401,13 +460,32 @@ function loadMoreRecipes() {
     applyFilters(true);
 }
 
+const VIEW_LABELS = {
+    grid: '⊞ View: Grid',
+    list: '☰ View: List',
+    magazine: '🖼️ View: Magazine',
+    masonry: '🧱 View: Masonry',
+    carousel: '📺 View: Carousels',
+    tiles: '🔲 View: Tiles',
+    macro: '💪 View: Macros',
+    deck: '🃏 View: Swipe'
+};
+
+function openViewSheet() {
+    const ov = document.getElementById('viewSheetOverlay');
+    if (ov) ov.classList.add('open');
+}
+
+function closeViewSheet() {
+    const ov = document.getElementById('viewSheetOverlay');
+    if (ov) ov.classList.remove('open');
+}
+
 function setViewMode(mode) {
     viewMode = mode;
     deckPos = 0;
     try { localStorage.setItem('sksViewMode', mode); } catch (e) { }
-    document.querySelectorAll('.vswitch-btn').forEach(btn => {
-        btn.classList.toggle('on', btn.dataset.view === mode);
-    });
+    syncViewSwitcherUI();
     applyFilters(true);
 }
 
@@ -415,6 +493,11 @@ function syncViewSwitcherUI() {
     document.querySelectorAll('.vswitch-btn').forEach(btn => {
         btn.classList.toggle('on', btn.dataset.view === viewMode);
     });
+    document.querySelectorAll('.vs-tile').forEach(btn => {
+        btn.classList.toggle('on', btn.dataset.view === viewMode);
+    });
+    const mLabel = document.getElementById('mobileViewLabel');
+    if (mLabel) mLabel.textContent = VIEW_LABELS[viewMode] || '⊞ View: Grid';
 }
 
 function openCategoryInGrid(catId) {
@@ -882,6 +965,47 @@ function frac(n) {
     return fs ? w + ' ' + fs : String(w);
 }
 
+function getHinglishTips(r) {
+    const nameL = (r.name || '').toLowerCase();
+    const ings = (r.ings || []).map(x => x.n).filter(Boolean);
+    const ing1 = ings[0] || 'main ingredient';
+    const ing2 = ings[1] || 'masale';
+    const cats = r._cats || [];
+    const tips = [];
+
+    if (/paneer/i.test(nameL + ' ' + ing1)) {
+        tips.push(`<strong>Soft &amp; Juicy Hack:</strong> ${r.name} banane se pehle paneer cubes ko 5 min gungune namak wale paani mein rakho — ekdum soft aur restaurant-style rahega!`);
+    } else if (/dosa|idli|uttapam|appam|pesarattu/i.test(nameL)) {
+        tips.push(`<strong>Crispness Secret:</strong> ${r.name} ke liye tawa medium-hot rakho aur batter phailane se pehle thoda paani chhidak ke poonch lo — golden aur crisp banega!`);
+    } else if (/paratha|roti|naan|kulcha|thepla|poori|puri/i.test(nameL)) {
+        tips.push(`<strong>Flaky Layers Tip:</strong> Dough ko kam se kam 10 min rest zaroor karwao aur ${r.name} ko medium flame pe ghee/oil se seko — andar se soft, bahar se khasta banega!`);
+    } else if (/egg|omelette|bhurji|shakshuka|frittata/i.test(nameL)) {
+        tips.push(`<strong>Fluffy Texture Tip:</strong> ${r.name} ke liye flame low-medium rakho aur eggs ko 20–30 sec ache se whisk karo — overcook mat karna, warna dry ho jayega!`);
+    } else if (/poha|upma|khichdi|oats|daliya|rice|biryani|pulao/i.test(nameL)) {
+        tips.push(`<strong>Flavour Boost:</strong> ${r.name} mein aakhir mein 1 tsp ghee/butter aur fresh nimbu + dhaniya daaloge toh aroma aur taste double ho jayega!`);
+    } else if (/chai|tea|coffee|smoothie|lassi|shake/i.test(nameL)) {
+        tips.push(`<strong>Café-Style Touch:</strong> ${r.name} mein hamesha fresh ingredients (${ing1} aur ${ing2}) use karo aur serve karne se turant pehle blend ya pour karo!`);
+    } else if (/halwa|kheer|laddu|barfi|sweet|cake|pudding|mousse/i.test(nameL)) {
+        tips.push(`<strong>Mithai Pro Tip:</strong> ${r.name} ko slow flame pe lagatar chalate hue pakao aur last mein elaichi powder + roasted nuts add karo — authentic ghar ka swad aayega!`);
+    } else {
+        tips.push(`<strong>${r.name} Secret:</strong> ${ing1} aur ${ing2} ko medium flame pe sahi se bhuno taaki natural flavour aur aroma poora nikle.`);
+    }
+
+    tips.push(`<strong>Time-Saver Prep:</strong> ⏱ ${r.time} mein ready hone wali dish hai — agar ${ing1} aur ${ing2} pehle se ready rakhoge toh aur bhi jaldi ban jayegi!`);
+
+    if (cats.includes('south')) {
+        tips.push(`<strong>Best Pairing:</strong> Garama-garam coconut chutney aur sambar ya filter coffee ke saath serve karo — mazaa aa jayega!`);
+    } else if (cats.includes('protein')) {
+        tips.push(`<strong>Fitness &amp; Protein Tip:</strong> 💪 ${r.protein || 'High protein'} meal hai — extra crunch ke liye upar se roasted seeds ya herbs sprinkle kar sakte ho.`);
+    } else if (cats.includes('sweet')) {
+        tips.push(`<strong>Serving Idea:</strong> Halka garam ya fridge mein chill karke serve karo — family aur guests dono ko pakka pasand aayega!`);
+    } else {
+        tips.push(`<strong>Desi Pairing:</strong> Dahi, hari pudina chutney ya garama-garam adrak wali chai ke saath ${r.name} ka swad sabse best lagta hai!`);
+    }
+
+    return tips;
+}
+
 /* ══════════════════════════════════════════
    RENDER DETAIL
 ══════════════════════════════════════════ */
@@ -983,6 +1107,12 @@ function renderDetail(idx) {
           <div id="prog_lbl_${idx}" style="font-size:.9rem;color:var(--text-muted);font-weight:bold;">${progLabel(idx)}</div>
         </div>
         <div class="notes-box">
+          <div class="hinglish-tips-box">
+            <div class="hinglish-tips-title">💡 Quick Hinglish Tips — ${r.name} Ke Liye</div>
+            <ul class="hinglish-tips-list">
+              ${getHinglishTips(r).map(tip => `<li>${tip}</li>`).join('')}
+            </ul>
+          </div>
           <div class="notes-title">Chef Ki Baat 📝</div>
           <div class="notes-text">${r.notes || 'Apne hisaab se taste adjust karo aur enjoy karo!'}</div>
           <div class="personal-notes">
