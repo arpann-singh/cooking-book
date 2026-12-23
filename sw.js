@@ -1,4 +1,4 @@
-const CACHE_NAME = 'masalabook-v11';
+const CACHE_NAME = 'masalabook-v13';
 const ASSETS = [
   './',
   './index.html',

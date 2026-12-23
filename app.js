@@ -317,10 +317,47 @@ function populateCoverPreview() {
     </div>
   `).join('');
 }
+let currentNotchCx = 40;
+let notchAnimId = null;
+
+function buildNotchPath(cx) {
+    const nw = 38;
+    const nd = 34;
+    const leftEdge = Math.max(18, cx - nw);
+    const rightEdge = Math.min(382, cx + nw);
+    const c1 = Math.max(18, cx - nw + 13);
+    const c2 = Math.max(18, cx - 22);
+    const c3 = Math.min(382, cx + 22);
+    const c4 = Math.min(382, cx + nw - 13);
+    return `M18,0 L${leftEdge.toFixed(1)},0 C${c1.toFixed(1)},0 ${c2.toFixed(1)},${nd} ${cx.toFixed(1)},${nd} C${c3.toFixed(1)},${nd} ${c4.toFixed(1)},0 ${rightEdge.toFixed(1)},0 L382,0 Q400,0 400,18 L400,46 Q400,64 382,64 L18,64 Q0,64 0,46 L0,18 Q0,0 18,0 Z`;
+}
+
+function animateNotchTo(targetCx) {
+    const pathEl = document.getElementById('notchBarPath');
+    if (!pathEl) return;
+    if (notchAnimId) cancelAnimationFrame(notchAnimId);
+    const startCx = currentNotchCx;
+    const startTime = performance.now();
+    const duration = 280;
+    function step(now) {
+        const t = Math.min(1, (now - startTime) / duration);
+        const ease = 1 - Math.pow(1 - t, 3);
+        currentNotchCx = startCx + (targetCx - startCx) * ease;
+        pathEl.setAttribute('d', buildNotchPath(currentNotchCx));
+        if (t < 1) notchAnimId = requestAnimationFrame(step);
+        else notchAnimId = null;
+    }
+    notchAnimId = requestAnimationFrame(step);
+}
+
 function setActiveNav(navId) {
     document.querySelectorAll('.pill-nav-item').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.nav === navId);
     });
+    const slotMap = { ghar: 0, recipes: 1, search: 2, kitchen: 3, more: 4 };
+    if (slotMap[navId] !== undefined) {
+        animateNotchTo(40 + slotMap[navId] * 80);
+    }
 }
 function toggleMoreSheet() {
     const ov = document.getElementById('moreSheetOverlay');
