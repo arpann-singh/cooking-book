@@ -73,6 +73,57 @@ function getCustomRecipes() {
 function setCustomRecipes(arr) {
     try { localStorage.setItem('sksCustomRecipes', JSON.stringify(arr)); } catch (e) { }
 }
+const EMOJI_RULES = [
+    { re: /\b(pizza)\b/i, pool: ['🍕'] },
+    { re: /\b(burger|slider)\b/i, pool: ['🍔'] },
+    { re: /\b(taco|quesadilla)\b/i, pool: ['🌮'] },
+    { re: /\b(burrito|wrap|roll|kathi|frankie|shawarma|gyro)\b/i, pool: ['🌯', '🌮'] },
+    { re: /\b(sandwich|toast|panini|sub|toastie|bruschetta)\b/i, pool: ['🥪', '🍞', '🥖'] },
+    { re: /\b(croissant|puff|pastry)\b/i, pool: ['🥐', '🥧'] },
+    { re: /\b(bagel|pretzel)\b/i, pool: ['🥯', '🥨'] },
+    { re: /\b(pasta|spaghetti|penne|lasagna|gnocchi|macaroni)\b/i, pool: ['🍝'] },
+    { re: /\b(ramen|udon|pho|noodle|noodles|maggi|chowmein)\b/i, pool: ['🍜', '🥢'] },
+    { re: /\b(sushi|onigiri|teriyaki)\b/i, pool: ['🍣', '🍙'] },
+    { re: /\b(dosa|uttapam|chilla|cheela|pancake|crepe|malpua)\b/i, pool: ['🥞', '🫓'] },
+    { re: /\b(waffle)\b/i, pool: ['🧇'] },
+    { re: /\b(vada|medu|donut|doughnut)\b/i, pool: ['🍩', '🧆'] },
+    { re: /\b(idli|appam|puttu|dhokla|khandvi|momo|dumpling|samosa|kachori)\b/i, pool: ['🥟', '🍥'] },
+    { re: /\b(paratha|parotta|roti|naan|bhakri|poori|puri|bhatura|kulcha|thepla|luchi|chapati|flatbread)\b/i, pool: ['🫓', '🥙'] },
+    { re: /\b(omelette|omelet|bhurji|shakshuka|frittata|scramble|poached)\b/i, pool: ['🍳', '🥚'] },
+    { re: /\b(egg|eggs|anda)\b/i, pool: ['🥚', '🍳'] },
+    { re: /\b(chicken|murgh)\b/i, pool: ['🍗', '🍖'] },
+    { re: /\b(fish|salmon|tuna|cod|mackerel|rohu)\b/i, pool: ['🐟', '🍤'] },
+    { re: /\b(prawn|shrimp)\b/i, pool: ['🦐', '🍤'] },
+    { re: /\b(paneer|cheese|halloumi)\b/i, pool: ['🧀', '🍛'] },
+    { re: /\b(biryani|pulao|pilaf|fried rice|risotto|paella|bibimbap|rice|chawal|bhat)\b/i, pool: ['🍚', '🍛'] },
+    { re: /\b(poha|upma|khichdi|oats|oatmeal|daliya|porridge|congee|pongal|soup|rasam)\b/i, pool: ['🥣', '🍲'] },
+    { re: /\b(salad|sprouts|chana|kosambari|sundal)\b/i, pool: ['🥗', '🫛'] },
+    { re: /\b(chaat|bhel|sev|tikki|cutlet|falafel|pakora|bhajiya|kebab|kabab|pav bhaji|vada pav)\b/i, pool: ['🧆', '🍢', '🥟'] },
+    { re: /\b(cake|tiramisu|brownie|cheesecake)\b/i, pool: ['🍰', '🍫'] },
+    { re: /\b(muffin|cupcake)\b/i, pool: ['🧁'] },
+    { re: /\b(cookie|biscuit|nankhatai)\b/i, pool: ['🍪'] },
+    { re: /\b(ice cream|kulfi|gelato|parfait|sundae)\b/i, pool: ['🍨', '🍦'] },
+    { re: /\b(halwa|kheer|payasam|laddu|ladoo|barfi|jalebi|gulab jamun|rasgulla|pudding|mousse|custard|modak)\b/i, pool: ['🍮', '🍯', '🍬'] },
+    { re: /\b(matcha|green tea|kahwa)\b/i, pool: ['🍵'] },
+    { re: /\b(chai|tea|coffee|espresso|latte|cappuccino|mocha)\b/i, pool: ['☕', '🍵'] },
+    { re: /\b(smoothie|shake|milkshake|lassi|chaas|boba)\b/i, pool: ['🥤', '🧋', '🥛'] },
+    { re: /\b(lemonade|nimbu|cooler|mojito|juice|sharbat|thandai)\b/i, pool: ['🍋', '🍹', '🧃'] },
+    { re: /\b(dal|daal|curry|sabzi|masala|korma|vindaloo|makhani|kadai|rajma|chole|stew|sambar)\b/i, pool: ['🍛', '🥘', '🍲'] }
+];
+
+function assignSmartEmoji(r, idx) {
+    if (r.isCustom && r.e) return r.e;
+    const text = `${r.name || ''} ${r.sub || ''}`;
+    for (let k = 0; k < EMOJI_RULES.length; k++) {
+        if (EMOJI_RULES[k].re.test(text)) {
+            const pool = EMOJI_RULES[k].pool;
+            return pool[idx % pool.length];
+        }
+    }
+    const fallbackPool = ['🍛', '🥘', '🍲', '🥗', '🍽️'];
+    return r.e || fallbackPool[idx % fallbackPool.length];
+}
+
 function rebuildRecipes() {
     const extra = typeof EXTRA_RECIPES !== 'undefined' ? EXTRA_RECIPES : [];
     const extra800 = typeof EXTRA_RECIPES_800 !== 'undefined' ? EXTRA_RECIPES_800 : [];
@@ -84,6 +135,7 @@ function rebuildRecipes() {
     R.forEach((r, i) => {
         if (SRV[i] === undefined) SRV[i] = r.base || 2;
         if (SPICE[i] === undefined) SPICE[i] = 'medium';
+        r.e = assignSmartEmoji(r, i);
         r._mins = parseTime(r.time);
         r._cats = classifyRecipe(r);
         r._catText = r._cats.map(id => catLabelMap[id] || id).join(' ');
