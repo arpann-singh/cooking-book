@@ -11,7 +11,7 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Baloo+2:wght@400;600;700;800&family=Nunito:wght@400;600;700;800&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="./styles.css?v=2034">
+    <link rel="stylesheet" href="./styles.css?v=2039">
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
 </head>
 
@@ -238,15 +238,31 @@
             <button class="btn nav-btn" onclick="showIndex()">← Wapas</button>
         </div>
         <div class="kitchen-page">
-            <div class="shop-title">🧊 Fridge / Pantry mein kya hai?</div>
-            <div class="shop-sub">Ingredients select karo — hum batayenge aaj kya ban sakta hai!</div>
-            <div class="kitchen-chips" id="kitchenChips"></div>
-            <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px;">
-                <input type="text" id="kitchenCustomInput" class="form-input" style="flex:1;min-width:220px;"
-                    placeholder="Aur kuch hai? Comma se likho (e.g. sev, corn, butter)" oninput="matchKitchenRecipes()">
-                <button class="btn clear-btn" onclick="clearPantry()">🗑️ Clear</button>
+            <div class="shop-title">🧊 Smart Pantry &amp; Fridge</div>
+            <div class="shop-sub">Jo ingredients ghar pe hain select karo — 2,020+ recipes mein se best match turant milega!</div>
+
+            <div class="pantry-toolbar">
+                <button class="btn pantry-preset-btn" onclick="applyBasicPantry()">⚡ Select Basic Desi Staples</button>
+                <button class="btn clear-btn" onclick="clearPantry()">🗑️ Clear All</button>
             </div>
+
+            <div class="kitchen-chips" id="kitchenChips"></div>
+
+            <div class="pantry-custom-row">
+                <input type="text" id="kitchenCustomInput" class="form-input" style="flex:1;min-width:210px;"
+                    placeholder="Aur kuch hai? Comma se likho (e.g. sev, corn, mushroom)" oninput="matchKitchenRecipes()">
+            </div>
+
+            <div class="pantry-filter-tabs" id="pantryFilterTabs" style="display:none;">
+                <button class="pftab on" data-pf="all" onclick="setPantryFilter('all')">🍽️ All (<span id="pfAllCount">0</span>)</button>
+                <button class="pftab" data-pf="ready" onclick="setPantryFilter('ready')">✅ Ready Now (<span id="pfReadyCount">0</span>)</button>
+                <button class="pftab" data-pf="almost" onclick="setPantryFilter('almost')">🛒 1–2 Missing (<span id="pfAlmostCount">0</span>)</button>
+            </div>
+
             <div class="kitchen-results" id="kitchenResults"></div>
+            <div class="load-more-wrap" id="pantryMoreWrap" style="display:none;">
+                <button class="btn load-more-btn" id="pantryMoreBtn" onclick="loadMorePantry()">Show More Matches</button>
+            </div>
         </div>
     </div>
 
@@ -362,6 +378,9 @@
         </div>
 
         <nav class="pill-nav-bar" aria-label="Primary navigation">
+            <svg class="notch-bar-bg" viewBox="0 0 375 68" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0,0 L125,0 C143,0 150,40 187.5,40 C225,40 232,0 250,0 L375,0 L375,68 L0,68 Z" />
+            </svg>
             <div class="pill-nav-logo" onclick="showCover()" title="MasalaBook — Home">🍛</div>
             <div class="pill-nav-shell" id="pillNavShell">
                 <button class="pill-nav-item active" data-nav="ghar" onclick="setActiveNav('ghar'); showCover();" title="Ghar (Home)" aria-label="Go home">
@@ -557,7 +576,7 @@
     <script src="./recipes_extra.js"></script>
     <script src="./recipes_800.js"></script>
     <script src="./recipes_1000.js?v=2020"></script>
-    <script src="./app.js?v=2035"></script>
+    <script src="./app.js?v=2039"></script>
 </body>
 
 </html>

@@ -177,6 +177,7 @@ function updateThemeUI(isDark) {
     const moreLabel = document.getElementById('moreThemeLabel');
     if (moreIcon) moreIcon.textContent = isDark ? '☀️' : '🌙';
     if (moreLabel) moreLabel.textContent = isDark ? 'Light Mode' : 'Dark Mode';
+    try { if (window.AndroidTheme && window.AndroidTheme.setDark) window.AndroidTheme.setDark(!!isDark); } catch (e) { }
 }
 function initTheme() {
     const saved = localStorage.getItem('sksTheme');
@@ -1725,16 +1726,46 @@ function importBackup(event) {
 /* ══════════════════════════════════════════
    "WHAT'S IN MY KITCHEN?" MATCHER
 ══════════════════════════════════════════ */
-const PANTRY_ITEMS = [
-    'Onion', 'Tomato', 'Poha', 'Eggs', 'Bread', 'Oats', 'Paneer', 'Banana',
-    'Dahi', 'Peanuts', 'Moong dal', 'Besan', 'Suji', 'Potato', 'Milk', 'Rice', 'Capsicum', 'Cheese'
+const PANTRY_GROUPS = [
+    {
+        title: '🥬 Veggies & Fresh',
+        items: ['Onion', 'Tomato', 'Potato', 'Capsicum', 'Spinach', 'Carrot', 'Peas', 'Ginger', 'Garlic', 'Lemon']
+    },
+    {
+        title: '🥛 Dairy & Protein',
+        items: ['Paneer', 'Eggs', 'Milk', 'Dahi', 'Cheese', 'Butter', 'Chicken', 'Tofu']
+    },
+    {
+        title: '🌾 Grains, Dal & Staples',
+        items: ['Rice', 'Atta', 'Poha', 'Suji', 'Oats', 'Bread', 'Besan', 'Moong Dal', 'Chana', 'Peanuts']
+    },
+    {
+        title: '🍎 Fruits & Extras',
+        items: ['Banana', 'Apple', 'Coconut', 'Corn', 'Noodles', 'Pasta']
+    }
 ];
-let selectedPantry = [];
+
+let selectedPantry = (() => {
+    try { return JSON.parse(localStorage.getItem('sksPantry') || '[]'); } catch (e) { return []; }
+})();
+let pantryFilter = 'all';
+let pantryLimit = 36;
+
+function savePantry() {
+    try { localStorage.setItem('sksPantry', JSON.stringify(selectedPantry)); } catch (e) { }
+}
 
 function renderKitchenPage() {
     const chipsEl = document.getElementById('kitchenChips');
-    chipsEl.innerHTML = PANTRY_ITEMS.map(item => `
-        <button class="kitchen-chip${selectedPantry.includes(item.toLowerCase()) ? ' on' : ''}" onclick="togglePantryItem('${item.toLowerCase()}')">${item}</button>
+    chipsEl.innerHTML = PANTRY_GROUPS.map(g => `
+        <div class="pantry-group">
+            <div class="pantry-group-title">${g.title}</div>
+            <div class="pantry-group-chips">
+                ${g.items.map(item => `
+                    <button class="kitchen-chip${selectedPantry.includes(item.toLowerCase()) ? ' on' : ''}" onclick="togglePantryItem('${item.toLowerCase()}')">${item}</button>
+                `).join('')}
+            </div>
+        </div>
     `).join('');
     matchKitchenRecipes();
 }
@@ -1742,28 +1773,61 @@ function renderKitchenPage() {
 function togglePantryItem(item) {
     const pos = selectedPantry.indexOf(item);
     if (pos === -1) selectedPantry.push(item); else selectedPantry.splice(pos, 1);
+    savePantry();
+    pantryLimit = 36;
     renderKitchenPage();
+}
+
+function applyBasicPantry() {
+    selectedPantry = ['onion', 'tomato', 'potato', 'atta', 'rice', 'dahi'];
+    savePantry();
+    pantryLimit = 36;
+    renderKitchenPage();
+    showToast('⚡ Basic Desi Staples selected!');
 }
 
 function clearPantry() {
     selectedPantry = [];
+    savePantry();
+    pantryFilter = 'all';
+    pantryLimit = 36;
     const customInput = document.getElementById('kitchenCustomInput');
     if (customInput) customInput.value = '';
     renderKitchenPage();
 }
 
-function matchKitchenRecipes() {
+function setPantryFilter(f) {
+    pantryFilter = f;
+    pantryLimit = 36;
+    document.querySelectorAll('.pftab').forEach(b => b.classList.toggle('on', b.dataset.pf === f));
+    matchKitchenRecipes(true);
+}
+
+function loadMorePantry() {
+    pantryLimit += 36;
+    matchKitchenRecipes(true);
+}
+
+function matchKitchenRecipes(keepLimit) {
+    if (!keepLimit) pantryLimit = 36;
     const customRaw = (document.getElementById('kitchenCustomInput')?.value || '')
         .split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
     const have = [...new Set([...selectedPantry, ...customRaw])];
     const resultsEl = document.getElementById('kitchenResults');
+    const tabsEl = document.getElementById('pantryFilterTabs');
+    const moreWrap = document.getElementById('pantryMoreWrap');
+    const moreBtn = document.getElementById('pantryMoreBtn');
 
     if (!have.length) {
-        resultsEl.innerHTML = `<div style="grid-column:1/-1;text-align:center;color:var(--text-muted);font-family:'Caveat',cursive;font-size:1.3rem;">Upar se ingredients chuno ya type karo ✨</div>`;
+        if (tabsEl) tabsEl.style.display = 'none';
+        if (moreWrap) moreWrap.style.display = 'none';
+        resultsEl.innerHTML = `<div style="grid-column:1/-1;text-align:center;color:var(--text-muted);font-family:'Caveat',cursive;font-size:1.35rem;padding:24px 0;">Upar se ingredients chuno ya Basic Staples dabao ✨</div>`;
         return;
     }
 
-    const scored = R.map((r, idx) => {
+    const scored = [];
+    for (let idx = 0; idx < R.length; idx++) {
+        const r = R[idx];
         const coreIngs = r.ings.filter(ing => !ing.f && !/salt|oil|ghee|water|sugar|turmeric|chilli|mustard|cumin|garam|coriander|curry leaves/i.test(ing.n));
         const checkList = coreIngs.length ? coreIngs : r.ings.filter(ing => !ing.f);
         const matched = [];
@@ -1773,25 +1837,59 @@ function matchKitchenRecipes() {
             if (have.some(h => nameL.includes(h) || h.includes(nameL))) matched.push(ing.n);
             else missing.push(ing.n);
         });
-        const pct = checkList.length ? Math.round((matched.length / checkList.length) * 100) : 0;
-        return { r, idx, matched, missing, pct };
-    }).filter(x => x.matched.length > 0).sort((a, b) => a.missing.length - b.missing.length || b.pct - a.pct);
+        if (matched.length > 0) {
+            const pct = checkList.length ? Math.round((matched.length / checkList.length) * 100) : 0;
+            scored.push({ r, idx, matched, missing, pct });
+        }
+    }
+    scored.sort((a, b) => a.missing.length - b.missing.length || b.pct - a.pct);
 
-    if (!scored.length) {
-        resultsEl.innerHTML = `<div style="grid-column:1/-1;text-align:center;color:var(--text-muted);">Koi exact match nahi mila — aur ingredients add karke dekho!</div>`;
+    const readyCount = scored.filter(x => x.missing.length === 0).length;
+    const almostCount = scored.filter(x => x.missing.length > 0 && x.missing.length <= 2).length;
+
+    if (tabsEl) {
+        tabsEl.style.display = scored.length ? 'flex' : 'none';
+        const allC = document.getElementById('pfAllCount');
+        const readyC = document.getElementById('pfReadyCount');
+        const almostC = document.getElementById('pfAlmostCount');
+        if (allC) allC.textContent = scored.length;
+        if (readyC) readyC.textContent = readyCount;
+        if (almostC) almostC.textContent = almostCount;
+    }
+
+    let filtered = scored;
+    if (pantryFilter === 'ready') filtered = scored.filter(x => x.missing.length === 0);
+    else if (pantryFilter === 'almost') filtered = scored.filter(x => x.missing.length > 0 && x.missing.length <= 2);
+
+    if (!filtered.length) {
+        if (moreWrap) moreWrap.style.display = 'none';
+        resultsEl.innerHTML = `<div style="grid-column:1/-1;text-align:center;color:var(--text-muted);padding:20px 0;">Koi matching recipe nahi mili — aur ingredients select karke dekho!</div>`;
         return;
     }
 
-    resultsEl.innerHTML = scored.map(({ r, idx, matched, missing, pct }) => `
+    const slice = filtered.slice(0, pantryLimit);
+    resultsEl.innerHTML = slice.map(({ r, idx, matched, missing, pct }) => `
         <div class="kitchen-match-card" onclick="showRecipe(${idx})">
             <div class="match-badge ${missing.length === 0 ? 'full' : 'partial'}">
                 ${missing.length === 0 ? '✅ Ready to Make!' : `🔸 ${pct}% Match (${missing.length} missing)`}
             </div>
-            <div style="font-size:1.8rem;margin-bottom:4px;">${r.e} <strong style="font-family:'Baloo 2',cursive;font-size:1.15rem;">${r.name}</strong></div>
-            <div style="font-size:0.85rem;color:var(--mint);font-weight:700;margin-bottom:4px;">✔ Have: ${matched.join(', ')}</div>
-            ${missing.length ? `<div style="font-size:0.82rem;color:var(--text-muted);">Missing: ${missing.join(', ')}</div>` : ''}
+            <div style="font-size:1.75rem;margin-bottom:4px;">${r.e} <strong style="font-family:'Baloo 2',cursive;font-size:1.12rem;">${r.name}</strong></div>
+            <div style="font-size:0.78rem;color:var(--text-muted);font-weight:700;">⏱ ${r.time} • 💪 ${r.protein || '-'}</div>
+            <div class="pantry-match-bar"><div class="pantry-match-fill" style="width:${pct}%"></div></div>
+            <div style="font-size:0.84rem;color:var(--mint);font-weight:700;margin-bottom:4px;">✔ Have: ${matched.join(', ')}</div>
+            ${missing.length ? `<div style="font-size:0.8rem;color:var(--text-muted);">Missing: ${missing.slice(0, 5).join(', ')}${missing.length > 5 ? '…' : ''}</div>` : ''}
         </div>
     `).join('');
+
+    if (moreWrap && moreBtn) {
+        if (filtered.length > slice.length) {
+            const rem = filtered.length - slice.length;
+            moreWrap.style.display = 'block';
+            moreBtn.textContent = `Show More Matches (+${Math.min(36, rem)} of ${rem} remaining)`;
+        } else {
+            moreWrap.style.display = 'none';
+        }
+    }
 }
 
 /* ══════════════════════════════════════════

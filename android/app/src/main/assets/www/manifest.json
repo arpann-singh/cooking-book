@@ -1,0 +1,17 @@
+{
+  "name": "MasalaBook — Indian & Global Recipe Book",
+  "short_name": "MasalaBook",
+  "description": "Your Complete Indian & Global Recipe Book with 2,020+ recipes, smart serving adjuster, spice control, cook mode, kitchen matcher, and weekly planner.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FFF9F0",
+  "theme_color": "#FF8A00",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

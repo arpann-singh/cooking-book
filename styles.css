@@ -3513,6 +3513,254 @@ a.pill-nav-item {
     color: rgba(255, 255, 255, 0.9);
 }
 
+/* Native Android WebView Tap & Navbar Polish */
+.pill-nav-item,
+.mcat-chip,
+.more-tile,
+.vs-tile,
+.recipe-card,
+.stat-tab,
+.vswitch-btn,
+.mobile-view-btn {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.notch-bar-bg {
+    display: none;
+}
+
+@media (max-width: 720px) {
+    .bottom-sticky-dock {
+        padding: 0;
+    }
+    .bottom-sticky-dock .dock-search,
+    .bottom-sticky-dock .filters-drawer {
+        margin: 0 10px 10px !important;
+    }
+    .pill-nav-bar {
+        position: relative;
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+        display: block;
+    }
+    .notch-bar-bg {
+        display: block;
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        height: 68px;
+        z-index: 1;
+        filter: drop-shadow(0 -6px 18px rgba(255, 138, 0, 0.16));
+        pointer-events: none;
+    }
+    .notch-bar-bg path {
+        fill: var(--card-bg);
+        stroke: rgba(255, 138, 0, 0.22);
+        stroke-width: 1.5;
+    }
+    .pill-nav-shell {
+        position: relative;
+        z-index: 2;
+        display: grid;
+        grid-template-columns: 1fr 1fr 78px 1fr 1fr;
+        align-items: center;
+        justify-items: center;
+        width: 100%;
+        max-width: 100%;
+        height: 68px;
+        background: transparent !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        border: none;
+        border-radius: 0;
+        box-shadow: none !important;
+        padding: 0 6px;
+        gap: 0;
+    }
+    .pill-nav-item {
+        min-height: 46px;
+        padding: 6px 12px;
+        background: transparent;
+        box-shadow: none;
+        color: var(--text-muted);
+        position: relative;
+        will-change: transform;
+        transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.2s ease;
+    }
+    .pill-nav-item::after {
+        content: "";
+        position: absolute;
+        bottom: 4px;
+        left: 50%;
+        width: 18px;
+        height: 4px;
+        border-radius: 999px;
+        background: var(--nav-accent, var(--saffron));
+        transform: translateX(-50%) scaleX(0);
+        opacity: 0;
+        transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease;
+    }
+    .pill-nav-item[data-nav="ghar"] { --nav-accent: #FF8A00; }
+    .pill-nav-item[data-nav="recipes"] { --nav-accent: #E63B2E; }
+    .pill-nav-item[data-nav="kitchen"] { --nav-accent: #3BAD6A; }
+    .pill-nav-item[data-nav="more"] { --nav-accent: #339AF0; }
+    .pill-nav-item:hover {
+        background: transparent;
+        transform: translateY(-2px);
+    }
+    .pill-nav-item:active {
+        transform: scale(0.9);
+    }
+    .pill-nav-item .pnav-label {
+        display: none !important;
+    }
+    .pill-nav-item.active {
+        background: transparent;
+        color: var(--nav-accent, var(--saffron));
+        box-shadow: none;
+        padding: 6px 12px;
+        transform: translateY(-4px) scale(1.16);
+    }
+    .pill-nav-item.active::after {
+        transform: translateX(-50%) scaleX(1);
+        opacity: 1;
+    }
+    .pill-nav-item.active .pnav-icon {
+        animation: navIconPop 0.36s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .pill-nav-item[data-nav="search"] {
+        width: 58px;
+        height: 58px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #FF8A00, #E63B2E, #E8476A);
+        color: #fff;
+        margin-top: -38px;
+        padding: 0;
+        box-shadow: 0 8px 22px rgba(230, 59, 46, 0.36), 0 0 0 4px rgba(255, 138, 0, 0.16);
+        border: 2px solid #fff;
+        will-change: transform;
+        transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.28s ease;
+    }
+    .pill-nav-item[data-nav="search"]::after {
+        display: none;
+    }
+    [data-theme="dark"] .pill-nav-item[data-nav="search"] {
+        border-color: #26221e;
+    }
+    .pill-nav-item[data-nav="search"]:active {
+        transform: scale(0.92);
+    }
+    .pill-nav-item[data-nav="search"].active {
+        background: linear-gradient(135deg, #3BAD6A, #339AF0);
+        color: #fff;
+        transform: translateY(-3px) scale(1.1) rotate(12deg);
+        box-shadow: 0 10px 26px rgba(51, 154, 240, 0.44), 0 0 0 5px rgba(59, 173, 106, 0.2);
+    }
+}
+
+@keyframes navIconPop {
+    0% { transform: scale(0.8) translateY(3px); }
+    60% { transform: scale(1.22) translateY(-3px); }
+    100% { transform: scale(1) translateY(0); }
+}
+
+/* Enhanced Smart Pantry Page */
+.pantry-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.pantry-preset-btn {
+    background: linear-gradient(135deg, var(--mint), #2ecc71);
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    padding: 8px 16px;
+    font-size: 0.85rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(59, 173, 106, 0.25);
+}
+
+.pantry-group {
+    width: 100%;
+    margin-bottom: 12px;
+}
+
+.pantry-group-title {
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--text-muted);
+    margin-bottom: 7px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.pantry-group-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.pantry-custom-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin: 8px 0 14px;
+}
+
+.pantry-filter-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.pftab {
+    background: var(--card-bg);
+    border: 2px solid var(--border);
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.84rem;
+    font-weight: 800;
+    color: var(--ink);
+    cursor: pointer;
+    transition: all 0.16s ease;
+}
+
+.pftab.on {
+    background: linear-gradient(135deg, var(--saffron), var(--chili));
+    color: #fff;
+    border-color: transparent;
+}
+
+.pantry-match-bar {
+    height: 6px;
+    background: rgba(0, 0, 0, 0.08);
+    border-radius: 999px;
+    overflow: hidden;
+    margin: 8px 0;
+}
+
+[data-theme="dark"] .pantry-match-bar {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.pantry-match-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--saffron), var(--mint));
+    border-radius: 999px;
+}
+
 .bottom-sticky-dock .filters-drawer {
     margin: 0 auto 10px;
     max-height: 46vh;

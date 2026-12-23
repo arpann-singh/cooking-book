@@ -1,0 +1,6 @@
+<resources>
+    <style name="Theme.MasalaBook" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="android:statusBarColor">#FF8A00</item>
+        <item name="android:navigationBarColor">#FFF9F0</item>
+    </style>
+</resources>
