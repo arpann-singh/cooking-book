@@ -10,6 +10,7 @@ let cmIdx = null;
 let activeFilter = 'all';
 let activeCategory = 'all';
 let activeStatusTab = 'all';
+let stepLang = localStorage.getItem('sksStepLang') || 'hinglish';
 let viewMode = localStorage.getItem('sksViewMode') || 'grid';
 let deckPos = 0;
 let visibleLimit = 48;
@@ -1096,6 +1097,157 @@ function getHinglishTips(r) {
     return tips;
 }
 
+function setStepLang(lang) {
+    stepLang = lang === 'english' ? 'english' : 'hinglish';
+    try { localStorage.setItem('sksStepLang', stepLang); } catch (e) { }
+    syncStepLangUI();
+    if (currentRecipeIdx !== null && document.getElementById('detailPage')?.classList.contains('active')) {
+        renderDetail(currentRecipeIdx);
+    }
+    if (cmIdx !== null && document.getElementById('cookMode')?.classList.contains('active')) {
+        renderCookStep();
+    }
+}
+
+function syncStepLangUI() {
+    document.querySelectorAll('.slang-btn').forEach(btn => {
+        btn.classList.toggle('on', btn.dataset.slang === stepLang);
+    });
+}
+
+function toEnglishStepText(str) {
+    if (!str) return '';
+    return str
+        .replace(/\bgaram karo\b/gi, 'heat up')
+        .replace(/\btadka lagao\b/gi, 'prepare the tempering')
+        .replace(/\bchalaate raho\b/gi, 'keep stirring')
+        .replace(/\bchalate raho\b/gi, 'keep stirring')
+        .replace(/\bbhuno\b/gi, 'sauté until fragrant')
+        .replace(/\bpakao\b/gi, 'cook')
+        .replace(/\bdhako\b/gi, 'cover with a lid')
+        .replace(/\bmix karo\b/gi, 'mix thoroughly')
+        .replace(/\bdaalo\b/gi, 'add')
+        .replace(/\bserve karo\b/gi, 'serve warm')
+        .replace(/\bnikal lo\b/gi, 'transfer out')
+        .replace(/\bpani\b/gi, 'water')
+        .replace(/\bnamak\b/gi, 'salt')
+        .replace(/\btel\b/gi, 'oil')
+        .replace(/\bthanda\b/gi, 'cool')
+        .replace(/\bgaram\b/gi, 'warm');
+}
+
+function splitIntoMicroActions(text) {
+    if (!text) return [];
+    const parts = text
+        .split(/(?<=[.!?])\s+|;\s+|\s*,\s*(?=(?:then|now|next|meanwhile|finally|add|stir|pour|cook|simmer|flip|cover|garnish|serve)\b)/i)
+        .map(s => s.trim())
+        .filter(s => s.length > 3);
+    return parts.length ? parts : [text.trim()];
+}
+
+function getDetailedSteps(r, idx, lang) {
+    const cur = SRV[idx] || r.base || 2;
+    const base = r.base || 2;
+    const spice = SPICE[idx] || 'medium';
+    const isEn = lang === 'english';
+    const allIngs = (r.ings || []).map(ing => {
+        const amt = scale(ing, base, cur, spice);
+        return amt ? `${ing.n} (${amt})` : ing.n;
+    });
+    const ingListText = allIngs.join(', ');
+    const hasVeg = /onion|tomato|potato|gobhi|cauliflower|spinach|palak|capsicum|carrot|peas|ginger|garlic|coriander|chilli|bhindi|paneer|tofu/i.test(ingListText);
+    const hasGrain = /rice|poha|suji|oats|dal|daal|lentil|chana|rajma|moong|flour|atta|besan|semolina/i.test(ingListText);
+
+    const rawSteps = Array.isArray(r.steps) ? r.steps : [];
+    const detailed = [];
+
+    // 1. Complete Ingredient Measurement (all ingredients, no cap)
+    detailed.push({
+        t: isEn ? `Measure & Gather All Ingredients (${cur} Servings)` : `Saare Ingredients Naap Ke Ready Karo (${cur} Servings)`,
+        s: isEn
+            ? `Measure out every single ingredient for ${cur} servings of ${r.name} and place them in small bowls near your workstation: ${ingListText || r.name}. Having exact quantities ready prevents rushing or burning spices once the pan is hot.`
+            : `${r.name} ki ${cur} servings ke liye ek-ek ingredient sahi quantity mein naap kar alag katoriyon mein rakh lo: ${ingListText || r.name}. Saaman pehle se naapa hua ho toh cooking smooth chalti hai aur kuch jalta nahi.`,
+        cue: isEn ? `📋 ${allIngs.length} Ingredients` : `📋 ${allIngs.length} Ingredients`
+    });
+
+    // 2. Washing, Soaking & Chopping Prep
+    detailed.push({
+        t: isEn ? 'Wash, Soak & Uniform Prep' : 'Dhona, Bhigona & Uniform Cutting',
+        s: isEn
+            ? `${hasVeg ? 'Wash all fresh vegetables, herbs, and chillies thoroughly under clean water, pat dry, and chop into uniform bite-sized pieces so everything cooks at the same speed. ' : ''}${hasGrain ? 'Rinse grains/lentils or batter ingredients cleanly and soak if needed for softer texture and faster cooking. ' : ''}Keep powdered spices, salt, and oil/ghee uncapped within arm’s reach.`
+            : `${hasVeg ? 'Saari taazi sabziyan, mirch aur dhaniya achhe se dho kar sukh lo aur ek barabar chhote pieces mein kaat lo taaki sab kuch ek saath evenly pake. ' : ''}${hasGrain ? 'Chawal, dal, poha ya grains ko saaf paani se dho lo aur zaroorat ho toh thodi der bhigo kar rakh do taaki soft aur fluffy bane. ' : ''}Namak, masale aur tel/ghee paas khol kar rakh lo.`,
+        cue: isEn ? '🔪 Prep Work' : '🔪 Katayi & Safai'
+    });
+
+    // 3. Cookware & Pre-heating Setup
+    detailed.push({
+        t: isEn ? 'Cookware & Heat Setup' : 'Bartan & Gas Pre-Heat Setup',
+        s: isEn
+            ? `Choose a heavy-bottomed pan, kadai, or tawa with enough room to stir comfortably without spilling. Place it over medium heat for 30–45 seconds until warm before adding oil, ghee, butter, or liquid—this prevents sticking and ensures even heat distribution.`
+            : `Ek heavy-bottomed kadai, pan ya tawa chuno jismein aaram se chalaya ja sake aur neeche chipke nahi. Gas medium pe rakh kar 30–45 second pan ko halka garam hone do, phir hi tel, ghee ya batter daalo—isse khana chipakta nahi aur barabar pakta hai.`,
+        cue: isEn ? '🍳 Pan Setup' : '🍳 Bartan Setup'
+    });
+
+    // 4. Break down every raw step into uncapped elaborated micro-steps
+    rawSteps.forEach((step, j) => {
+        const rawT = isEn ? toEnglishStepText(step.t || `Cooking Stage ${j + 1}`) : (step.t || `Stage ${j + 1}`);
+        const rawS = isEn ? toEnglishStepText(step.s || '') : (step.s || '');
+        const clauses = splitIntoMicroActions(rawS);
+
+        clauses.forEach((clause, cIdx) => {
+            const isTimedSubStep = !!step.time && cIdx === clauses.length - 1;
+            const hasHeat = /heat|fry|saut|boil|simmer|roast|cook|bake|toast|grill|steam|temper|bhuno|pakao|tadka|garam|seko/i.test(rawT + ' ' + clause);
+            const isLow = /simmer|low|steam|dhako|rest|slow|gentle/i.test(clause);
+            const flameCue = isLow
+                ? (isEn ? '🔥 Flame: Low–Medium' : '🔥 Flame: Slow–Medium')
+                : (hasHeat ? (isEn ? '🔥 Flame: Medium' : '🔥 Flame: Medium') : (isEn ? '🥣 Technique / Mix' : '🥣 Technique / Mix'));
+
+            const subTitle = clauses.length > 1
+                ? `${rawT} (${cIdx + 1}/${clauses.length})`
+                : rawT;
+
+            const elaboration = isEn
+                ? (isTimedSubStep
+                    ? ` Maintain steady heat for about ${step.time} min, stirring gently every 30–45 seconds so nothing sticks or scorches at the bottom. Look for rich aroma, golden edges, or slight oil separation before moving to the next step.`
+                    : (hasHeat
+                        ? ` Keep watching the color and aroma closely—if the pan looks too dry or starts sticking, lower the flame slightly and sprinkle 1 tbsp warm water.`
+                        : ` Work evenly and patiently until every piece is thoroughly coated and uniform in texture.`))
+                : (isTimedSubStep
+                    ? ` Lagbhag ${step.time} min tak steady aanch pe pakne do aur har 30–45 second mein halke haath se chalate raho taaki neeche lage nahi. Jab achhi khushboo aane lage aur rang/texture perfect dikhe, tabhi agle step pe badho.`
+                    : (hasHeat
+                        ? ` Rang aur khushboo pe dhyan rakho—agar pan zyada dry lage ya neeche chipakne lage, toh gas slow karke 1 tbsp gunguna paani chhidak sakte ho.`
+                        : ` Aaram se evenly mix/combine karo jab tak har tukda masale ya batter se achhe se coat na ho jaaye.`));
+
+            detailed.push({
+                t: subTitle,
+                s: clause.replace(/\s+$/, '') + (/[.!?]$/.test(clause) ? '' : '.') + elaboration,
+                time: isTimedSubStep ? step.time : undefined,
+                cue: flameCue
+            });
+        });
+    });
+
+    // 5. Rest & Flavor Meld Step
+    detailed.push({
+        t: isEn ? 'Rest & Flavor Meld' : 'Rest & Flavour Set Hone Do',
+        s: isEn
+            ? `Switch off the stove, cover loosely if appropriate, and let ${r.name} rest for 2 minutes. This short resting period allows moisture to redistribute evenly and spices to settle deeply into every bite.`
+            : `Gas band kar do aur ${r.name} ko 2 minute ke liye aaram se rest karne do. Is chhote break se heat aur moisture barabar failte hain aur saare masalon ka swad andar tak bas jaata hai.`,
+        cue: isEn ? '⏳ 2 Min Rest' : '⏳ 2 Min Rest'
+    });
+
+    // 6. Final Seasoning, Garnish & Serving Step
+    detailed.push({
+        t: isEn ? 'Final Taste Check, Garnish & Serve' : 'Aakhiri Taste Check, Garnish & Serve',
+        s: isEn
+            ? `Do a quick final taste test and adjust salt, chili, or a squeeze of fresh lemon juice to balance the flavors. Top with fresh coriander, herbs, or a tiny drizzle of ghee/butter, and serve warm!`
+            : `Serve karne se pehle ek chhota taste check karo—zaroorat ho toh thoda namak, mirch ya nimbu ka ras adjust karo. Upar se fresh hara dhaniya ya halka ghee/butter daal kar garama-garam serve karo!`,
+        cue: isEn ? '🍽️ Ready to Serve' : '🍽️ Serve Karo'
+    });
+
+    return detailed;
+}
+
 /* ══════════════════════════════════════════
    RENDER DETAIL
 ══════════════════════════════════════════ */
@@ -1214,19 +1366,31 @@ function renderDetail(idx) {
     </div>
 
     <div class="steps-box">
-      <div class="box-title">👨‍🍳 Tarika (Steps)</div>
-      <div class="hint" style="text-align:left;margin:0 0 12px;">Har step pe tap karo jab ho jaaye!</div>
-      ${r.steps.map((s, j) => `
-        <div class="step-row${getStep(idx)[j] ? ' done' : ''}" id="sr_${idx}_${j}" onclick="togStep(${idx},${j},${r.steps.length})">
+      <div class="steps-header-row">
+        <div class="box-title" style="margin-bottom:0;">👨‍🍳 ${stepLang === 'english' ? 'Detailed Method (Steps)' : 'Tarika (Detailed Steps)'}</div>
+        <div class="step-lang-toggle" role="group" aria-label="Step language">
+          <button class="slang-btn${stepLang === 'hinglish' ? ' on' : ''}" data-slang="hinglish" onclick="setStepLang('hinglish')">🇮🇳 Hinglish</button>
+          <button class="slang-btn${stepLang === 'english' ? ' on' : ''}" data-slang="english" onclick="setStepLang('english')">🇬🇧 English</button>
+        </div>
+      </div>
+      <div class="hint" style="text-align:left;margin:4px 0 12px;">${stepLang === 'english' ? 'Tap each step when completed!' : 'Har step pe tap karo jab ho jaaye!'}</div>
+      ${(() => {
+        const detailedSteps = getDetailedSteps(r, idx, stepLang);
+        return detailedSteps.map((s, j) => `
+        <div class="step-row${getStep(idx)[j] ? ' done' : ''}" id="sr_${idx}_${j}" onclick="togStep(${idx},${j},${detailedSteps.length})">
           <div class="step-n" id="sn_${idx}_${j}">${getStep(idx)[j] ? '✓' : (j + 1)}</div>
           <div style="flex:1;">
             <div class="step-t">${s.t}</div>
             <div class="step-s">${s.s}</div>
-            ${s.time ? `<div class="step-timer${timers[idx + '_' + j] && timers[idx + '_' + j].done ? ' done-t' : timers[idx + '_' + j] && timers[idx + '_' + j].running ? ' running' : ''}" id="timer_${idx}_${j}" onclick="toggleTimer(event,${idx},${j},${s.time})">
-              ⏱ <span id="tlbl_${idx}_${j}">${timers[idx + '_' + j] && timers[idx + '_' + j].running ? fmtSec(timers[idx + '_' + j].rem) : s.time + ' min'}</span>
-            </div>`: ''}
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
+              ${s.cue ? `<span class="step-detail-badge">${s.cue}</span>` : ''}
+              ${s.time ? `<div class="step-timer${timers[idx + '_' + j] && timers[idx + '_' + j].done ? ' done-t' : timers[idx + '_' + j] && timers[idx + '_' + j].running ? ' running' : ''}" id="timer_${idx}_${j}" onclick="toggleTimer(event,${idx},${j},${s.time})">
+                ⏱ <span id="tlbl_${idx}_${j}">${timers[idx + '_' + j] && timers[idx + '_' + j].running ? fmtSec(timers[idx + '_' + j].rem) : s.time + ' min'}</span>
+              </div>`: ''}
+            </div>
           </div>
-        </div>`).join('')}
+        </div>`).join('');
+      })()}
     </div>
   `;
 
@@ -1258,16 +1422,18 @@ function toggleFavFromDetail(idx) {
 
 function calcProg(idx) {
     const r = R[idx]; const st = getStep(idx);
+    const total = getDetailedSteps(r, idx, stepLang).length || 1;
     let done = 0;
-    for (let i = 0; i < r.steps.length; i++) if (st[i]) done++;
-    return Math.round((done / r.steps.length) * 100);
+    for (let i = 0; i < total; i++) if (st[i]) done++;
+    return Math.round((done / total) * 100);
 }
 
 function progLabel(idx) {
     const r = R[idx]; const st = getStep(idx);
+    const total = getDetailedSteps(r, idx, stepLang).length;
     let done = 0;
-    for (let i = 0; i < r.steps.length; i++) if (st[i]) done++;
-    return done === r.steps.length ? '🎉 Bilkul ready hai!' : `${done} of ${r.steps.length} steps done`;
+    for (let i = 0; i < total; i++) if (st[i]) done++;
+    return done === total ? '🎉 Bilkul ready hai!' : `${done} of ${total} steps done`;
 }
 
 /* ══════════════════════════════════════════
@@ -1470,7 +1636,7 @@ function closeCookMode() {
 }
 
 function cookNav(dir) {
-    const steps = R[cmIdx].steps;
+    const steps = getDetailedSteps(R[cmIdx], cmIdx, stepLang);
     resetCookModeTimer();
     cmStep = Math.max(0, Math.min(steps.length - 1, cmStep + dir));
     renderCookStep();
@@ -1520,7 +1686,9 @@ function toggleCookModeTimer(mins) {
 }
 
 function renderCookStep() {
-    const steps = R[cmIdx].steps;
+    syncStepLangUI();
+    const steps = getDetailedSteps(R[cmIdx], cmIdx, stepLang);
+    if (cmStep >= steps.length) cmStep = steps.length - 1;
     const s = steps[cmStep];
     document.getElementById('cmNum').textContent = `Step ${cmStep + 1} of ${steps.length}`;
     document.getElementById('cmStepTitle').textContent = s.t;

@@ -11,7 +11,7 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Baloo+2:wght@400;600;700;800&family=Nunito:wght@400;600;700;800&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="./styles.css?v=2041">
+    <link rel="stylesheet" href="./styles.css?v=2043">
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
 </head>
 
@@ -29,7 +29,11 @@
     <div class="cook-mode-overlay" id="cookMode">
         <div class="cook-header">
             <div class="cook-title" id="cmTitle">Cook Mode</div>
-            <div style="display:flex;align-items:center;gap:10px;">
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                <div class="step-lang-toggle" role="group" aria-label="Step language">
+                    <button class="slang-btn" data-slang="hinglish" onclick="setStepLang('hinglish')">🇮🇳 Hinglish</button>
+                    <button class="slang-btn" data-slang="english" onclick="setStepLang('english')">🇬🇧 English</button>
+                </div>
                 <span class="cook-wake-badge" id="cookWakeBadge" style="display:none;">🔆 Screen Awake</span>
                 <button class="btn nav-btn ghost" onclick="closeCookMode()">✕ Exit</button>
             </div>
@@ -576,7 +580,7 @@
     <script src="./recipes_extra.js"></script>
     <script src="./recipes_800.js"></script>
     <script src="./recipes_1000.js?v=2020"></script>
-    <script src="./app.js?v=2041"></script>
+    <script src="./app.js?v=2043"></script>
 </body>
 
 </html>

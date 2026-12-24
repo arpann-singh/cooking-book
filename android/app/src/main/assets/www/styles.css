@@ -3768,6 +3768,55 @@ a.pill-nav-item {
     border-radius: 999px;
 }
 
+/* Detailed Steps Language Toggle */
+.steps-header-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 6px;
+}
+
+.step-lang-toggle {
+    display: inline-flex;
+    background: var(--page-bg);
+    border: 2px solid var(--border);
+    border-radius: 999px;
+    padding: 3px;
+    gap: 4px;
+}
+
+.slang-btn {
+    border: none;
+    background: transparent;
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.16s ease;
+}
+
+.slang-btn.on {
+    background: linear-gradient(135deg, var(--saffron), var(--chili));
+    color: #fff;
+}
+
+.step-detail-badge {
+    display: inline-block;
+    margin-top: 6px;
+    margin-right: 6px;
+    background: rgba(255, 138, 0, 0.12);
+    color: var(--saffron);
+    border-radius: 999px;
+    padding: 3px 10px;
+    font-size: 0.74rem;
+    font-weight: 800;
+}
+
 .bottom-sticky-dock .filters-drawer {
     margin: 0 auto 10px;
     max-height: 46vh;
